@@ -1878,7 +1878,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/PowerStar.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/PowerStarAppearPoint.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/PowerStarHolder.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/PressureBase.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/PressureBase.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(), "Game/MapObj/PrizeRing.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/PTimerSwitch.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/PunchBox.cpp"),
