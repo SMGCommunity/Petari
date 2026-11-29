@@ -2235,7 +2235,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Player/MarioAccess.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSlip.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSlope.cpp"),
-            Object(MatchingFor(), "Game/Player/MarioWalk.cpp"),
+            Object(MatchingFor(USA), "Game/Player/MarioWalk.cpp", cflags=cflags_game_sdata2_order(0x433)),
             Object(MatchingFor(), "Game/Player/MarioNullBck.cpp"),
             Object(MatchingFor(), "Game/Player/MarioRecovery.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSlider.cpp"),
