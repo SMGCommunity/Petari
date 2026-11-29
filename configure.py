@@ -1730,7 +1730,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/BlackHole.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/BlueChip.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/BlueStarCupsulePlanet.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/BreakableCage.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/BreakableCage.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(), "Game/MapObj/BrightObj.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/BumpAppearPlanet.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/Candlestand.cpp"),
