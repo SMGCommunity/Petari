@@ -2926,7 +2926,7 @@ config.libs = [
     SDKLib(
         "mix",
         [
-            Object(MatchingFor(), "RVL_SDK/mix/mix.c"),
+            Object(MatchingFor(USA), "RVL_SDK/mix/mix.c"),
         ],
     ),
     SDKLib(
@@ -3059,10 +3059,10 @@ config.libs = [
     SDKLib(
         "syn",
         [
-            Object(MatchingFor(), "RVL_SDK/syn/synmix.c"),
+            Object(MatchingFor(USA), "RVL_SDK/syn/synmix.c"),
             Object(MatchingFor(), "RVL_SDK/syn/syn.c"),
             Object(MatchingFor(), "RVL_SDK/syn/synctrl.c"),
-            Object(MatchingFor(), "RVL_SDK/syn/synvoice.c"),
+            Object(MatchingFor(USA), "RVL_SDK/syn/synvoice.c"),
         ],
     ),
     SDKLib(
