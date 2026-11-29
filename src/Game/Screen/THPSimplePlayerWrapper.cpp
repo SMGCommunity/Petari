@@ -165,7 +165,7 @@ u32 THPSimplePlayerWrapper::calcNeedMemory() {
     return size;
 }
 
-// FIXME: JPN AND USA
+// FIXME: JPN
 bool THPSimplePlayerWrapper::setBuffer(u8* pBuffer) {
     if (mOpen && !mPreFetchState) {
         if (mAudioState == 1) {
@@ -178,50 +178,51 @@ bool THPSimplePlayerWrapper::setBuffer(u8* pBuffer) {
 #if (VERSION == RMGJ01 || VERSION == RMGE01 || VERSION == RMGP01)
         mTextureSet.ytexture = pBuffer;
         DCInvalidateRange(pBuffer, ysize);
-        pBuffer += ysize;
-        mTextureSet.utexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
-        mTextureSet.vtexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
+        u8* ptr = pBuffer + ysize;
+        mTextureSet.utexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
+        mTextureSet.vtexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
 #else
-        mTextureSet[0].ytexture = pBuffer;
-        DCInvalidateRange(pBuffer, ysize);
-        pBuffer += ysize;
-        mTextureSet[0].utexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
-        mTextureSet[0].vtexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
-        mTextureSet[1].ytexture = pBuffer;
-        DCInvalidateRange(pBuffer, ysize);
-        pBuffer += ysize;
-        mTextureSet[1].utexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
-        mTextureSet[1].vtexture = pBuffer;
-        DCInvalidateRange(pBuffer, uvsize);
-        pBuffer += uvsize;
+        u8* ptr = pBuffer;
+        mTextureSet[0].ytexture = ptr;
+        DCInvalidateRange(ptr, ysize);
+        ptr += ysize;
+        mTextureSet[0].utexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
+        mTextureSet[0].vtexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
+        mTextureSet[1].ytexture = ptr;
+        DCInvalidateRange(ptr, ysize);
+        ptr += ysize;
+        mTextureSet[1].utexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
+        mTextureSet[1].vtexture = ptr;
+        DCInvalidateRange(ptr, uvsize);
+        ptr += uvsize;
 #endif
 
         for (s32 i = 0; i < 20; i++) {
-            mReadBuffer[i].ptr = pBuffer;
-            pBuffer += OSRoundUp32B(mHeader.bufSize);
+            mReadBuffer[i].ptr = ptr;
+            ptr += OSRoundUp32B(mHeader.bufSize);
             mReadBuffer[i].isValid = 0;
         }
 
         if (mAudioExist) {
             for (s32 i = 0; i < 20; i++) {
-                mAudioBuffer[i].buffer = (s16*)pBuffer;
-                mAudioBuffer[i].curPtr = (s16*)pBuffer;
+                mAudioBuffer[i].buffer = (s16*)ptr;
+                mAudioBuffer[i].curPtr = (s16*)ptr;
                 mAudioBuffer[i].validSample = 0;
-                pBuffer += OSRoundUp32B(mHeader.audioMaxSamples * 4);
+                ptr += OSRoundUp32B(mHeader.audioMaxSamples * 4);
             }
         }
 
-        mTHPWork = (void*)pBuffer;
+        mTHPWork = (void*)ptr;
     }
 
     return true;
