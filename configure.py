@@ -914,7 +914,7 @@ config.libs = [
             ),
             Object(MatchingFor(ALL_WII), "Game/Boss/BossKameckAction.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Boss/BossKameckBarrier.cpp"),
-            Object(MatchingFor(KOR), "Game/Boss/BossKameckBattleDemo.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Boss/BossKameckBattleDemo.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(ALL_WII), "Game/Boss/BossKameckBattlePattarn.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Boss/BossKameckSequencer.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Boss/BossKameckMoveRail.cpp"),
