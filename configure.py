@@ -2635,7 +2635,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/System/GameEventFlagStorage.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/GameEventValueChecker.cpp"),
             Object(MatchingFor(), "Game/System/GameSequenceDirector.cpp"),
-            Object(MatchingFor(KOR), "Game/System/GameSequenceFunction.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/System/GameSequenceFunction.cpp", cflags=cflags_game_sdata2_order(0x000)),
             Object(MatchingFor(ALL_WII), "Game/System/GameSequenceProgress.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/LuigiLeftSupplier.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/SaveDataBannerCreator.cpp"),
