@@ -2422,7 +2422,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/IconComet.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/ImageEffectBase.cpp"),
             Object(MatchingFor(), "Game/Screen/ImageEffectDirector.cpp"),
-            Object(MatchingFor(KOR), "Game/Screen/ImageEffectLocalUtil.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Screen/ImageEffectLocalUtil.cpp", cflags=cflags_game_sdata2_order(0x483)),
             Object(MatchingFor(ALL_WII), "Game/Screen/ImageEffectResource.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/ImageEffectState.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/ImageEffectSystemHolder.cpp"),
