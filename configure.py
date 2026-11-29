@@ -2493,7 +2493,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/Screen/ScreenBlurEffect.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/ScreenPreserver.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/SimpleLayout.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Screen/StaffRoll.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Screen/StaffRoll.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/Screen/StageResultInformer.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/StarCounter.cpp"),
             Object(MatchingFor(USA, KOR), "Game/Screen/StarPieceCounter.cpp", cflags=cflags_game_sdata2_order(0x002)),
