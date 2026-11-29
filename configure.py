@@ -2206,7 +2206,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Player/MarioInit.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/MarioJump.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/MarioMessenger.cpp"),
-            Object(MatchingFor(), "Game/Player/MarioModule.cpp"),
+            Object(MatchingFor(USA), "Game/Player/MarioModule.cpp", cflags=cflags_game_sdata2_order(0x033)),
             Object(
                 MatchingFor(),
                 "Game/Player/MarioMove.cpp",
