@@ -2176,7 +2176,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Player/MarioActorMatrix.cpp"),
             Object(MatchingFor(), "Game/Player/MarioActorMorph.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/MarioActorEye.cpp"),
-            Object(MatchingFor(KOR), "Game/Player/MarioActorOffensiveMsg.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Player/MarioActorOffensiveMsg.cpp", cflags=cflags_game_sdata2_order(0x006)),
             Object(MatchingFor(), "Game/Player/MarioActorDefensiveMsg.cpp"),
             Object(
                 MatchingFor(ALL_WII), "Game/Player/MarioActorRushMsg.cpp", extra_cflags=["-sym off"]
