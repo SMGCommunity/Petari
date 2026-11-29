@@ -1875,7 +1875,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/PunchBox.cpp"),
             Object(MatchingFor(), "Game/MapObj/PunchingKinoko.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/PurpleCoinHolder.cpp"),
-            Object(MatchingFor(), "Game/MapObj/PurpleCoinStarter.cpp"),
+            Object(MatchingFor(USA), "Game/MapObj/PurpleCoinStarter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/QuarterRollGravityRoomArrow.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/QuestionBoxGalleryObj.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/QuestionCoin.cpp", cflags=cflags_game_noprefix),
