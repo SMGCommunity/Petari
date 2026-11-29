@@ -1989,7 +1989,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/GeneralMapParts.cpp"),
             Object(MatchingFor(), "Game/MapObj/FloaterFloatingForce.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/FloaterFloatingForceTypeNormal.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/FloaterFloatingForceTypeSpring.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/FloaterFloatingForceTypeSpring.cpp", cflags=cflags_game_sdata2_order(0x022)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/FloaterFunction.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/LavaHomeSeesawRotator.cpp", cflags=cflags_game_noprefix),
             Object(
