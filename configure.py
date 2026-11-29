@@ -1908,7 +1908,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/ScrewSwitchReverse.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SeaBottomTriplePropeller.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SeesawMoveNut.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/Shellfish.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/Shellfish.cpp", cflags=cflags_game_sdata2_order(0x012)),
             Object(MatchingFor(JPN, KOR), "Game/MapObj/ShockWaveGenerator.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/ShootingStar.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SideSpikeMoveStep.cpp"),
