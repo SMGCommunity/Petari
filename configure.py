@@ -2053,7 +2053,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/NPC/RosettaReading.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/RunawayRabbit.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/RunawayRabbitCollect.cpp"),
-            Object(MatchingFor(KOR), "Game/NPC/RunawayTico.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/NPC/RunawayTico.cpp", cflags=cflags_game_sdata2_order(0x001)),
             Object(MatchingFor(KOR), "Game/NPC/SignBoard.cpp"),
             Object(MatchingFor(), "Game/NPC/StrayTico.cpp"),
             Object(MatchingFor(), "Game/NPC/Syati.cpp"),
