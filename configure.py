@@ -1801,7 +1801,7 @@ config.libs = [
             Object(MatchingFor(), "Game/MapObj/GCaptureTarget.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/GravityLight.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/GravityLightRoad.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/GreenCaterpillarBig.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/GreenCaterpillarBig.cpp", cflags=cflags_game_sdata2_order(0x443)),
             Object(MatchingFor(KOR), "Game/MapObj/HatchWaterPlanet.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/HeavensDoorDemoObj.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/HipDropMoveObj.cpp"),
