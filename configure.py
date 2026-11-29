@@ -1664,7 +1664,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Map/SleepControllerHolder.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/SpaceInner.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/SphereSelector.cpp"),
-            Object(MatchingFor(KOR), "Game/Map/SphereSelectorHandle.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Map/SphereSelectorHandle.cpp", cflags=cflags_game_sdata2_order(0x453)),
             Object(MatchingFor(ALL_WII), "Game/Map/StageSwitch.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/SunshadeMapHolder.cpp"),
             Object(
