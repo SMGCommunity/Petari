@@ -1179,7 +1179,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Camera/CameraFix.cpp"),
             Object(MatchingFor(KOR), "Game/Camera/CameraFixedPoint.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Camera/CameraFixedThere.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Camera/CameraFollow.cpp", cflags=cflags_game_noprefix),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Camera/CameraFollow.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(ALL_WII), "Game/Camera/CameraFooFighter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Camera/CameraFooFighterPlanet.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(ALL_WII), "Game/Camera/CameraFrontAndBack.cpp"),
