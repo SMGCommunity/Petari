@@ -1702,7 +1702,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDome.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDomeAsteroid.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDomeBlueStar.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/AstroDomeCameraController.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/AstroDomeCameraController.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDomeComet.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDomeDemoAstroGalaxy.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/AstroDomeGalaxySelector.cpp"),
