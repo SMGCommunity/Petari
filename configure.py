@@ -2057,7 +2057,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/NPC/SignBoard.cpp"),
             Object(MatchingFor(), "Game/NPC/StrayTico.cpp"),
             Object(MatchingFor(), "Game/NPC/Syati.cpp"),
-            Object(MatchingFor(KOR), "Game/NPC/TeresaRacer.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/NPC/TeresaRacer.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(USA), "Game/NPC/Tico.cpp", cflags=cflags_game_sdata2_order(0x013)),
             Object(MatchingFor(ALL_WII), "Game/NPC/TicoAstro.cpp"),
             Object(MatchingFor(), "Game/NPC/TicoComet.cpp"),
