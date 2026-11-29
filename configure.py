@@ -2476,7 +2476,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/PlayerActionGuidance.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/PlayerLeft.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/PlayerMissLeft.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Screen/PowerStarList.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Screen/PowerStarList.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/Screen/PrologueLetter.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/ProloguePictureBook.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/PurpleCoinCounter.cpp"),
