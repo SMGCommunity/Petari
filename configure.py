@@ -1978,7 +1978,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/WaterfallCaveCover.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/WaterLeakPipe.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/WaterPressure.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/WaterPressureBullet.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/WaterPressureBullet.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/WaterPressureBulletHolder.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/WaveFloatingForce.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/WhirlPool.cpp"),
