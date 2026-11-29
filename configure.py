@@ -1409,7 +1409,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Enemy/OnimasuPivot.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/OtaRock.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/PackunPetit.cpp"),
-            Object(MatchingFor(), "Game/Enemy/Petari.cpp"),
+            Object(MatchingFor(USA), "Game/Enemy/Petari.cpp", cflags=cflags_game_sdata2_order(0x4F7)),
             Object(MatchingFor(ALL_WII), "Game/Enemy/Poihana.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/Pukupuku.cpp"),
             Object(MatchingFor(), "Game/Enemy/RingBeam.cpp"),
