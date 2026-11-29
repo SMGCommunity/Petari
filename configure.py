@@ -1807,7 +1807,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/MapObj/HipDropMoveObj.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/HipDropRock.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/HipDropSwitch.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/HipDropTimerSwitch.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/HipDropTimerSwitch.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(KOR), "Game/MapObj/HitWallTimerSwitch.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/IceStep.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/IceVolcanoUpDownPlane.cpp"),
