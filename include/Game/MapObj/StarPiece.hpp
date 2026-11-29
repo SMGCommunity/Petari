@@ -2,11 +2,15 @@
 
 #include "Game/LiveActor/LiveActor.hpp"
 #include "Game/Util/JMapInfo.hpp"
-#include "Game/Util/TriangleFilter.hpp"
 #include <JSystem/J3DGraphBase/J3DStruct.hpp>
 #include <JSystem/JGeometry/TVec.hpp>
 
 class HitSensor;
+class Triangle;
+
+template < typename T >
+class TriangleFilterDelegator;
+
 // this function does not belong in this header, but will put here for now
 namespace MR {
     void repeatDegree(f32*);
