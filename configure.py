@@ -1933,7 +1933,7 @@ config.libs = [
             Object(MatchingFor(), "Game/MapObj/SpiderThread.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SpiderThreadHangInfo.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/SpiderThreadMainPoint.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/SpiderThreadPart.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/SpiderThreadPart.cpp", cflags=cflags_game_sdata2_order(0x073)),
             Object(MatchingFor(KOR), "Game/MapObj/SpiderThreadPoint.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SpiderThreadRadialLine.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SpiderThreadWindCtrl.cpp"),
