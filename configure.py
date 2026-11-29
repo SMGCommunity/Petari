@@ -2019,7 +2019,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/NPC/ButlerExplain.cpp"),
             Object(MatchingFor(), "Game/NPC/ButlerMap.cpp"),
             Object(MatchingFor(), "Game/NPC/ButlerStateStarPieceReaction.cpp"),
-            Object(MatchingFor(), "Game/NPC/CareTaker.cpp"),
+            Object(MatchingFor(USA), "Game/NPC/CareTaker.cpp", cflags=cflags_game_sdata2_order(0x423)),
             Object(MatchingFor(ALL_WII), "Game/NPC/CollectTico.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/DemoRabbit.cpp"),
             Object(MatchingFor(), "Game/NPC/HoneyBee.cpp"),
