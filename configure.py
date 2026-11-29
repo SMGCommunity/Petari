@@ -1342,7 +1342,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Enemy/BegomanBase.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/BegomanFunction.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/BegomanLauncher.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Enemy/BegomanSpike.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Enemy/BegomanSpike.cpp", cflags=cflags_game_sdata2_order(0x413)),
             Object(MatchingFor(), "Game/Enemy/BegomanSpring.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/BegomanSpringHead.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Enemy/Birikyu.cpp"),
