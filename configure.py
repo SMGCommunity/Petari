@@ -2027,7 +2027,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/NPC/Kinopio.cpp"),
             Object(MatchingFor(), "Game/NPC/KinopioAstro.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/KoopaJr.cpp"),
-            Object(MatchingFor(KOR), "Game/NPC/LuigiNPC.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/NPC/LuigiNPC.cpp", cflags=cflags_game_sdata2_order(0x043)),
             Object(MatchingFor(ALL_WII), "Game/NPC/MiiDatabase.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/MiiFaceIcon.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/MiiFaceIconHolder.cpp"),
