@@ -2500,7 +2500,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Screen/StarPointerBlur.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/StarPointerCommandStream.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(JPN, KOR), "Game/Screen/StarPointerController.cpp"),
-            Object(MatchingFor(), "Game/Screen/StarPointerDirector.cpp"),
+            Object(MatchingFor(), "Game/Screen/StarPointerDirector.cpp", cflags=cflags_game_sdata2_order(0x012)),
             Object(MatchingFor(ALL_WII), "Game/Screen/StarPointerGuidance.cpp"),
             Object(MatchingFor(JPN, USA, KOR), "Game/Screen/StarPointerLayout.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(USA, KOR), "Game/Screen/StarPointerTarget.cpp", cflags=cflags_game_sdata2_order(0x013)),

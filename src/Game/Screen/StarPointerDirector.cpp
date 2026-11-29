@@ -172,6 +172,47 @@ void StarPointerPeekZ::drawSyncCallback(u16 token) {
 
 namespace StarPointerFunction {
 #if (VERSION == RMGJ01 || VERSION == RMGE01 || VERSION == RMGP01)
+    bool forceOutsideScreenEdge(TVec2f* pOut, const TVec2f& rPos, const TVec2f& rDirection, f32 marginX, f32 marginY) {
+        if (!isInScreen(rPos, marginX, marginY)) {
+            return false;
+        }
+
+        TVec2f direction(rDirection);
+        MR::normalizeOrZero(&direction);
+
+        if (0.0f != direction.x) {
+            f32 edgeX = 0.0f < direction.x ? MR::getScreenWidth() - marginX : marginX;
+            f32 scale = (edgeX - rPos.x) / direction.x;
+            TVec2f offset(direction);
+            offset.x *= scale;
+            offset.y *= scale;
+            TVec2f edge(offset);
+            edge.x += rPos.x;
+            edge.y += rPos.y;
+            if (isInScreen(edge, marginX, marginY)) {
+                *pOut = edge;
+                return true;
+            }
+        }
+
+        if (0.0f != direction.y) {
+            f32 edgeY = 0.0f < direction.y ? MR::getScreenHeight() - marginY : marginY;
+            f32 scale = (edgeY - rPos.y) / direction.y;
+            TVec2f offset(direction);
+            offset.x *= scale;
+            offset.y *= scale;
+            TVec2f edge(offset);
+            edge.x += rPos.x;
+            edge.y += rPos.y;
+            if (isInScreen(edge, marginX, marginY)) {
+                *pOut = edge;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     bool isInScreen(const TVec2f& rPos, f32 marginX, f32 marginY) {
         if (rPos.x < marginX) {
             return false;
