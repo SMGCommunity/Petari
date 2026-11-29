@@ -2954,7 +2954,7 @@ config.libs = [
         "net",
         [
             Object(MatchingFor(ALL_WII), "RVL_SDK/net/nettime.c"),
-            Object(MatchingFor(), "RVL_SDK/net/NETVersion.c"),
+            Object(MatchingFor(USA), "RVL_SDK/net/NETVersion.c"),
             Object(MatchingFor(ALL_WII), "RVL_SDK/net/netmemcpy.c", extra_cflags=["-O4,p"]),
             Object(MatchingFor(ALL_WII), "RVL_SDK/net/netmemset.c", extra_cflags=["-O4,p"]),
         ],
