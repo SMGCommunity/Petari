@@ -1832,7 +1832,7 @@ config.libs = [
             Object(MatchingFor(), "Game/MapObj/LavaHomeSeesaw.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/LavaHomeVolcanoFlow.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/LavaJamboSunPlanet.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/LavaProminence.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/LavaProminence.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(), "Game/MapObj/LavaProminenceTriple.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/LavaSteam.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/LavaStrangeRock.cpp"),
