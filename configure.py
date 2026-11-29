@@ -1766,7 +1766,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/CollectCounter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/CollisionBlocker.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/CrystalCage.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/CrystalCageMoving.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/CrystalCageMoving.cpp", cflags=cflags_game_sdata2_order(0x023)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/CrystalSwitch.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/CutBushModelObj.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/DashRing.cpp"),
