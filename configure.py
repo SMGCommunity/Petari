@@ -1820,7 +1820,7 @@ config.libs = [
             Object(MatchingFor(), "Game/MapObj/JetTurtle.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/JumpHole.cpp"),
             Object(MatchingFor(), "Game/MapObj/JumpStand.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/KeySwitch.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/KeySwitch.cpp", cflags=cflags_game_sdata2_order(0x423)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/KillerGunnerSingle.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/LargeChain.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(ALL_WII), "Game/MapObj/LargeChainParts.cpp"),
