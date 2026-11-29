@@ -2483,9 +2483,9 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/ReplaceTagProcessor.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/SaveIcon.cpp"),
             Object(
-                MatchingFor(JPN, KOR),
+                MatchingFor(JPN, USA, KOR),
                 "Game/Screen/ScenarioSelectLayout.cpp",
-                mw_version="GC/3.0a3.2",
+                mw_version="GC/3.0a3.2", cflags=cflags_game_sdata2_order(0x413),
             ),
             Object(MatchingFor(ALL_WII), "Game/Screen/ScenarioTitle.cpp"),
             Object(MatchingFor(), "Game/Screen/SceneWipeHolder.cpp"),
