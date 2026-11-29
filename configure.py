@@ -2671,7 +2671,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Util/EffectUtil.cpp"),
             Object(MatchingFor(KOR), "Game/Util/EventUtil.cpp"),
             Object(
-                MatchingFor(JPN, KOR), "Game/Util/FileUtil.cpp", cflags=[*cflags_game, "-sym off"]
+                MatchingFor(JPN, USA, KOR), "Game/Util/FileUtil.cpp", cflags=[*cflags_game, "-sym off"]
             ),
             Object(MatchingFor(), "Game/Util/FootPrint.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/FurCtrl.cpp"),
