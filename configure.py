@@ -2574,7 +2574,7 @@ config.libs = [
             ),
             Object(MatchingFor(ALL_WII), "Game/System/GameSystemStationedArchiveLoader.cpp"),
             Object(MatchingFor(), "Game/System/GameSystemSceneController.cpp"),
-            Object(MatchingFor(KOR), "Game/System/GameSystemResetAndPowerProcess.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/System/GameSystemResetAndPowerProcess.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/System/HeapMemoryWatcher.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/Language.cpp"),
             Object(MatchingFor(JPN), "Game/System/LayoutHolder.cpp"),
