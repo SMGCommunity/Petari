@@ -2065,7 +2065,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/NPC/TicoDomeLecture.cpp"),
             Object(MatchingFor(), "Game/NPC/TicoFat.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/TicoGalaxy.cpp"),
-            Object(MatchingFor(KOR), "Game/NPC/TicoRail.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/NPC/TicoRail.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(ALL_WII), "Game/NPC/TicoReading.cpp"),
             Object(MatchingFor(), "Game/NPC/TicoShop.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/TicoStarRing.cpp"),
