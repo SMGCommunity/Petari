@@ -22,10 +22,15 @@ void CustomTagProcessor_FORCE_MATCH_SDATA2() {
     (void)2.0f;
     (void)255.0f;
     (void)nw4r::math::F_MAX;
+    // REGIONAL: Korean and Shield text layouts use additional offsets.
+#if (VERSION == RMGK01 || VERSION == SHIELD)
     (void)-2.0f;
+#endif
     (void)0.75f;
     (void)1.5f;
+#if (VERSION == RMGK01 || VERSION == SHIELD)
     (void)0.175f;
+#endif
 }
 
 namespace {

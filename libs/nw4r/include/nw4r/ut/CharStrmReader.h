@@ -40,14 +40,14 @@ namespace nw4r {
                 mCharStrm = stream;
             }
 
-            u16 Next() {
-                NW4R_POINTER_ASSERT_AT(75, this);
-                return (this->*mReadFunc)();
-            }
-
             const void* GetCurrentPos() const {
                 NW4R_POINTER_ASSERT_AT(69, this);
                 return mCharStrm;
+            }
+
+            u16 Next() {
+                NW4R_POINTER_ASSERT_AT(75, this);
+                return (this->*mReadFunc)();
             }
 
             u16 ReadNextCharUTF8();

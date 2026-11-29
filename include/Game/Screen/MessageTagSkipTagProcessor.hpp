@@ -6,9 +6,6 @@ class MessageTagSkipTagProcessor : public nw4r::ut::TagProcessorBase< wchar_t > 
 public:
     MessageTagSkipTagProcessor();
 
-    virtual ~MessageTagSkipTagProcessor() {
-    }
-
     virtual nw4r::ut::TagProcessorBase< wchar_t >::Operation Process(u16, ContextType*);
     virtual nw4r::ut::TagProcessorBase< wchar_t >::Operation CalcRect(nw4r::ut::Rect*, u16, ContextType*);
 

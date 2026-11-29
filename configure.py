@@ -2371,9 +2371,10 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/CounterLayoutController.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/CountUpPaneRumbler.cpp"),
             Object(
-                MatchingFor(),
+                MatchingFor(USA),
                 "Game/Screen/CustomTagProcessor.cpp",
                 mw_version="GC/3.0a3.2",
+                cflags=cflags_game_noprefix,
                 extra_cflags=["-DNW4R_DEBUG"],
             ),
             Object(MatchingFor(ALL_WII), "Game/Screen/DepthOfFieldBlur.cpp"),
