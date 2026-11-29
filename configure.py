@@ -2675,7 +2675,7 @@ config.libs = [
             ),
             Object(MatchingFor(), "Game/Util/FootPrint.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/FurCtrl.cpp"),
-            Object(MatchingFor(), "Game/Util/FurDrawer.cpp"),
+            Object(MatchingFor(USA), "Game/Util/FurDrawer.cpp", cflags=cflags_game_sdata2_order(0x023)),
             Object(MatchingFor(KOR), "Game/Util/FurMulti.cpp"),
             Object(MatchingFor(KOR), "Game/Util/FurShader.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/GamePadUtil.cpp"),
