@@ -1623,7 +1623,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Map/KoopaBattleMapDamagePlate.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/KoopaBattleMapPlanet.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/KoopaBattleMapPlate.cpp"),
-            Object(MatchingFor(KOR), "Game/Map/KoopaBattleMapStair.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Map/KoopaBattleMapStair.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/Map/LavaShellTower.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/LavaSunPlanet.cpp"),
             Object(MatchingFor(), "Game/Map/LightDataHolder.cpp"),
