@@ -2400,7 +2400,7 @@ config.libs = [
             Object(MatchingFor(JPN, USA, KOR), "Game/Screen/GalaxyMap.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyMapBackground.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyMapCometIcon.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Screen/GalaxyMapController.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Screen/GalaxyMapController.cpp", cflags=cflags_game_sdata2_order(0x010)),
             Object(MatchingFor(), "Game/Screen/GalaxyMapDomeIcon.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/GalaxyMapGalaxyDetail.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyMapGalaxyPlain.cpp"),
