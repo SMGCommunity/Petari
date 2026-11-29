@@ -2511,7 +2511,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/SystemWipeHolder.cpp"),
             Object(MatchingFor(), "Game/Screen/THPSimplePlayerWrapper.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/TimeLimitLayout.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Screen/TitleSequenceProduct.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Screen/TitleSequenceProduct.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(), "Game/Screen/WaterCameraFilter.cpp"),
             Object(MatchingFor(), "Game/Screen/WipeFade.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/WipeGameOver.cpp"),
