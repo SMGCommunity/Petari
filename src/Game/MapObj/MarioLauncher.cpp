@@ -28,6 +28,50 @@
 #include "Game/Util/TriangleFilter.hpp"
 #include <revolution/wpad.h>
 
+class MarioLauncherLayout : public LayoutActor {
+public:
+    MarioLauncherLayout() : LayoutActor("移動用砲台用レイアウト"), mLayout() {
+    }
+
+    virtual void init(const JMapInfoIter& rIter);
+    virtual void kill();
+
+    void appearAt(const TVec2f& pos) {
+        mLayout->appear();
+        mLayout->setTrans(pos);
+    }
+
+    void initLayout() {
+        initLayoutManager("Telescope", 1);
+        mLayout = new SimpleLayout("移動用砲台照準", "Sight", 1, -1);
+        mLayout->kill();
+    }
+
+    /* 0x20 */ SimpleLayout* mLayout;
+};
+
+class MarioLauncherShell : public LiveActor {
+public:
+    MarioLauncherShell(const char* pName) : LiveActor(pName) {
+        mBaseMtx.identity();
+        mReboundDir.zero();
+    }
+
+    virtual void init(const JMapInfoIter& rIter);
+    virtual MtxPtr getBaseMtx() const;
+    virtual void calcAndSetBaseMtx();
+    virtual void calcBaseMtx();
+
+    TVec3f& getPosition() {
+        return mPosition;
+    }
+
+    /* 0x8C */ TPos3f mBaseMtx;
+    /* 0xBC */ TQuat4f mRotQuat;
+    /* 0xCC */ TVec3f _CC;
+    /* 0xD8 */ TVec3f mReboundDir;
+};
+
 void MarioLauncher_FORCE_MATCH_SDATA2() {
     (void)0.0f;
     (void)-1.0f;

@@ -1843,7 +1843,7 @@ config.libs = [
             Object(MatchingFor(KOR), "Game/MapObj/MapObjActorInitInfo.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapObjConnector.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/MarblePlanet.cpp"),
-            Object(MatchingFor(), "Game/MapObj/MarioLauncher.cpp"),
+            Object(MatchingFor(USA), "Game/MapObj/MarioLauncher.cpp", cflags=cflags_game_sdata2_order(0x242)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MarioLauncherAttractor.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MechaKoopaPartsArm.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MechaKoopaPartsHead.cpp"),
