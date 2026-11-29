@@ -2693,7 +2693,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Util/MapUtil.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/MathUtil.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/MemoryUtil.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/Util/MessageUtil.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/Util/MessageUtil.cpp"),
             Object(MatchingFor(), "Game/Util/ModelUtil.cpp"),
             Object(MatchingFor(), "Game/Util/MtxUtil.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/MultiEventCamera.cpp"),
