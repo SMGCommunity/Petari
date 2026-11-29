@@ -978,7 +978,7 @@ config.libs = [
                 "Game/Boss/KoopaBattleStairsBase.cpp",
                 cflags=[*cflags_game, "-sym off"],
             ),
-            Object(MatchingFor(KOR), "Game/Boss/KoopaBattleStairsVs1.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Boss/KoopaBattleStairsVs1.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(KOR), "Game/Boss/KoopaBattleStairsVs3.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Boss/KoopaBattleVs3Lv1.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Boss/KoopaBattleVs3Lv2.cpp"),
