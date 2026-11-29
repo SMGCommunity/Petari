@@ -1890,7 +1890,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/QuestionCoin.cpp", cflags=cflags_game_noprefix),
             Object(MatchingFor(ALL_WII), "Game/MapObj/RailBlock.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/RailCoin.cpp"),
-            Object(MatchingFor(), "Game/MapObj/RailMoveObj.cpp"),
+            Object(MatchingFor(USA), "Game/MapObj/RailMoveObj.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(USA, KOR), "Game/MapObj/RainCloud.cpp", cflags=cflags_game_sdata2_order(0x053)),
             Object(MatchingFor(), "Game/MapObj/ReverseGravityRoomPlanet.cpp"),
             Object(MatchingFor(), "Game/MapObj/RevolvingWay.cpp"),
