@@ -2677,7 +2677,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Util/FurCtrl.cpp"),
             Object(MatchingFor(USA), "Game/Util/FurDrawer.cpp", cflags=cflags_game_sdata2_order(0x023)),
             Object(MatchingFor(KOR), "Game/Util/FurMulti.cpp"),
-            Object(MatchingFor(KOR), "Game/Util/FurShader.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Util/FurShader.cpp", cflags=cflags_game_sdata2_order(0x043)),
             Object(MatchingFor(ALL_WII), "Game/Util/GamePadUtil.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/GravityUtil.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/HashUtil.cpp"),
