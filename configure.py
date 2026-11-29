@@ -2043,7 +2043,7 @@ config.libs = [
             Object(MatchingFor(), "Game/NPC/PenguinSkater.cpp"),
             Object(MatchingFor(KOR), "Game/NPC/PenguinStudent.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/PowerStarEventKeeper.cpp"),
-            Object(MatchingFor(), "Game/NPC/Rabbit.cpp"),
+            Object(MatchingFor(USA), "Game/NPC/Rabbit.cpp", cflags=cflags_game_sdata2_order(0x433)),
             Object(MatchingFor(ALL_WII), "Game/NPC/RabbitStateCaught.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/RabbitStateWaitStart.cpp"),
             Object(MatchingFor(), "Game/NPC/Rosetta.cpp"),
