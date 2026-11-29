@@ -2249,7 +2249,7 @@ config.libs = [
                 extra_cflags=["-opt nocse,nolifetimes"],
             ),
             Object(MatchingFor(), "Game/Player/MarioMagic.cpp"),
-            Object(MatchingFor(), "Game/Player/MarioWarp.cpp"),
+            Object(MatchingFor(USA), "Game/Player/MarioWarp.cpp", cflags=cflags_game_sdata2_order(0x0B3)),
             Object(MatchingFor(), "Game/Player/MarioFpView.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/Mario2D.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/MatrixControl.cpp"),
