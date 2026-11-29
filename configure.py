@@ -2454,7 +2454,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/MarioMeter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/MarioSubMeter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/MessageTagSkipTagProcessor.cpp"),
-            Object(MatchingFor(KOR), "Game/Screen/MeterLayout.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Screen/MeterLayout.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(ALL_WII), "Game/Screen/MiiConfirmIcon.cpp"),
             Object(MatchingFor(), "Game/Screen/MiiSelect.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/MiiSelectIcon.cpp"),
