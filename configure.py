@@ -257,6 +257,15 @@ if config.version == "SHIELD":
 cflags_game_noprefix = cflags_game[:]
 cflags_game.append("-prefix include/Game/SData2Order.hpp")
 
+
+def cflags_game_sdata2_order(mask: int) -> List[str]:
+    """Select the US constant pool without changing other versions' flags."""
+    if config.version == "RMGE01":
+        # CodeWarrior must see the definition before processing the prefix.
+        return [f"-d SDATA2_ORDER_MASK=0x{mask:03X}", *cflags_game]
+    return cflags_game
+
+
 cflags_jsys = [
     "-nodefaults",
     "-proc gekko",
@@ -2211,7 +2220,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Player/MarioRabbit.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSearchLight.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSideStep.cpp"),
-            Object(MatchingFor(), "Game/Player/MarioSkate.cpp"),
+            Object(MatchingFor(USA), "Game/Player/MarioSkate.cpp", cflags=cflags_game_sdata2_order(0x0D3)),
             Object(MatchingFor(ALL_WII), "Game/Player/MarioSound.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSpecial.cpp"),
             Object(MatchingFor(), "Game/Player/MarioSpin.cpp"),
@@ -2220,7 +2229,7 @@ config.libs = [
             Object(MatchingFor(), "Game/Player/MarioSukekiyo.cpp"),
             Object(MatchingFor(), "Game/Player/MarioTalk.cpp"),
             Object(MatchingFor(), "Game/Player/MarioWall.cpp"),
-            Object(MatchingFor(), "Game/Player/MarioHang.cpp"),
+            Object(MatchingFor(USA), "Game/Player/MarioHang.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(), "Game/Player/MarioSwim.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Player/MarioSwimDamage.cpp"),
             Object(MatchingFor(), "Game/Player/MarioAccess.cpp"),

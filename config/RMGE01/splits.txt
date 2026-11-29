@@ -7359,13 +7359,13 @@ Game/Player/MarioSearchLight.cpp:
 Game/Player/MarioSideStep.cpp:
 	.text       start:0x802F0CE4 end:0x802F1660
 	.ctors      start:0x8052DB9C end:0x8052DBA0
-	.data       start:0x805B4BF0 end:0x805B4E48
+	.data       start:0x805B4BF0 end:0x805B4D20
 	.sdata2     start:0x806AB5A0 end:0x806AB5D0
 
 Game/Player/MarioSkate.cpp:
 	.text       start:0x802F1660 end:0x802F22D0
 	.ctors      start:0x8052DBA0 end:0x8052DBA4
-	.data       start:0x805B4E48 end:0x805B4F30
+	.data       start:0x805B4D20 end:0x805B4F30
 	.sdata2     start:0x806AB5D0 end:0x806AB628
 
 Game/Player/MarioSound.cpp:
@@ -7410,14 +7410,14 @@ Game/Player/MarioWall.cpp:
 	.text       start:0x802F517C end:0x802F75EC
 	.ctors      start:0x8052DBC0 end:0x8052DBC4
 	.rodata     start:0x80538660 end:0x80538668
-	.data       start:0x805B7298 end:0x805B7520
+	.data       start:0x805B7298 end:0x805B7488
 	.sdata2     start:0x806AB698 end:0x806AB6E8
 
 Game/Player/MarioHang.cpp:
 	.text       start:0x802F75EC end:0x802F9A40
 	.ctors      start:0x8052DBC4 end:0x8052DBC8
 	.rodata     start:0x80538668 end:0x80538670
-	.data       start:0x805B7520 end:0x805B7608
+	.data       start:0x805B7488 end:0x805B7608
 	.sdata2     start:0x806AB6E8 end:0x806AB760
 
 Game/Player/MarioSwim.cpp:
