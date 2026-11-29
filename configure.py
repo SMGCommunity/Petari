@@ -2734,7 +2734,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Util/JMapLinkInfo.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/JointController.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/JointRumbler.cpp"),
-            Object(MatchingFor(KOR), "Game/Util/OctahedronBezierSurface.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Util/OctahedronBezierSurface.cpp", cflags=cflags_game_sdata2_order(0x013)),
             Object(MatchingFor(ALL_WII), "Game/Util/PostureHolder.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/RumbleCalculator.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Util/SpringValue.cpp"),
