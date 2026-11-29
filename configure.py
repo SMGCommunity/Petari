@@ -2505,7 +2505,7 @@ config.libs = [
             Object(MatchingFor(JPN, USA, KOR), "Game/Screen/StarPointerLayout.cpp", cflags=cflags_game_sdata2_order(0x403)),
             Object(MatchingFor(KOR), "Game/Screen/StarPointerTarget.cpp"),
             Object(MatchingFor(KOR), "Game/Screen/SubMeterLayout.cpp"),
-            Object(MatchingFor(KOR), "Game/Screen/SuddenDeathMeter.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Screen/SuddenDeathMeter.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(ALL_WII), "Game/Screen/SurfingGuidance.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/SysInfoWindow.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/SystemWipeHolder.cpp"),
