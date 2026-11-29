@@ -1860,7 +1860,7 @@ config.libs = [
             Object(MatchingFor(), "Game/MapObj/NormalMapBase.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/NormalMapTestObj.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/Note.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/NoteFairy.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/NoteFairy.cpp", cflags=cflags_game_sdata2_order(0x013)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/OceanFloaterLandParts.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/OceanSmallTurtle.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/OceanWaveFloater.cpp"),
