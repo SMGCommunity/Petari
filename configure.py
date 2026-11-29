@@ -1615,7 +1615,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Map/GravityDust.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/GroundChecker.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/GroupSwitchWatcher.cpp"),
-            Object(MatchingFor(KOR), "Game/Map/Halo.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/Map/Halo.cpp", cflags=cflags_game_sdata2_order(0x040)),
             Object(MatchingFor(KOR), "Game/Map/HitInfo.cpp"),
             Object(MatchingFor(), "Game/Map/KCollision.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Map/KCollisionPlus.cpp"),
