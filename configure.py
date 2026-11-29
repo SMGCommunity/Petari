@@ -2396,7 +2396,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/Screen/FullScreenBlur.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyCometScreenFilter.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyConfirmLayout.cpp"),
-            Object(MatchingFor(), "Game/Screen/GalaxyInfoLayoutSetter.cpp"),
+            Object(MatchingFor(USA), "Game/Screen/GalaxyInfoLayoutSetter.cpp", cflags=cflags_game_sdata2_order(0x003)),
             Object(MatchingFor(JPN, USA, KOR), "Game/Screen/GalaxyMap.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyMapBackground.cpp"),
             Object(MatchingFor(ALL_WII), "Game/Screen/GalaxyMapCometIcon.cpp"),
