@@ -1965,7 +1965,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/TimeAppearObj.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/TimerMoveWall.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/TrampleStar.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/TransparentWall.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/TransparentWall.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/TreasureBoxCracked.cpp"),
             Object(MatchingFor(KOR), "Game/MapObj/TreasureSpot.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/Tsukidashikun.cpp"),
