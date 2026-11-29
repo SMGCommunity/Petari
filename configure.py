@@ -2003,7 +2003,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapPartsRailGuideDrawer.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapPartsRailGuideHolder.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapPartsRailGuidePoint.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/MapPartsRailMover.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/MapPartsRailMover.cpp", cflags=cflags_game_sdata2_order(0x473)),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapPartsRailPointPassChecker.cpp"),
             Object(MatchingFor(), "Game/MapObj/MapPartsRailPosture.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/MapPartsRailRotator.cpp"),
