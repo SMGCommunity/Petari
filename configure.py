@@ -2022,7 +2022,7 @@ config.libs = [
             Object(MatchingFor(USA), "Game/NPC/CareTaker.cpp", cflags=cflags_game_sdata2_order(0x423)),
             Object(MatchingFor(ALL_WII), "Game/NPC/CollectTico.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/DemoRabbit.cpp"),
-            Object(MatchingFor(), "Game/NPC/HoneyBee.cpp"),
+            Object(MatchingFor(USA), "Game/NPC/HoneyBee.cpp", cflags=cflags_game_sdata2_order(0x002)),
             Object(MatchingFor(ALL_WII), "Game/NPC/HoneyQueen.cpp"),
             Object(MatchingFor(ALL_WII), "Game/NPC/Kinopio.cpp"),
             Object(MatchingFor(), "Game/NPC/KinopioAstro.cpp"),
