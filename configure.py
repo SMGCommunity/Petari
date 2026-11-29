@@ -1920,7 +1920,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/MapObj/SimpleTimerObj.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SmallStone.cpp"),
             Object(MatchingFor(), "Game/MapObj/SnowCapsulePlanet.cpp"),
-            Object(MatchingFor(KOR), "Game/MapObj/SnowFloor.cpp"),
+            Object(MatchingFor(USA, KOR), "Game/MapObj/SnowFloor.cpp", cflags=cflags_game_sdata2_order(0x477)),
             Object(MatchingFor(KOR), "Game/MapObj/SnowFloorTile.cpp"),
             Object(MatchingFor(), "Game/MapObj/SnowMan.cpp"),
             Object(MatchingFor(ALL_WII), "Game/MapObj/SnowplowSwitch.cpp"),
