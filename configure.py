@@ -2589,7 +2589,7 @@ config.libs = [
             Object(MatchingFor(ALL_WII), "Game/System/ResourceInfo.cpp"),
             Object(MatchingFor(), "Game/System/ScenarioDataParser.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/ShapePacketUserData.cpp"),
-            Object(MatchingFor(JPN, KOR), "Game/System/StarPointerOnOffController.cpp"),
+            Object(MatchingFor(JPN, USA, KOR), "Game/System/StarPointerOnOffController.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/StationedArchiveLoader.cpp"),
             Object(MatchingFor(KOR), "Game/System/StationedFileInfo.cpp"),
             Object(MatchingFor(ALL_WII), "Game/System/WPad.cpp"),
