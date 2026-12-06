@@ -35,7 +35,7 @@ void MarioActorShadow_FORCE_MATCH_SDATA2() {
 void MarioActor::initShadow() {
     _A08 = 1;
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         _A10 = new ModelHolder("LuigiShadow", true);
     } else {
         _A10 = new ModelHolder("MarioShadow", true);
@@ -508,10 +508,10 @@ void MarioActor::calcViewBlurModel() {
     }
 
     if (_A6E == 2) {
-        for (u32 i = 0; i < 8; i++) {
+        for (u32 i = 0; i < ARRAY_SIZE(*mBlurMatrices); i++) {
             for (u32 j = 0; j < getModelData()->getDrawMtxNum(); j++) {
-                PSMTXCopy(pModel->getDrawMtx(j), _A70[i][j]);
-                PSMTXCopy(pModel->getDrawMtx(j), _A90[i][j]);
+                PSMTXCopy(pModel->getDrawMtx(j), mBlurMatrices[0][i][j]);
+                PSMTXCopy(pModel->getDrawMtx(j), mBlurMatrices[1][i][j]);
             }
         }
 

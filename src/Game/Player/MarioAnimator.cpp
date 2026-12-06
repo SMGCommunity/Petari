@@ -52,7 +52,7 @@ void MarioAnimator_FORCE_MATCH_SDATA2() {
 
 void MarioAnimator::init() {
     XanimeSwapTable* luigiAnimations = nullptr;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         luigiAnimations = luigiAnimeSwapTable;
     }
 
@@ -64,10 +64,10 @@ void MarioAnimator::init() {
     _15 = 0;
     _16 = 1;
 
-    _18 = 0.0f;
-    _1C = 0.0f;
-    _20 = 0.0f;
-    _24 = 1.0f;
+    mTrackWeights[0] = 0.0f;
+    mTrackWeights[1] = 0.0f;
+    mTrackWeights[2] = 0.0f;
+    mTrackWeights[3] = 1.0f;
 
     PSMTXIdentity(_28.toMtxPtr());
     PSMTXIdentity(_7C.toMtxPtr());
@@ -129,28 +129,28 @@ void MarioAnimator::setWalkWeight(const f32* pWeights) {
 }
 
 void MarioAnimator::setBlendWeight(const f32* pWeights, f32 rate) {
-    targetWeight(&_18, pWeights[0], rate);
-    targetWeight(&_1C, pWeights[1], rate);
-    targetWeight(&_20, pWeights[2], rate);
-    targetWeight(&_24, pWeights[3], rate);
+    targetWeight(&mTrackWeights[0], pWeights[0], rate);
+    targetWeight(&mTrackWeights[1], pWeights[1], rate);
+    targetWeight(&mTrackWeights[2], pWeights[2], rate);
+    targetWeight(&mTrackWeights[3], pWeights[3], rate);
 
-    for (u32 i = 0; i < 4; i++) {
-        mXanimePlayer->changeTrackWeight(i, *(&_18 + i));
+    for (u32 i = 0; i < ARRAY_SIZE(mTrackWeights); i++) {
+        mXanimePlayer->changeTrackWeight(i, mTrackWeights[i]);
     }
 }
 
 void MarioAnimator::forceSetBlendWeight(const f32* pWeights) {
-    for (u32 i = 0; i < 4; i++) {
-        (&_18)[i] = pWeights[i];
-        mXanimePlayer->changeTrackWeight(i, (&_18)[i]);
+    for (u32 i = 0; i < ARRAY_SIZE(mTrackWeights); i++) {
+        mTrackWeights[i] = pWeights[i];
+        mXanimePlayer->changeTrackWeight(i, mTrackWeights[i]);
     }
 }
 
 void MarioAnimator::initWalkWeight() {
-    _18 = 0.0f;
-    _1C = 0.0f;
-    _20 = 0.0f;
-    _24 = 1.0f;
+    mTrackWeights[0] = 0.0f;
+    mTrackWeights[1] = 0.0f;
+    mTrackWeights[2] = 0.0f;
+    mTrackWeights[3] = 1.0f;
 }
 
 bool MarioAnimator::isLandingAnimationRun() const {
@@ -736,15 +736,12 @@ void MarioAnimator::setHipSlidingTilt(f32 stickX, f32 stickY) {
     f32 weights[4];
 
     weights[0] = (TVec2f(0.0f, 1.0f) - input).length();
-
     weights[1] = (TVec2f(0.0f, -1.0f) - input).length();
-
     weights[2] = (TVec2f(-1.0f, 0.0f) - input).length();
-
     weights[3] = (TVec2f(1.0f, 0.0f) - input).length();
 
     const f32 maxDist = 1.414213f;
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_SIZE(weights); i++) {
         if (weights[i] >= maxDist) {
             weights[i] = 0.0f;
         } else {
@@ -752,7 +749,7 @@ void MarioAnimator::setHipSlidingTilt(f32 stickX, f32 stickY) {
         }
     }
 
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < ARRAY_SIZE(weights); i++) {
         f32 w = weights[i];
         f32 w2 = w * w;
         if (w < 0.0f) {

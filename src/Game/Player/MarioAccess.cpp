@@ -255,7 +255,7 @@ namespace MarioAccess {
             return;
         }
 
-        pOut->set(getPlayerActor()->_F3CVec[getPlayerActor()->_F40]);
+        pOut->set(getPlayerActor()->_F3C[getPlayerActor()->_F40]);
     }
 
     void setTrans(const TVec3f& rTrans, u16) {

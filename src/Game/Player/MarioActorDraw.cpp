@@ -64,7 +64,7 @@ void MarioActor::initDrawAndModel() {
     _228 = new DrawAdaptor(MR::Functor(this, &MarioActor::drawScreenBlend), MR::DrawType_CenterScreenBlur);
     _22C = new DrawAdaptor(MR::Functor(this, &MarioActor::drawIndirect), MR::DrawType_0x24);
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         initModelManagerWithAnm("Luigi", "MarioAnime", true);
     } else {
         initModelManagerWithAnm("Mario", "MarioAnime", true);
@@ -121,7 +121,7 @@ void MarioActor::initDrawAndModel() {
         MR::CurrentHeapRestorer restorer(static_cast< JKRHeap* >(MR::getSceneHeapGDDR3()));
         _B7C = new JUTTexture(0x80, 0x40, GX_TF_RGB565);
 
-        for (u32 i = 0; i < 2; i++) {
+        for (u32 i = 0; i < ARRAY_SIZE(mMaskTextures); i++) {
             mMaskTextures[i] = new JUTTexture(8, 8, GX_TF_IA4);
             mMaskTextures[i]->mWrapS = 1;
             mMaskTextures[i]->mWrapT = 1;
@@ -143,7 +143,7 @@ void MarioActor::initBeeMario() {
     J3DModelX* model;
     const char* modelName;
     const char* archiveName;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         modelName = "BeeLuigi";
         archiveName = "BeeLuigi.arc";
     } else {
@@ -190,7 +190,7 @@ void MarioActor::initHopperMario() {
     J3DModelX* model;
     const char* modelName;
     const char* archiveName;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         modelName = "HopperLuigi";
         archiveName = "HopperLuigi.arc";
     } else {
@@ -224,7 +224,7 @@ void MarioActor::initIceMario() {
     J3DModelX* model;
     const char* modelName;
     const char* archiveName;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         modelName = "IceLuigi";
         archiveName = "IceLuigi.arc";
     } else {
@@ -267,7 +267,7 @@ void MarioActor::initInvincibleMario() {
     J3DModelX* model;
     const char* modelName;
     const char* archiveName;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         modelName = "InvincibleLuigi";
         archiveName = "InvincibleLuigi.arc";
     } else {
@@ -299,13 +299,13 @@ void MarioActor::initInvincibleMario() {
 }
 
 void MarioActor::initTeresaMario() {
-    const char* modelName = gIsLuigi ? "TeresaLuigi" : "TeresaMario";
+    const char* modelName = MarioActor::mLuigiMode ? "TeresaLuigi" : "TeresaMario";
     if (!MR::isLoadedObjectOrLayoutArchive(modelName)) {
         return;
     }
 
     _9A4 = new MarioParts(this, "テレサの皮", modelName, nullptr);
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         _9A4->_9C = "TeresaMario";
     }
 
@@ -324,7 +324,7 @@ void MarioActor::initTeresaMario() {
 }
 
 void MarioActor::initTornadoMario() {
-    const char* modelName = gIsLuigi ? "LuigiTornado" : "MarioTornado";
+    const char* modelName = MarioActor::mLuigiMode ? "LuigiTornado" : "MarioTornado";
     if (!MR::isLoadedObjectOrLayoutArchive(modelName)) {
         return;
     }
@@ -336,7 +336,7 @@ void MarioActor::initTornadoMario() {
 }
 
 void MarioActor::initBoneMario() {
-    const char* modelName = gIsLuigi ? "BoneLuigi" : "BoneMario";
+    const char* modelName = MarioActor::mLuigiMode ? "BoneLuigi" : "BoneMario";
 
     _A04 = new ModelHolder(modelName, true);
     _A04->initWithoutIter();
@@ -623,7 +623,7 @@ void MarioActor::initFace() {
     MR::hideJoint(mModels[0], "Face0");
     _A60 = 0;
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         _A5C = new ModelHolder("LuigiFace", true);
     } else {
         _A5C = new ModelHolder("MarioFace", true);
@@ -690,7 +690,7 @@ void MarioActor::updateFace() {
 
 void MarioActor::initBlur() {
     _B14 = 0;
-    for (u32 i = 0; i < 6; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(mModels); i++) {
         if (mModels[i] != nullptr) {
             const u16 jointNum = mModels[i]->mModelData->getDrawMtxNum();
             if (jointNum > _B14) {
@@ -699,8 +699,8 @@ void MarioActor::initBlur() {
         }
     }
 
-    for (u32 i = 0; i < 2; i++) {
-        for (u32 j = 0; j < 8; j++) {
+    for (u32 i = 0; i < ARRAY_SIZE(mBlurMatrices); i++) {
+        for (u32 j = 0; j < ARRAY_SIZE(*mBlurMatrices); j++) {
             mBlurMatrices[i][j] = new (0x20) Mtx[_B14];
 
             for (u32 k = 0; k < _B14; k++) {
@@ -929,7 +929,7 @@ void MarioActor::drawModelBlur() const {
     Mtx inv;
     PSMTXInverse(const_cast< TMtx34f& >(_AB0).toMtxPtr(), inv);
     MR::multMtx(inv, inv, MR::getCameraViewMtx());
-    for (u32 i = 1; i < 8; i++) {
+    for (u32 i = 1; i < ARRAY_SIZE(*mBlurMatrices); i++) {
         const u32 idx = static_cast< u32 >(i + _B12) & 7;
         model->setDrawViewBuffer(mBlurMatrices[_B10][idx][0]);
 

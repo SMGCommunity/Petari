@@ -143,7 +143,7 @@ void MarioActor::resetCondition() {
     _9C4->kill();
     MR::offCalcAnim(_9C4);
 
-    for (u32 i = 0; i < 11; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(mMario->_984); i++) {
         mMario->_984[i] = nullptr;
     }
 

@@ -281,7 +281,7 @@ u32 Mario::moveRelativePosition(u32) {
 u32 Mario::moveRelativePositionWall() {
     u32 moved = 0;
 
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(_8CC); i++) {
         Triangle* tri = _8CC[i];
         if (!tri->isValid()) {
             continue;

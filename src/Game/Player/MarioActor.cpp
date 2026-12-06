@@ -103,7 +103,7 @@ void MarioActor_DUMMY() {
     (void)JGeometry::TUtil< f32 >::acos(1.0f);
 }
 
-bool gIsLuigi;
+bool MarioActor::mLuigiMode;
 static f32 BASE_ROTATION = 0.0f;
 
 MarioActor::MarioActor(const char* pName) : LiveActor(pName), _1B0(0xFFFFFFFF) {
@@ -213,7 +213,7 @@ MarioActor::MarioActor(const char* pName) : LiveActor(pName), _1B0(0xFFFFFFFF) {
     mBlackHoleRotateAxis.zero();
     mPosRelativeToBlackHole.zero();
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < ARRAY_SIZE(mModels); i++) {
         mModels[i] = nullptr;
     }
 
@@ -325,9 +325,10 @@ struct DUMMY {
 
 void MarioActor::init2(const TVec3f& rA, const TVec3f& rB, s32 initialAnimation) {
     _8C = 1;
-    gIsLuigi = false;
+
+    MarioActor::mLuigiMode = false;
     if (MR::isPlayerLuigi()) {
-        gIsLuigi = true;
+        MarioActor::mLuigiMode = true;
     }
 
     mPosition.set(rA);
@@ -347,7 +348,7 @@ void MarioActor::init2(const TVec3f& rA, const TVec3f& rB, s32 initialAnimation)
     mMarioEffect = new MarioEffect(this);
     _214 = new CollisionShadow(100.0f, 40.0f);
     mConst = new MarioConst();
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         mConst->changeTable(1);
     }
 
@@ -443,16 +444,17 @@ void MarioActor::init2(const TVec3f& rA, const TVec3f& rB, s32 initialAnimation)
     _1D1 = 0;
     _A24 = 0;
     _A25 = 0;
-    _1D8 = new (0x20) FBO[MR::getFrameBufferWidth()];
-    _1DC = new (0x20) FBO[MR::getFrameBufferWidth()];
+    mRasterBuffers[0] = new (0x20) FBO[MR::getFrameBufferWidth()];
+    mRasterBuffers[1] = new (0x20) FBO[MR::getFrameBufferWidth()];
     _1E4 = 0.0f;
     _1E8 = 0;
     _1EC = 0.0f;
-    _F3CVec = new TVec3f[30];
+    _F3C = new TVec3f[30];
     _F40 = 0;
     _F42 = 1;
+
     for (int i = 0; i < 30; i++) {
-        _F3CVec[i].set(1.0f, 0.0f, 0.0f);
+        _F3C[i].set(1.0f, 0.0f, 0.0f);
     }
 
     _8C = 0;  // is this to indicate that we are in the process of initialization?
@@ -920,7 +922,7 @@ void MarioActor::movement() {
     calcAnimInMovement();
     _935 = false;
     mMario->_2D0 = 0.0f;
-    _F3CVec[_F40] = mMario->mFrontVec;
+    _F3C[_F40] = mMario->mFrontVec;
     _F40 = (u16)(_F40 + 1) % _F42;
 }
 
@@ -1252,7 +1254,7 @@ void MarioActor::updateSwingAction() {
     bool requestRush = isRequestRush();
     bool requestSpinJump2P = false;
     if (!requestRush) {
-        if (requestRush = isRequestSpinJump2P()) {
+        if ((requestRush = isRequestSpinJump2P())) {
             requestSpinJump2P = true;
         }
     }
@@ -1507,7 +1509,7 @@ void MarioActor::decLife(u16 amt) {
     }
 
     _388 = 0;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         if (mMaxHealth == 3) {
             return;
         }
@@ -2670,8 +2672,6 @@ void MarioActor::jumpHop() {
 }
 
 void MarioActor::calcCenterPos() {
-    // FIXME: optimized floats (needs to be separate)
-    // https://decomp.me/scratch/oy8tV
     if (_934 || _8C) {
         MR::copyJointPos(this, "Spine1", &_2A0);
 
@@ -2740,7 +2740,6 @@ void MarioActor::setPress(u8 myChar, s32 myInt) {
     }
 
     if (_39C == 0 || _39C == 2) {
-        // Missing instruction
         *mMario->_480 = *mMario->mGroundPolygon;
         *mMario->_484 = *mMario->_4C8;
     }

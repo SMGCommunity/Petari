@@ -107,7 +107,7 @@ MarioFoo::MarioFoo(MarioActor* pActor) : MarioState(pActor, MarioStatus_Foo) {
     _AC = 0;
     _AE = 0;
 
-    for (u32 i = 0; i < 64; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(_B0); i++) {
         _B0[i].zero();
         _3B0[i].zero();
     }

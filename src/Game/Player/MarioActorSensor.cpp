@@ -50,8 +50,8 @@ void MarioActor::setupSensors() {
 
     _7DC = 0;
 
-    for (s32 idx = 0; idx < ARRAY_SIZE(_4D0); idx++) {
-        _4D0[idx] = nullptr;
+    for (s32 idx = 0; idx < ARRAY_SIZE(mTornadoPullSensor); idx++) {
+        mTornadoPullSensor[idx] = nullptr;
     }
 
     for (s32 idx = 0; idx < ARRAY_SIZE(_428); idx++) {

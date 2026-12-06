@@ -106,7 +106,7 @@ void MarioAnimator::spinEntry() {
         playEffect("ファイアスピン");
         break;
     case 3:
-        if (gIsLuigi) {
+        if (MarioActor::mLuigiMode) {
             playEffect("ハチルイージスピン");
         } else {
             playEffect("ハチスピン");
@@ -134,7 +134,7 @@ void MarioAnimator::spinClose() {
         stopEffect("ファイアスピン");
         break;
     case 3:
-        if (gIsLuigi) {
+        if (MarioActor::mLuigiMode) {
             stopEffect("ハチルイージスピン");
         } else {
             stopEffect("ハチスピン");

@@ -2241,7 +2241,7 @@ void MarioSwim::startSpinDash() {
 
     mActor->setPunchHitTimer(mSpinDashTimer);
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         decOxygen(mActor->getConst().getTable()->mOxygenMax / 16);
     }
 }

@@ -108,11 +108,11 @@ CollisionShadow::CollisionShadow(f32 radius, f32 length) : NameObj("投影シャ
     _304 = 0;
     _307 = 1;
 
-    for (u32 i = 0; i < 128; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(_70); i++) {
         _70[i] = 0;
     }
 
-    for (u32 i = 0; i < 128; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(_F0); i++) {
         _F0[i] = 0;
     }
 
@@ -151,7 +151,7 @@ void CollisionShadow::create(const TVec3f& rPosition, const TVec3f& rDirection, 
     }
 
     MR::normalize(&side);
-    for (u32 i = 0; i < 8; i++) {
+    for (u32 i = 0; i < ARRAY_SIZE(corners); i++) {
         corners[i] = rPosition;
         if (i & 1) {
             corners[i] += vertical * _10;

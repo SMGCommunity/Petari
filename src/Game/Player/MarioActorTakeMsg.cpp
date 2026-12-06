@@ -190,15 +190,15 @@ void MarioActor::trySetLockOnTarget(HitSensor* pSensor) {
 }
 
 void MarioActor::tryCoinPull() {
-    for (u32 idx = 0; idx < ARRAY_SIZE(_4D0); idx++) {
-        if (_4D0[idx] == nullptr) {
+    for (u32 idx = 0; idx < ARRAY_SIZE(mTornadoPullSensor); idx++) {
+        if (mTornadoPullSensor[idx] == nullptr) {
             continue;
         }
 
-        if (MR::isDead(_4D0[idx]->mHost)) {
-            _4D0[idx] = nullptr;
+        if (MR::isDead(mTornadoPullSensor[idx]->mHost)) {
+            mTornadoPullSensor[idx] = nullptr;
         } else {
-            tryCoinPullOne(_4D0[idx]);
+            tryCoinPullOne(mTornadoPullSensor[idx]);
         }
     }
 }
@@ -218,16 +218,16 @@ void MarioActor::tryCoinPullInRush() {
 }
 
 void MarioActor::flushCoinPull() {
-    for (u32 idx = 0; idx < ARRAY_SIZE(_4D0); idx++) {
-        if (_4D0[idx] == nullptr) {
+    for (u32 idx = 0; idx < ARRAY_SIZE(mTornadoPullSensor); idx++) {
+        if (mTornadoPullSensor[idx] == nullptr) {
             continue;
         }
 
-        if (MR::isDead(_4D0[idx]->mHost)) {
-            _4D0[idx] = nullptr;
+        if (MR::isDead(mTornadoPullSensor[idx]->mHost)) {
+            mTornadoPullSensor[idx] = nullptr;
         } else {
-            tryGetItem(_4D0[idx]);
-            _4D0[idx] = nullptr;
+            tryGetItem(mTornadoPullSensor[idx]);
+            mTornadoPullSensor[idx] = nullptr;
         }
     }
 }
@@ -450,16 +450,16 @@ void MarioActor::tryTornadoPull(HitSensor* pSensor) {
                 return;
             }
 
-            for (s32 i = 0; i < 128; i++) {
-                if (_4D0[i] == pSensor) {
+            for (s32 i = 0; i < ARRAY_SIZE(mTornadoPullSensor); i++) {
+                if (mTornadoPullSensor[i] == pSensor) {
                     return;
                 }
             }
 
             if (pSensor->receiveMessage(ACTMES_ITEM_PULL, getSensor("body"))) {
-                for (s32 i = 0; i < 128; i++) {
-                    if (_4D0[i] == nullptr) {
-                        _4D0[i] = pSensor;
+                for (s32 i = 0; i < ARRAY_SIZE(mTornadoPullSensor); i++) {
+                    if (mTornadoPullSensor[i] == nullptr) {
+                        mTornadoPullSensor[i] = pSensor;
                         return;
                     }
                 }

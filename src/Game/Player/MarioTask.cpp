@@ -194,7 +194,7 @@ bool Mario::taskOnHandy(u32) {
 
 void Mario::startHipDropBlur() {
     if (isPlayerModeHopper()) {
-        if (gIsLuigi) {
+        if (MarioActor::mLuigiMode) {
             playEffect("ホッパー尻落ルイージ");
         } else {
             playEffect("ホッパー尻落");
@@ -204,7 +204,7 @@ void Mario::startHipDropBlur() {
         return;
     }
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         playEffect("尻落ルイージ");
     } else {
         playEffect("尻落");
@@ -215,7 +215,7 @@ void Mario::startHipDropBlur() {
 
 bool Mario::taskOnHipDropBlurHopper(u32) {
     if (!getPlayer()->mMovementStates._B || mMovementStates._1 || isStatusActive(MarioStatus_Swim)) {
-        if (gIsLuigi) {
+        if (MarioActor::mLuigiMode) {
             stopEffect("ホッパー尻落ルイージ");
         } else {
             stopEffect("ホッパー尻落");
@@ -229,7 +229,7 @@ bool Mario::taskOnHipDropBlurHopper(u32) {
 
 bool Mario::taskOnHipDropBlur(u32) {
     if (!getPlayer()->mMovementStates._B || mMovementStates._1 || isStatusActive(MarioStatus_Swim)) {
-        if (gIsLuigi) {
+        if (MarioActor::mLuigiMode) {
             stopEffect("尻落ルイージ");
         } else {
             stopEffect("尻落");

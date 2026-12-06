@@ -377,7 +377,7 @@ const char* MarioActor::changeMorphString(const char* name) const {
         if (item->_24 == hash) {
             const char* morph = item->_0[mPlayerMode];
             if (morph == nullptr || mPlayerMode == PlayerMode_Normal) {
-                if (gIsLuigi) {
+                if (MarioActor::mLuigiMode) {
                     if (item->_0[8] != nullptr) {
                         return item->_0[8];
                     }

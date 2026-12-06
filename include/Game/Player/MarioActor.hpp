@@ -66,8 +66,6 @@ class JAUDopplerAudibleChannel;
 class JAUDopplerAudibleAbsPos;
 typedef AudGenericAudible< 4, JAUDopplerAudibleChannel, JAUDopplerAudibleAbsPos > AudGeneric;
 
-extern bool gIsLuigi;  // (cc68 - 10000)(r13)
-
 class MarioActor : public LiveActor {
 public:
     MarioActor(const char*);
@@ -598,13 +596,7 @@ public:
     /* 0x1D0 */ u8 _1D0;
     /* 0x1D1 */ u8 _1D1;
     /* 0x1D4 */ f32 _1D4;
-    union {
-        /* 0x1D8 */ FBO* mRasterBuffers[2];
-        struct {
-            /* 0x1D8 */ FBO* _1D8;
-            /* 0x1DC */ FBO* _1DC;
-        };
-    };
+    /* 0x1D8 */ FBO* mRasterBuffers[2];
     /* 0x1E0 */ bool _1E0;
     /* 0x1E1 */ bool _1E1;
     /* 0x1E2 */ u8 _1E2;
@@ -734,7 +726,7 @@ public:
     /* 0x4B4 */ f32 _4B4;
     /* 0x4B8 */ TVec3f _4B8;
     /* 0x4C4 */ TVec3f _4C4;
-    /* 0x4D0 */ HitSensor* _4D0[128];
+    /* 0x4D0 */ HitSensor* mTornadoPullSensor[128];
     /* 0x6D0 */ bool _6D0;
     /* 0x6D4 */ f32 _6D4;
     /* 0x6D8 */ f32 _6D8;
@@ -825,47 +817,17 @@ public:
     /* 0xA68 */ f32 _A68;
     /* 0xA6C */ u16 _A6C;
     /* 0xA6E */ u8 _A6E;
-    union {
-        struct {
-            /* 0xA70 */ Mtx* _A70[8];
-            /* 0xA90 */ Mtx* _A90[8];
-        };
-        /* 0xA70 */ Mtx* mBlurMatrices[2][8];
-    };
+    /* 0xA70 */ Mtx* mBlurMatrices[2][8];
     /* 0xAB0 */ TMtx34f _AB0;
     /* 0xAE0 */ TMtx34f _AE0;
     /* 0xB10 */ u16 _B10;
     /* 0xB12 */ u16 _B12;
     /* 0xB14 */ u16 _B14;
     /* 0xB18 */ TVec3f _B18;
-    union {
-        /* 0xB24 */ TVec2f mScreenBoxMin;
-        struct {
-            /* 0xB24 */ f32 _B24;
-            /* 0xB28 */ f32 _B28;
-        };
-    };
-    union {
-        /* 0xB2C */ TVec2f mScreenBoxMax;
-        struct {
-            /* 0xB2C */ f32 _B2C;
-            /* 0xB30 */ f32 _B30;
-        };
-    };
-    union {
-        /* 0xB34 */ TVec2f mScreenBoxPos;
-        struct {
-            /* 0xB34 */ f32 _B34;
-            /* 0xB38 */ f32 _B38;
-        };
-    };
-    union {
-        /* 0xB3C */ TVec2f mScreenBoxSize;
-        struct {
-            /* 0xB3C */ f32 _B3C;
-            /* 0xB40 */ f32 _B40;
-        };
-    };
+    /* 0xB24 */ TVec2f mScreenBoxMin;
+    /* 0xB2C */ TVec2f mScreenBoxMax;
+    /* 0xB34 */ TVec2f mScreenBoxPos;
+    /* 0xB3C */ TVec2f mScreenBoxSize;
     /* 0xB44 */ void* _B44;
     /* 0xB48 */ FootPrint* _B48;
     /* 0xB4C */ IceStep** _B4C;
@@ -881,13 +843,7 @@ public:
     /* 0xB74 */ u16 _B74;
     /* 0xB78 */ J3DAnmTexPattern* mEyeRes;
     /* 0xB7C */ JUTTexture* _B7C;
-    union {
-        /* 0xB80 */ JUTTexture* mMaskTextures[2];
-        struct {
-            /* 0xB80 */ JUTTexture* _B80;
-            /* 0xB84 */ JUTTexture* _B84;
-        };
-    };
+    /* 0xB80 */ JUTTexture* mMaskTextures[2];
     /* 0xB88 */ u16 _B88;
     /* 0xB8C */ MarioNullBck* mNullAnimation;
     /* 0xB90 */ bool _B90;
@@ -969,20 +925,9 @@ public:
     /* 0xF21 */ bool _F21;
     /* 0xF24 */ HitSensor* _F24;
     /* 0xF28 */ u16 _F28;
-    /* 0xF2C */
-
-    union {
-        /* 0xF2C */ u32 _F2C;
-        /* 0xF2C */ TVec3f _F2CVec;
-    };
-
+    /* 0xF2C */ TVec3f _F2C;
     /* 0xF38 */ u8 _F38;
-
-    union {
-        /* 0xF3C */ AudGeneric* _F3C;
-        /* 0xF3C */ TVec3f* _F3CVec;
-    };
-
+    /* 0xF3C */ TVec3f* _F3C;
     /* 0xF40 */ u16 _F40;
     /* 0xF42 */ u16 _F42;
     /* 0xF44 */ bool _F44;
@@ -1005,6 +950,8 @@ public:
     /* 0xFC8 */ MatrixValueGetter* _FC8;
     /* 0xFCC */ bool _FCC;
     /* 0xFCD */ bool _FCD;
+
+    static bool mLuigiMode;
 };
 
 // header defined since these actually get defined in CamHeliEffector

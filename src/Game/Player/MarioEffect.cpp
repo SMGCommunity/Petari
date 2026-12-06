@@ -91,7 +91,7 @@ namespace {
 
 void MarioEffect::execute(JPABaseEmitter* pEmitter) {
     s32 idx = 0;
-    for (s32 i = 0; i < 256; i++) {
+    for (s32 i = 0; i < ARRAY_SIZE(_54); i++) {
         if (_54[i]._68 == pEmitter) {
             break;
         }
@@ -104,15 +104,15 @@ void MarioEffect::execute(JPABaseEmitter* pEmitter) {
 
 JPABaseEmitter* MarioEffect::addRequest(const char* pEffectName, MtxPtr pMtx) {
     u32 requestIndex = 0;
-    for (; requestIndex < 256; requestIndex++) {
+    for (; requestIndex < ARRAY_SIZE(_54); requestIndex++) {
         if (_54[requestIndex]._68 == nullptr) {
             break;
         }
     }
 
-    if (requestIndex == 256) {
+    if (requestIndex == ARRAY_SIZE(_54)) {
         requestIndex = 0;
-        for (s32 i = 1; i < 256; i++) {
+        for (s32 i = 1; i < ARRAY_SIZE(_54); i++) {
             if (_54[i]._0 > _54[requestIndex]._0) {
                 requestIndex = i;
             }
@@ -129,7 +129,7 @@ JPABaseEmitter* MarioEffect::addRequest(const char* pEffectName, MtxPtr pMtx) {
     JPABaseEmitter* baseEmitter = emitter->getParticleEmitter(0)->mEmitter;
     target->_68 = baseEmitter;
 
-    for (s32 i = 0; i < 256; i++) {
+    for (s32 i = 0; i < ARRAY_SIZE(_54); i++) {
         if (requestIndex != i && _54[i]._68 == target->_68) {
             _54[i]._68 = nullptr;
         }
@@ -181,7 +181,7 @@ void MarioActor::initMaterialEffect() {
     MaterialEffectEntry* entry = cMaterialEffectTable;
     u32 entryCount = 0;
     while (entry->mName != nullptr) {
-        for (u32 i = 0; i < 7; i++) {
+        for (u32 i = 0; i < ARRAY_SIZE(entry->mEffects); i++) {
             if (entry->mEffects[i] == nullptr) {
                 continue;
             }

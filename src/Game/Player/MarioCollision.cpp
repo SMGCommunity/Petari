@@ -568,7 +568,7 @@ void Mario::checkAllWall(const TVec3f& rPosition, f32 radius) {
 
     const HitInfo* walls[3];
 
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < ARRAY_SIZE(walls); i++) {
         walls[i] = nullptr;
     }
 

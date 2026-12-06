@@ -32,8 +32,8 @@ void MarioActor::initMember() {
     _1D0 = 0;
     _1D1 = 0;
     _1D4 = 0.0f;
-    _1D8 = nullptr;
-    _1DC = nullptr;
+    mRasterBuffers[0] = nullptr;
+    mRasterBuffers[1] = nullptr;
     _1E0 = 0;
     _1E1 = 0;
     _1E2 = 0;
@@ -57,7 +57,7 @@ void MarioActor::initMember() {
     mMarioAnim = nullptr;
     mMarioEffect = nullptr;
     mConst = nullptr;
-    gIsLuigi = false;
+    MarioActor::mLuigiMode = false;
     _240.x = 0.0f;
     _240.y = 1.0f;
     _240.z = 0.0f;
@@ -163,8 +163,8 @@ void MarioActor::initMember() {
     _4B4 = 0.0f;
     _4B8.zero();
     _4C4.zero();
-    for (int i = 0; i < ARRAY_SIZE(_4D0); i++) {
-        _4D0[i] = 0;
+    for (int i = 0; i < ARRAY_SIZE(mTornadoPullSensor); i++) {
+        mTornadoPullSensor[i] = 0;
     }
 
     _6D0 = false;
@@ -271,9 +271,9 @@ void MarioActor::initMember() {
     _A68 = 0.0f;
     _A6C = 0;
     _A6E = 0;
-    for (int i = 0; i < ARRAY_SIZE(_A70); i++) {
-        _A70[i] = nullptr;
-        _A90[i] = nullptr;
+    for (int i = 0; i < ARRAY_SIZE(*mBlurMatrices); i++) {
+        mBlurMatrices[0][i] = nullptr;
+        mBlurMatrices[1][i] = nullptr;
     }
 
     PSMTXIdentity(_AB0.toMtxPtr());
@@ -282,14 +282,14 @@ void MarioActor::initMember() {
     _B12 = 0;
     _B14 = 0;
     _B18.zero();
-    _B28 = 0.0f;
-    _B24 = 0.0f;
-    _B30 = 0.0f;
-    _B2C = 0.0f;
-    _B38 = 0.0f;
-    _B34 = 0.0f;
-    _B40 = 0.0f;
-    _B3C = 0.0f;
+    mScreenBoxMin.y = 0.0f;
+    mScreenBoxMin.x = 0.0f;
+    mScreenBoxMax.y = 0.0f;
+    mScreenBoxMax.x = 0.0f;
+    mScreenBoxPos.y = 0.0f;
+    mScreenBoxPos.x = 0.0f;
+    mScreenBoxSize.y = 0.0f;
+    mScreenBoxSize.x = 0.0f;
     _B44 = 0;
     _B48 = nullptr;
     _B4C = 0;
@@ -308,8 +308,8 @@ void MarioActor::initMember() {
     _B74 = 0;
     mEyeRes = nullptr;
     _B7C = 0;
-    _B80 = 0;
-    _B84 = 0;
+    mMaskTextures[0] = 0;
+    mMaskTextures[1] = 0;
     _B88 = 0;
     mNullAnimation = nullptr;
     _B90 = 0;
@@ -380,9 +380,9 @@ void MarioActor::initMember() {
     _F21 = 0;
     _F24 = 0;
     _F28 = 0;
-    _F2CVec.zero();
+    _F2C.zero();
     _F38 = 0;
-    _F3C = 0;
+    _F3C = nullptr;
     _F40 = 0;
     _F42 = 0;
     _F44 = 0;

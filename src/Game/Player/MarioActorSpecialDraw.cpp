@@ -35,14 +35,14 @@ void MarioActorSpecialDraw_FORCE_MATCH_SDATA2() {
 
 void MarioActor::initScreenBox() {
     _B44 = new (32) u8[0x20000];
-    _B28 = 0.0f;
-    _B24 = 0.0f;
-    _B30 = 0.0f;
-    _B2C = 0.0f;
-    _B38 = 0.0f;
-    _B34 = 0.0f;
-    _B40 = 0.0f;
-    _B3C = 0.0f;
+    mScreenBoxMin.y = 0.0f;
+    mScreenBoxMin.x = 0.0f;
+    mScreenBoxMax.y = 0.0f;
+    mScreenBoxMax.x = 0.0f;
+    mScreenBoxPos.y = 0.0f;
+    mScreenBoxPos.x = 0.0f;
+    mScreenBoxSize.y = 0.0f;
+    mScreenBoxSize.x = 0.0f;
 }
 
 bool MarioActor::isUseScreenBox() const {
@@ -76,10 +76,10 @@ void MarioActor::calcScreenBoxRange() {
     f32 range = radius.length();
     minimum = center - TVec2f(range, range);
     maximum = center + TVec2f(range, range);
-    _B24 = minimum.x < maximum.x ? minimum.x : maximum.x;
-    _B2C = minimum.x > maximum.x ? minimum.x : maximum.x;
-    _B28 = minimum.y < maximum.y ? minimum.y : maximum.y;
-    _B30 = minimum.y > maximum.y ? minimum.y : maximum.y;
+    mScreenBoxMin.x = minimum.x < maximum.x ? minimum.x : maximum.x;
+    mScreenBoxMax.x = minimum.x > maximum.x ? minimum.x : maximum.x;
+    mScreenBoxMin.y = minimum.y < maximum.y ? minimum.y : maximum.y;
+    mScreenBoxMax.y = minimum.y > maximum.y ? minimum.y : maximum.y;
     MR::convertScreenPosToFrameBufferPos(&frameMin, mScreenBoxMin);
     MR::convertScreenPosToFrameBufferPos(&frameMax, mScreenBoxMax);
     s16 left = static_cast< s32 >(frameMin.x) & ~1;
@@ -105,11 +105,11 @@ void MarioActor::calcScreenBoxRange() {
         height = 2;
     }
 
-    _B34 = left;
-    _B38 = top;
-    _B3C = width;
-    _B40 = height;
-    TBox2f capture(_B34, _B38, _B34 + _B3C, _B38 + _B40);
+    mScreenBoxPos.x = left;
+    mScreenBoxPos.y = top;
+    mScreenBoxSize.x = width;
+    mScreenBoxSize.y = height;
+    TBox2f capture(mScreenBoxPos.x, mScreenBoxPos.y, mScreenBoxPos.x + mScreenBoxSize.x, mScreenBoxPos.y + mScreenBoxSize.y);
     s32 screenHeight = MR::getScreenHeight();
     TBox2f screen(0.0f, 0.0f, MR::getFrameBufferWidth(), screenHeight);
     TBox2f clipped(capture);
@@ -119,10 +119,10 @@ void MarioActor::calcScreenBoxRange() {
         clipped.f.zero();
     }
 
-    _B34 = clipped.i.x;
-    _B38 = clipped.i.y;
-    _B3C = clipped.getWidth();
-    _B40 = clipped.getHeight();
+    mScreenBoxPos.x = clipped.i.x;
+    mScreenBoxPos.y = clipped.i.y;
+    mScreenBoxSize.x = clipped.getWidth();
+    mScreenBoxSize.y = clipped.getHeight();
 }
 
 void MarioActor::captureScreenBox() const {
@@ -130,12 +130,12 @@ void MarioActor::captureScreenBox() const {
         return;
     }
 
-    if (_B3C < 1.0f || _B40 < 1.0f) {
+    if (mScreenBoxSize.x < 1.0f || mScreenBoxSize.y < 1.0f) {
         return;
     }
 
-    GXSetTexCopyDst(_B3C, _B40, GX_TF_RGB565, GX_FALSE);
-    GXSetTexCopySrc(_B34, _B38, _B3C, _B40);
+    GXSetTexCopyDst(mScreenBoxSize.x, mScreenBoxSize.y, GX_TF_RGB565, GX_FALSE);
+    GXSetTexCopySrc(mScreenBoxPos.x, mScreenBoxPos.y, mScreenBoxSize.x, mScreenBoxSize.y);
     GXSetColorUpdate(GX_FALSE);
     GXSetAlphaUpdate(GX_TRUE);
 
@@ -153,7 +153,7 @@ void MarioActor::writeBackScreenBox() const {
         return;
     }
 
-    if (_B3C < 1.0f || _B40 < 1.0f) {
+    if (mScreenBoxSize.x < 1.0f || mScreenBoxSize.y < 1.0f) {
         return;
     }
 
@@ -161,7 +161,7 @@ void MarioActor::writeBackScreenBox() const {
     TVec2f minimum;
     TVec2f maximum;
     TDDraw::setup(1, 0, 2);
-    GXInitTexObj(&texture, _B44, _B3C, _B40, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&texture, _B44, mScreenBoxSize.x, mScreenBoxSize.y, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
     GXLoadTexObj(&texture, GX_TEXMAP0);
     MR::convertFrameBufferPosToScreenPos(&minimum, mScreenBoxPos);
     MR::convertFrameBufferPosToScreenPos(&maximum, mScreenBoxPos + mScreenBoxSize + TVec2f(0.99f, 0.99f));
@@ -559,12 +559,12 @@ void MarioActor::drawColdWaterDamage() const {
     u16 width = MR::getFrameBufferWidth();
     TDDraw::setup(1, 0, 2);
     u16 current = 0;
-    GXInitTexObj(&textures[0], _1D8, width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObj(&textures[1], _1DC, width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&textures[0], mRasterBuffers[0], width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&textures[1], mRasterBuffers[1], width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
     GXSetLineWidth(6, GX_TO_ZERO);
     GXSetTexCopyDst(width, 4, GX_TF_RGB565, GX_FALSE);
     GXSetTexCopySrc(0, 0, width, 4);
-    GXCopyTex(_1D8, GX_FALSE);
+    GXCopyTex(mRasterBuffers[0], GX_FALSE);
     f32 textureStep = 1.0f / static_cast< f32 >(stripHeight);
     f32 frequency = 89.0f * MR::sin((TWO_PI * mMario->mSwim->mColdWaterDamageInterval) / 120.0f);
 
@@ -641,12 +641,12 @@ void MarioActor::drawRasterScroll(f32 amplitude, s16 period, f32 wavelength) con
     u16 width = MR::getFrameBufferWidth();
     TDDraw::setup(1, 0, 2);
     u16 current = 0;
-    GXInitTexObj(&textures[0], _1D8, width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObj(&textures[1], _1DC, width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&textures[0], mRasterBuffers[0], width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj(&textures[1], mRasterBuffers[1], width, 4, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
     GXSetLineWidth(6, GX_TO_ZERO);
     GXSetTexCopyDst(width, 4, GX_TF_RGB565, GX_FALSE);
     GXSetTexCopySrc(0, 0, width, 4);
-    GXCopyTex(_1D8, GX_FALSE);
+    GXCopyTex(mRasterBuffers[0], GX_FALSE);
     f32 textureStep = 1.0f / static_cast< f32 >(stripHeight);
     f32 phase = (_37C * JMath::TAngleConstant_< f32 >::RADIAN_DEG360()) / period;
     f32 spatialPhase = TWO_PI / wavelength;
@@ -792,7 +792,7 @@ void MarioActor::drawSphereMask() const {
 }
 
 void MarioActor::initDarkMask() {
-    for (u32 texture = 0; texture < 2; texture++) {
+    for (u32 texture = 0; texture < ARRAY_SIZE(mMaskTextures); texture++) {
         u8* image = mMaskTextures[texture]->mImage;
 
         for (u32 y = 0; y < 8; y++) {

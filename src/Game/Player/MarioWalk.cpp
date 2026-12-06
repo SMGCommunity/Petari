@@ -440,7 +440,7 @@ void Mario::decideWalkAnimation() {
 
     f32 f7 = 0.9f;
 
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         f7 = 0.3f;
     }
 
@@ -475,7 +475,7 @@ void Mario::decideWalkAnimation() {
 void Mario::doBrakingAnimation() {
     changeAnimation("歩行制動ブレーキ", 1);
     getAnimator()->getXanimePlayer()->_20->mAttribute = 1;
-    if (gIsLuigi) {
+    if (MarioActor::mLuigiMode) {
         getAnimator()->getXanimePlayer()->changeSpeed(0.5f);
     }
 
@@ -538,7 +538,7 @@ void Mario::updateBrakeAnimation() {
         stopAnimation(nullptr);
     }
 
-    if (!gIsLuigi) {
+    if (!MarioActor::mLuigiMode) {
         return;
     }
 
