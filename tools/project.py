@@ -1947,15 +1947,24 @@ def generate_compile_commands(
                     cflags.append(flag)
                     continue
 
+        # See https://github.com/clangd/clangd/issues/108#issuecomment-2644478922
+        def normalize_path(path: Path) -> str:
+            s = path.resolve().as_posix()
+
+            if len(s) >= 2 and s[1] == ':':
+                s = s[0].lower() + s[1:]
+
+            return s
+
         append_cflags(obj.options["cflags"])
         append_cflags(obj.options["extra_cflags"])
         cflags.extend(config.extra_clang_flags)
         cflags.extend(obj.options["extra_clang_flags"])
 
         unit_config = {
-            "directory": Path.cwd(),
-            "file": obj.src_path,
-            "output": obj.src_obj_path,
+            "directory": normalize_path(Path.cwd()),
+            "file": normalize_path(obj.src_path),
+            "output": normalize_path(obj.src_obj_path),
             "arguments": [
                 "clang",
                 "-nostdinc",
@@ -1963,9 +1972,9 @@ def generate_compile_commands(
                 "--target=powerpc-eabi",
                 *cflags,
                 "-c",
-                obj.src_path,
+                normalize_path(obj.src_path),
                 "-o",
-                obj.src_obj_path,
+                normalize_path(obj.src_obj_path),
             ],
         }
         clangd_config.append(unit_config)
