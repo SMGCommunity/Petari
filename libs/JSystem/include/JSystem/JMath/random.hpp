@@ -7,29 +7,27 @@ namespace JMath {
     public:
         TRandom_fast_() {};
 
-        TRandom_fast_(u32);
+        TRandom_fast_(u32 seed);
 
-        inline u32 rand() {
-            return mSeed = 0x19660d * mSeed + 0x3c6ef35f;
-            ;
+        u32 rand() {
+            return mSeed = 0x19660D * mSeed + 0x3C6EF35F;
         }
 
-        inline float getRandF() {
+        f32 getRandF() {
             // !@bug UB: in C++ it's not legal to read from an union member other
             // than the last one that was written to.
             union {
                 f32 f;
                 u32 s;
             } out;
-            out.s = (rand() >> 9) | 0x3f800000;
+            out.s = (rand() >> 9) | 0x3F800000;
             return out.f - 1;
         }
 
-        inline u32 getRand(u32 range) {
+        u32 getRand(u32 range) {
             return (rand() >> 9) % range;
         }
 
-        u32 mSeed;
+        /* 0x0 */ u32 mSeed;
     };
-
-}  // namespace JMath
+};  // namespace JMath
