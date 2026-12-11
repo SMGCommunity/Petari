@@ -22,7 +22,7 @@ WalkerStateBlowDamage::WalkerStateBlowDamage(LiveActor* pHost, TVec3f* pDirectio
 }
 
 void WalkerStateBlowDamage::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateBlowDamage, WalkerStateBlowDamageNrvBlow));
 }
 

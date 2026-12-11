@@ -41,7 +41,7 @@ void RabbitStateWaitStart::init() {
 }
 
 void RabbitStateWaitStart::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
 }

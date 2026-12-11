@@ -8,7 +8,7 @@ PoltaWaitStart::PoltaWaitStart(Polta* pPolta) : PoltaActionBase("ポルタ開始
 }
 
 void PoltaWaitStart::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     PoltaFunction::killLeftArm(getHost());
     PoltaFunction::killRightArm(getHost());
     MR::hideModel(getHost());

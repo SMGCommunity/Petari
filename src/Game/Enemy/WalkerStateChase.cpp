@@ -29,7 +29,7 @@ WalkerStateChase::WalkerStateChase(LiveActor* pHost, TVec3f* pDirection, WalkerS
 }
 
 void WalkerStateChase::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateChase, WalkerStateChaseNrvStart));
 }
 

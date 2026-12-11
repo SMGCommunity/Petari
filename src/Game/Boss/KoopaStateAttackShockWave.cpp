@@ -40,7 +40,7 @@ void KoopaStateAttackShockWave::init() {
 }
 
 void KoopaStateAttackShockWave::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     mAttacks = 0;
 
     MR::validateHitSensor(mHost, "AttackHipDrop");

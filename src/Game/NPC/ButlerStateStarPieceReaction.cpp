@@ -22,7 +22,7 @@ void ButlerStateStarPieceReaction::init() {
 
 void ButlerStateStarPieceReaction::appear() {
     _14 = true;
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(ButlerStateStarPieceReaction, ButlerStateStarPieceReactionNrvWait));
 }

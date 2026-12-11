@@ -105,7 +105,7 @@ void DinoPackunBattleVs2Lv1::appear() {
         getHost()->makeActorAppeared();
     }
 
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     if (_3C) {
         mStateFire->requestFireDirect();
     }

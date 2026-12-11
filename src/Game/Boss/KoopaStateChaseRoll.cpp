@@ -56,7 +56,7 @@ void KoopaStateChaseRoll::init() {
 void KoopaStateChaseRoll::appear() {
     MR::zeroVelocity(mHost);
 
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     MR::validateHitSensor(mHost, "ChaseRollFace");
     MR::validateHitSensor(mHost, "ChaseRollAttack");

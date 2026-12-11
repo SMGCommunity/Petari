@@ -41,7 +41,7 @@ void KoopaDemoFallToPlanetVs3Lv3::init() {
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     KoopaFunction::getKoopaPlanetShadow(mHost)->kill();
     KoopaFunction::endFaceCtrl(mHost, -1);

@@ -23,7 +23,7 @@ void TombSpiderStateSwoon::init() {
 }
 
 void TombSpiderStateSwoon::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(TombSpiderStateSwoon, TombSpiderStateSwoonNrvStart));
 }
 

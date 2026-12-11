@@ -26,7 +26,7 @@ PoltaStatePunch::PoltaStatePunch(Polta* pPolta)
 
 void PoltaStatePunch::appear() {
     mIsActionAffectBody = true;
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(PoltaStatePunch, PoltaStatePunchNrvStart));
 }
 

@@ -67,7 +67,7 @@ void BossKameckStateBattle::init() {
 }
 
 void BossKameckStateBattle::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     startMove();
     MR::onCalcGravity(mHost);

@@ -13,7 +13,7 @@ DinoPackunStateAwake::DinoPackunStateAwake(DinoPackun* pHost) : ActorStateBase< 
 }
 
 void DinoPackunStateAwake::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(DinoPackunStateAwake, DinoPackunStateAwakeNrvFind));
 }
 

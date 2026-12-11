@@ -50,7 +50,7 @@ WalkerStateRunaway::WalkerStateRunaway(LiveActor* pHost, TVec3f* pDirection, Wal
 }
 
 void WalkerStateRunaway::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateRunaway, WalkerStateRunawayNrvWait));
     _18 = 0;
 }

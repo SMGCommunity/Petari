@@ -33,7 +33,7 @@ PoltaStateGenerateRock::PoltaStateGenerateRock(Polta* pPolta)
 }
 
 void PoltaStateGenerateRock::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(PoltaStateGenerateRock, PoltaStateGenerateRockNrvSign));
     mIndexIntoPattern = 0;
 }

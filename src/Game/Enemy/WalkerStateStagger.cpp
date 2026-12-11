@@ -35,7 +35,7 @@ WalkerStateStagger::WalkerStateStagger(LiveActor* pHost, TVec3f* pDirection, Wal
 }
 
 void WalkerStateStagger::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateStagger, WalkerStateStaggerNrvStagger));
 }
 

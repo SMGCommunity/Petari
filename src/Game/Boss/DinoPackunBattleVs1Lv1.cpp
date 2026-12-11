@@ -33,7 +33,7 @@ void DinoPackunBattleVs1Lv1::appear() {
         getHost()->makeActorAppeared();
     }
 
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(DinoPackunBattleVs1Lv1, DinoPackunBattleVs1Lv1NrvStart));
 }
 

@@ -41,7 +41,7 @@ void TombSpiderActionBase::init() {
 void TombSpiderActionBase::appear() {
     mPosZ = mParent->mPosition.z;
     mEnergy = ::sEnergyMax;
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 }
 
 bool TombSpiderActionBase::updateWait(s32 minWaitTime, s32 maxWaitTime) {

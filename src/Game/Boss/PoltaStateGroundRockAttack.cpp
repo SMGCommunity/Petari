@@ -31,7 +31,7 @@ PoltaStateGroundRockAttack::PoltaStateGroundRockAttack(Polta* pPolta)
 }
 
 void PoltaStateGroundRockAttack::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(PoltaStateGenerateBombTeresa, PoltaStateGroundRockAttackNrvSign));
 }
 

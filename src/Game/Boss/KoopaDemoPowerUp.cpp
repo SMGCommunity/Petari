@@ -39,7 +39,7 @@ void KoopaDemoPowerUp::init() {
 }
 
 void KoopaDemoPowerUp::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(KoopaDemoPowerUp, KoopaDemoPowerUpNrvWaitDemo));
 }

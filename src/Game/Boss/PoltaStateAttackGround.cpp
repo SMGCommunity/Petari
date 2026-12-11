@@ -29,7 +29,7 @@ PoltaStateAttackGround::PoltaStateAttackGround(Polta* pPolta) : ActorStateBase< 
 const char* unusedDamage = "Damage";
 
 void PoltaStateAttackGround::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     mIsAffectBody = true;
     setNerve(GET_NERVE(PoltaStateAttackGround, PoltaStateAttackGroundNrvStart));
 }

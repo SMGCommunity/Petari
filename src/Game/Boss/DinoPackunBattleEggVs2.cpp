@@ -44,7 +44,7 @@ void DinoPackunBattleEggVs2::init() {
 }
 
 void DinoPackunBattleEggVs2::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     getHost()->mTail->lockNodePosition(1);
     mStateFire->requestFireDirect();
     setNerve(GET_NERVE(DinoPackunBattleEgg, DinoPackunBattleEggVs2NrvTurn));

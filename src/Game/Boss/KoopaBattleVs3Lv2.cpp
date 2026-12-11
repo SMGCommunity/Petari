@@ -40,7 +40,7 @@ void KoopaBattleVs3Lv2::init() {
 }
 
 void KoopaBattleVs3Lv2::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvAttackFire));
 }

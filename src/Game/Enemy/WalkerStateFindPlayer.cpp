@@ -31,7 +31,7 @@ WalkerStateFindPlayer::WalkerStateFindPlayer(LiveActor* pHost, TVec3f* pDirectio
 }
 
 void WalkerStateFindPlayer::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateFindPlayer, WalkerStateFindPlayerNrvFind));
 }
 

@@ -61,7 +61,7 @@ void PoltaBattleLv2::appear() {
     if (MR::isDead(getHost())) {
         getHost()->makeActorAppeared();
     }
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     mPoltaHP = ::sMaxHP;
     PoltaFunction::setBodyHP(getHost(), ::sMaxHP);
     PoltaFunction::startArm(getHost());

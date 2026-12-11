@@ -33,7 +33,7 @@ DinoPackunStateDamage::DinoPackunStateDamage(DinoPackun* pHost) : ActorStateBase
 }
 
 void DinoPackunStateDamage::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(DinoPackunStateDamage, DinoPackunStateDamageNrvPunched));
 }

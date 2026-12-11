@@ -51,7 +51,7 @@ void RabbitStateCaught::init() {
 }
 
 void RabbitStateCaught::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     MR::requestStartDemoMarioPuppetable(this, mHost, "捕まり", GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvCaught),
                                         GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvTryStartDemo));

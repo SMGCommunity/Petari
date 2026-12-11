@@ -61,7 +61,7 @@ void KoopaStateAttackHipDrop::appear() {
     MR::onCalcGravity(mHost);
     MR::onBind(mHost);
 
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     MR::validateHitSensor(mHost, "AttackHipDrop");
 

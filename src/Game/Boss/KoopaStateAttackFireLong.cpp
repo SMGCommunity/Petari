@@ -29,7 +29,7 @@ void KoopaStateAttackFireLong::init() {
 }
 
 void KoopaStateAttackFireLong::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     KoopaFunction::startFaceCtrl(mHost);
 

@@ -34,7 +34,7 @@ WalkerStateWander::WalkerStateWander(LiveActor* pHost, TVec3f* pDirection, Walke
 }
 
 void WalkerStateWander::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateWander, WalkerStateWanderNrvWait));
 }
 

@@ -27,7 +27,7 @@ WalkerStateBindStarPointer::WalkerStateBindStarPointer(LiveActor* pHost, AnimSca
 }
 
 void WalkerStateBindStarPointer::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(WalkerStateBindStarPointer, WalkerStateBindStarPointerNrvBind));
 }
 

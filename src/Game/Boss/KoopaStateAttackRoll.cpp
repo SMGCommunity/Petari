@@ -63,7 +63,7 @@ void KoopaStateAttackRoll::init() {
 void KoopaStateAttackRoll::appear() {
     MR::zeroVelocity(mHost);
 
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     MR::validateHitSensor(mHost, "AttackRoll");
     MR::validateHitSensor(mHost, "AttackRollReceiver");

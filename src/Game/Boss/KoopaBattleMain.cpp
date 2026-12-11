@@ -78,7 +78,7 @@ void KoopaBattleMain::init() {
 }
 
 void KoopaBattleMain::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     _2C = true;
 
     if (KoopaFunction::isKoopaVs1(mHost)) {

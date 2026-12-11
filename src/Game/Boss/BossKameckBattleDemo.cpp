@@ -66,7 +66,7 @@ void BossKameckBattleDemo::init() {
 }
 
 void BossKameckBattleDemo::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     mDemoPos->appear();
 }
 

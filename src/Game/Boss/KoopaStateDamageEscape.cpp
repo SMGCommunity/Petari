@@ -88,7 +88,7 @@ void KoopaStateDamageEscape::init() {
 }
 
 void KoopaStateDamageEscape::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     KoopaFunction::endKoopaCamera(mHost, "逃走開始", false);
     MR::validateHitSensor(mHost, "ReceiverTail");

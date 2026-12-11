@@ -35,7 +35,7 @@ void PoltaStateStagger::setActionName(const char* pActionName) {
 }
 
 void PoltaStateStagger::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(PoltaStateStagger, PoltaStateStaggerNrvWait));
 }
 

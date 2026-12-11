@@ -32,7 +32,7 @@ void KoopaStateJumpAway::init() {
 }
 
 void KoopaStateJumpAway::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
 
     setNerve(GET_NERVE(KoopaStateJumpAway, KoopaStateJumpAwayNrvJumpStart));
 }

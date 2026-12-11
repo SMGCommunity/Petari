@@ -24,7 +24,7 @@ void DinoPackunStateFire::init() {
 }
 
 void DinoPackunStateFire::appear() {
-    mIsDead = false;
+    ActorStateBaseInterface::appear();
     setNerve(GET_NERVE(DinoPackunStateFire, DinoPackunStateFireNrvNormal));
 }
 
