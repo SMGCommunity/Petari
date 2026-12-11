@@ -46,7 +46,7 @@ void KoopaDemoFallToPlanetVs3Lv2::appear() {
 }
 
 void KoopaDemoFallToPlanetVs3Lv2::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     KoopaFunction::endKoopaCamera(mHost, "惑星Ｌｖ２まで落下（後半）", false);
 }

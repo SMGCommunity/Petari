@@ -78,7 +78,7 @@ void KoopaStateChaseRoll::appear() {
 }
 
 void KoopaStateChaseRoll::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     MR::invalidateHitSensor(mHost, "ChaseRollFace");
     MR::invalidateHitSensor(mHost, "ChaseRollAttack");

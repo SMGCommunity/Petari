@@ -73,7 +73,7 @@ void KoopaStateAttackSpin::appear() {
 }
 
 void KoopaStateAttackSpin::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     MR::invalidateHitSensor(mHost, "AttackSpin");
 }

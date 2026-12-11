@@ -100,7 +100,7 @@ void KoopaStateAttackShockWave::appear() {
 void KoopaStateAttackShockWave::kill() {
     MR::invalidateHitSensor(mHost, "AttackHipDrop");
 
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 }
 
 bool KoopaStateAttackShockWave::attackSensor(HitSensor* pSender, HitSensor* pReceiver) {

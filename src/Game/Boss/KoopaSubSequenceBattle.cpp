@@ -22,7 +22,7 @@ KoopaSubSequenceBattle::KoopaSubSequenceBattle(Koopa* pKoopa, KoopaSequencer* pS
 }
 
 void KoopaSubSequenceBattle::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     MR::offSwitchB(mHost);
 }

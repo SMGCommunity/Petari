@@ -112,7 +112,7 @@ void KoopaStateAttackRoll::appear() {
 }
 
 void KoopaStateAttackRoll::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     KoopaFunction::getKoopaRollBall(mHost)->kill();
 

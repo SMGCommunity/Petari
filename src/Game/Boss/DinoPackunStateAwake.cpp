@@ -18,7 +18,7 @@ void DinoPackunStateAwake::appear() {
 }
 
 void DinoPackunStateAwake::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
     getHost()->mTail->_18 = 0.0f;
 }
 

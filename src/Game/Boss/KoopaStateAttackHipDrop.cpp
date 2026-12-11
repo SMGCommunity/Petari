@@ -101,7 +101,7 @@ void KoopaStateAttackHipDrop::kill() {
 
     MR::invalidateHitSensor(mHost, "AttackHipDrop");
 
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 }
 
 bool KoopaStateAttackHipDrop::attackSensor(HitSensor* pSender, HitSensor* pReceiver) {

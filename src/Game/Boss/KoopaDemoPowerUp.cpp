@@ -45,7 +45,7 @@ void KoopaDemoPowerUp::appear() {
 }
 
 void KoopaDemoPowerUp::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     KoopaFunction::endKoopaCamera(getHost(), "パワーアップデモ", false);
     KoopaFunction::endKoopaCamera(getHost(), "最終パワーアップデモ", false);

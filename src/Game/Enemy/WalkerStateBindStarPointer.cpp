@@ -32,7 +32,7 @@ void WalkerStateBindStarPointer::appear() {
 }
 
 void WalkerStateBindStarPointer::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
     if (mScaleController != nullptr) {
         mScaleController->startAnim();
     }

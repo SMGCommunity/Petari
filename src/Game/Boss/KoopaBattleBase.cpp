@@ -31,7 +31,7 @@ void KoopaBattleBase::init() {
 }
 
 void KoopaBattleBase::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     MR::zeroVelocity(mHost);
 

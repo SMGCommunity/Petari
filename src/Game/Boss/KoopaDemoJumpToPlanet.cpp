@@ -36,7 +36,7 @@ void KoopaDemoJumpToPlanet::init() {
 }
 
 void KoopaDemoJumpToPlanet::kill() {
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     KoopaFunction::endKoopaCamera(mHost, "ウェイト（惑星までジャンプ）", false);
     KoopaFunction::endKoopaCamera(mHost, "落下（惑星までジャンプ）", false);

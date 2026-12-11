@@ -146,7 +146,7 @@ void KoopaStateDamageEscape::appear() {
 void KoopaStateDamageEscape::kill() {
     KoopaFunction::changeBgmStateNormal(120);
 
-    mIsDead = true;
+    ActorStateBaseInterface::kill();
 
     KoopaFunction::endKoopaCamera(mHost, "逃走", false);
     KoopaFunction::endKoopaCamera(mHost, "逃走（尻尾ダメージ）", false);
