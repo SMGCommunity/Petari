@@ -118,7 +118,7 @@ bool RabbitStateWaitStart::isEnableReaction() const {
 }
 
 bool RabbitStateWaitStart::trySmallTurn() {
-    if (MR::isGreaterStep(this, ::sSmallTurnTime) && !MR::isFaceToPlayerHorizontalDegree(mHost, *mHostFrontVec, ::sSmallTurnStartDegree)) {
+    if (MR::isGreaterStep(this, ::sSmallTurnTime) && !MR::isFaceToPlayerHorizontalDegree(getHost(), *mHostFrontVec, ::sSmallTurnStartDegree)) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvSmallTurn));
 
         return true;
@@ -128,7 +128,7 @@ bool RabbitStateWaitStart::trySmallTurn() {
 }
 
 bool RabbitStateWaitStart::tryTalk() {
-    if (MR::isNearPlayer(mHost, ::sInStartTalkRange) && MR::tryTalkNearPlayer(mTalkCtrl)) {
+    if (MR::isNearPlayer(getHost(), ::sInStartTalkRange) && MR::tryTalkNearPlayer(mTalkCtrl)) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvTalk));
 
         return true;
@@ -138,7 +138,7 @@ bool RabbitStateWaitStart::tryTalk() {
 }
 
 bool RabbitStateWaitStart::tryPointing() {
-    if (!MR::isExistStarPointerTarget(mHost)) {
+    if (!MR::isExistStarPointerTarget(getHost())) {
         return false;
     }
 
@@ -146,7 +146,7 @@ bool RabbitStateWaitStart::tryPointing() {
         return false;
     }
 
-    if (MR::isStarPointerPointing2POnPressButton(mHost, "弱", true, false)) {
+    if (MR::isStarPointerPointing2POnPressButton(getHost(), "弱", true, false)) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvPointing));
 
         return true;
@@ -157,16 +157,16 @@ bool RabbitStateWaitStart::tryPointing() {
 
 void RabbitStateWaitStart::exeWait() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
-        MR::validateClipping(mHost);
-        MR::zeroVelocity(mHost);
+        MR::startAction(getHost(), "Wait");
+        MR::validateClipping(getHost());
+        MR::zeroVelocity(getHost());
     }
 
     if (_1D) {
-        if (MR::isExistBinder(mHost) && !MR::isBindedGround(mHost)) {
-            MR::addVelocityToGravity(mHost, ::sGravityAccel);
+        if (MR::isExistBinder(getHost()) && !MR::isBindedGround(getHost())) {
+            MR::addVelocityToGravity(getHost(), ::sGravityAccel);
         } else {
-            MR::zeroVelocity(mHost);
+            MR::zeroVelocity(getHost());
         }
     }
 
@@ -181,11 +181,11 @@ void RabbitStateWaitStart::exeWait() {
 
 void RabbitStateWaitStart::exeSmallTurn() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "TurnSmall");
+        MR::startAction(getHost(), "TurnSmall");
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, mHostFrontVec, ::sSmallTurnDegree);
-    MR::zeroVelocity(mHost);
+    MR::turnDirectionToPlayerDegree(getHost(), mHostFrontVec, ::sSmallTurnDegree);
+    MR::zeroVelocity(getHost());
 
     if (!tryTalk() && MR::isGreaterStep(this, ::sSmallTurnStopTime)) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
@@ -194,70 +194,70 @@ void RabbitStateWaitStart::exeSmallTurn() {
 
 void RabbitStateWaitStart::exeHitReaction() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Reaction");
+        MR::startAction(getHost(), "Reaction");
         MR::limitedStarPieceHitSound();
-        MR::startSound(mHost, "SE_SM_RABBIT_STAR_PIECE_HIT");
-        MR::startSound(mHost, "SE_SV_RABBIT_STAR_PIECE_HIT");
+        MR::startSound(getHost(), "SE_SM_RABBIT_STAR_PIECE_HIT");
+        MR::startSound(getHost(), "SE_SV_RABBIT_STAR_PIECE_HIT");
     }
 
-    MR::zeroVelocity(mHost);
+    MR::zeroVelocity(getHost());
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
     }
 }
 
 void RabbitStateWaitStart::exeTrample() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Press");
-        MR::startSound(mHost, "SE_SM_NPC_TRAMPLED");
-        MR::startSound(mHost, "SE_SV_RABBIT_TRAMPLED");
+        MR::startAction(getHost(), "Press");
+        MR::startSound(getHost(), "SE_SM_NPC_TRAMPLED");
+        MR::startSound(getHost(), "SE_SV_RABBIT_TRAMPLED");
     }
 
-    MR::zeroVelocity(mHost);
+    MR::zeroVelocity(getHost());
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
     }
 }
 
 void RabbitStateWaitStart::exeSpin() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Spin");
-        MR::startSound(mHost, "SE_SV_RABBIT_SPIN");
-        MR::startSound(mHost, "SE_SM_RABBIT_SPIN");
+        MR::startAction(getHost(), "Spin");
+        MR::startSound(getHost(), "SE_SV_RABBIT_SPIN");
+        MR::startSound(getHost(), "SE_SM_RABBIT_SPIN");
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, mHostFrontVec, ::sSpinDegree);
-    MR::zeroVelocity(mHost);
+    MR::turnDirectionToPlayerDegree(getHost(), mHostFrontVec, ::sSpinDegree);
+    MR::zeroVelocity(getHost());
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
     }
 }
 
 void RabbitStateWaitStart::exePointing() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Pointing");
+        MR::startAction(getHost(), "Pointing");
         MR::startDPDHitSound();
     }
 
-    MR::startLevelSound(mHost, "SE_SM_LV_RABBIT_POINT");
-    MR::zeroVelocity(mHost);
+    MR::startLevelSound(getHost(), "SE_SM_LV_RABBIT_POINT");
+    MR::zeroVelocity(getHost());
 
-    if ((MR::isShortTalk(mTalkCtrl) || !tryTalk()) && MR::isActionEnd(mHost)) {
+    if ((MR::isShortTalk(mTalkCtrl) || !tryTalk()) && MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(RabbitStateWaitStart, RabbitStateWaitStartNrvWait));
     }
 }
 
 void RabbitStateWaitStart::exeTalk() {
     if (MR::isFirstStep(this)) {
-        MR::invalidateClipping(mHost);
-        MR::startAction(mHost, mTalkActionName);
-        MR::zeroVelocity(mHost);
+        MR::invalidateClipping(getHost());
+        MR::startAction(getHost(), mTalkActionName);
+        MR::zeroVelocity(getHost());
     }
 
-    MR::turnDirectionToPlayerDegreeHorizon(mHost, mHostFrontVec, 30.0f);
+    MR::turnDirectionToPlayerDegreeHorizon(getHost(), mHostFrontVec, 30.0f);
 
     if (MR::tryTalkNearPlayerAtEnd(mTalkCtrl)) {
         if (_1C) {

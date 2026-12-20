@@ -91,7 +91,7 @@ void KoopaDemoPowerUp::exeWaitDemo() {
 }
 
 void KoopaDemoPowerUp::exeDemo() {
-    if (KoopaFunction::isKoopaLv3(mHost)) {
+    if (KoopaFunction::isKoopaLv3(getHost())) {
         if (MR::isStep(this, ::sStepToScreenBlurFinal)) {
             MR::startCenterScreenBlur(::sScreenBlurStepFinal, 15.0f, 80, 5, 30);
         }
@@ -101,23 +101,23 @@ void KoopaDemoPowerUp::exeDemo() {
         }
     }
 
-    if (!MR::isActionEnd(mHost)) {
+    if (!MR::isActionEnd(getHost())) {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs3(mHost) || KoopaFunction::isKoopaLv3(mHost)) {
-        KoopaFunction::endKoopaCamera(mHost, "最終パワーアップデモ", false);
+    if (KoopaFunction::isKoopaVs3(getHost()) || KoopaFunction::isKoopaLv3(getHost())) {
+        KoopaFunction::endKoopaCamera(getHost(), "最終パワーアップデモ", false);
     } else {
-        KoopaFunction::endKoopaCamera(mHost, "パワーアップデモ", false);
+        KoopaFunction::endKoopaCamera(getHost(), "パワーアップデモ", false);
     }
 
-    MR::endDemo(mHost, "パワーアップデモ");
+    MR::endDemo(getHost(), "パワーアップデモ");
 
     TVec3f gravity;
-    gravity.negate(mHost->mGravity);
-    MR::appearStarPieceToDirection(mHost, mHost->mPosition, gravity, 10, 50.0f, 60.0f, false);
+    gravity.negate(getHost()->mGravity);
+    MR::appearStarPieceToDirection(getHost(), getHost()->mPosition, gravity, 10, 50.0f, 60.0f, false);
 
-    MR::startSound(mHost, "SE_OJ_STAR_PIECE_BURST");
+    MR::startSound(getHost(), "SE_OJ_STAR_PIECE_BURST");
 
     kill();
 }

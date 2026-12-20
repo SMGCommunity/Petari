@@ -35,34 +35,34 @@ KoopaDemoFallToPlanetVs3Lv3::KoopaDemoFallToPlanetVs3Lv3(Koopa* pKoopa) : ActorS
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::init() {
-    KoopaFunction::initKoopaCamera(mHost, "惑星Ｌｖ３内側を落下");
-    KoopaFunction::initKoopaAnimCamera(mHost, "DemoKoopaFallSun");
+    KoopaFunction::initKoopaCamera(getHost(), "惑星Ｌｖ３内側を落下");
+    KoopaFunction::initKoopaAnimCamera(getHost(), "DemoKoopaFallSun");
     initNerve(GET_NERVE(KoopaDemoFallToPlanetVs3Lv3, KoopaDemoFallToPlanetVs3Lv3NrvWaitFallDemo));
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::appear() {
     ActorStateBaseInterface::appear();
 
-    KoopaFunction::getKoopaPlanetShadow(mHost)->kill();
-    KoopaFunction::endFaceCtrl(mHost, -1);
+    KoopaFunction::getKoopaPlanetShadow(getHost())->kill();
+    KoopaFunction::endFaceCtrl(getHost(), -1);
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::kill() {
     ActorStateBaseInterface::kill();
 
-    KoopaFunction::endKoopaCamera(mHost, "惑星Ｌｖ３内側を落下", false);
+    KoopaFunction::endKoopaCamera(getHost(), "惑星Ｌｖ３内側を落下", false);
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::exeWaitFallDemo() {
-    if (KoopaFunction::tryStartKoopaAndMarioCameraDemo(mHost, "クッパＶｓ３惑星移動（Ｌｖ２からＬｖ３）", "DemoKoopaFallSun", "デモ中心")) {
+    if (KoopaFunction::tryStartKoopaAndMarioCameraDemo(getHost(), "クッパＶｓ３惑星移動（Ｌｖ２からＬｖ３）", "DemoKoopaFallSun", "デモ中心")) {
         setNerve(GET_NERVE(KoopaDemoFallToPlanetVs3Lv3, KoopaDemoFallToPlanetVs3Lv3NrvFallOutside));
     }
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::exeFallOutside() {
     if (MR::isFirstStep(this)) {
-        MR::startBrk(KoopaFunction::getKoopaPlanetLv2(mHost), "Death");
-        MR::showModel(KoopaFunction::getKoopaPlanetLv3(mHost));
+        MR::startBrk(KoopaFunction::getKoopaPlanetLv2(getHost()), "Death");
+        MR::showModel(KoopaFunction::getKoopaPlanetLv3(getHost()));
     }
 
     if (MR::isStep(this, ::sFinalBgmStartStepSub)) {
@@ -70,19 +70,19 @@ void KoopaDemoFallToPlanetVs3Lv3::exeFallOutside() {
     }
 
     if (MR::isStep(this, ::sFallOutsideChangeSun)) {
-        KoopaFunction::appearKoopaHoleSunPlanetInside(mHost);
-        MR::onSwitchDead(KoopaFunction::getKoopaSwitchKeeper(mHost));
+        KoopaFunction::appearKoopaHoleSunPlanetInside(getHost());
+        MR::onSwitchDead(KoopaFunction::getKoopaSwitchKeeper(getHost()));
     }
 
     if (MR::isStep(this, ::sFallOutsideChangeSun + 1)) {
-        KoopaFunction::getKoopaPlanet(mHost)->kill();
-        KoopaFunction::getKoopaPlanetLv2(mHost)->kill();
+        KoopaFunction::getKoopaPlanet(getHost())->kill();
+        KoopaFunction::getKoopaPlanetLv2(getHost())->kill();
 
-        KoopaFunction::killKoopaHoleSunPlanetOutside(mHost);
+        KoopaFunction::killKoopaHoleSunPlanetOutside(getHost());
 
-        MR::offSwitchA(KoopaFunction::getKoopaSwitchKeeper(mHost));
-        MR::onSwitchB(KoopaFunction::getKoopaSwitchKeeper(mHost));
-        MR::offSwitchDead(KoopaFunction::getKoopaSwitchKeeper(mHost));
+        MR::offSwitchA(KoopaFunction::getKoopaSwitchKeeper(getHost()));
+        MR::onSwitchB(KoopaFunction::getKoopaSwitchKeeper(getHost()));
+        MR::offSwitchDead(KoopaFunction::getKoopaSwitchKeeper(getHost()));
     }
 
     if (MR::isLessStep(this, ::sFallDownSeStep2)) {
@@ -97,14 +97,14 @@ void KoopaDemoFallToPlanetVs3Lv3::exeFallOutside() {
         MR::startAtmosphereSE("SE_BM_KOOPA_FALL_SUN_3_WIND");
     }
 
-    if (KoopaFunction::tryEndKoopaCameraDemo(mHost, "クッパＶｓ３惑星移動（Ｌｖ２からＬｖ３）", "DemoKoopaFallSun")) {
-        KoopaFunction::setKoopaPos(mHost, "Ｌｖ３内側（クッパ）");
+    if (KoopaFunction::tryEndKoopaCameraDemo(getHost(), "クッパＶｓ３惑星移動（Ｌｖ２からＬｖ３）", "DemoKoopaFallSun")) {
+        KoopaFunction::setKoopaPos(getHost(), "Ｌｖ３内側（クッパ）");
         MR::setPlayerPosAndWait("Ｌｖ３内側（マリオ）");
 
-        KoopaFunction::startKoopaCamera(mHost, "惑星Ｌｖ３内側を落下");
-        MR::startAction(mHost, "JumpSoon");
+        KoopaFunction::startKoopaCamera(getHost(), "惑星Ｌｖ３内側を落下");
+        MR::startAction(getHost(), "JumpSoon");
 
-        KoopaFunction::getKoopaPlanetShadow(mHost)->appear();
+        KoopaFunction::getKoopaPlanetShadow(getHost())->appear();
 
         setNerve(GET_NERVE(KoopaDemoFallToPlanetVs3Lv3, KoopaDemoFallToPlanetVs3Lv3NrvFallInside));
     }
@@ -112,35 +112,35 @@ void KoopaDemoFallToPlanetVs3Lv3::exeFallOutside() {
 
 void KoopaDemoFallToPlanetVs3Lv3::exeFallInside() {
     MR::startAtmosphereLevelSE("SE_BM_LV_KOOPA_FALL_SUN_1");
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
-    if (MR::isBindedGround(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (MR::isBindedGround(getHost())) {
+        MR::zeroVelocity(getHost());
         setNerve(GET_NERVE(KoopaDemoFallToPlanetVs3Lv3, KoopaDemoFallToPlanetVs3Lv3NrvLand));
     }
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::exeLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Land");
-        MR::startSound(mHost, "SE_BM_KOOPA_FLIP_RECOVER_END");
-        MR::startSound(mHost, "SE_BV_KOOPA_LAND_HEAVY");
+        MR::startAction(getHost(), "Land");
+        MR::startSound(getHost(), "SE_BM_KOOPA_FLIP_RECOVER_END");
+        MR::startSound(getHost(), "SE_BV_KOOPA_LAND_HEAVY");
 
-        MR::tryRumblePadStrong(mHost, WPAD_CHAN0);
+        MR::tryRumblePadStrong(getHost(), WPAD_CHAN0);
         MR::shakeCameraNormalStrong();
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaDemoFallToPlanetVs3Lv3, KoopaDemoFallToPlanetVs3Lv3NrvWaitPlayer));
     }
 }
 
 void KoopaDemoFallToPlanetVs3Lv3::exeWaitPlayer() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::startFaceCtrl(mHost);
+        KoopaFunction::startFaceCtrl(getHost());
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sWaitParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sWaitParam);
 
     if (MR::isOnGroundPlayer()) {
         kill();

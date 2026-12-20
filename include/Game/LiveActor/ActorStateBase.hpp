@@ -36,5 +36,6 @@ public:
         return mHost;
     }
 
+private:
     /* 0xC */ T* mHost;
 };

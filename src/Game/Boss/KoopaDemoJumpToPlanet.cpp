@@ -29,56 +29,56 @@ KoopaDemoJumpToPlanet::KoopaDemoJumpToPlanet(Koopa* pKoopa) : ActorStateBase< Ko
 }
 
 void KoopaDemoJumpToPlanet::init() {
-    KoopaFunction::initKoopaCamera(mHost, "ウェイト（惑星までジャンプ）");
-    KoopaFunction::initKoopaCamera(mHost, "落下（惑星までジャンプ）");
-    KoopaFunction::initKoopaCamera(mHost, "ワープ後（惑星までジャンプ）");
+    KoopaFunction::initKoopaCamera(getHost(), "ウェイト（惑星までジャンプ）");
+    KoopaFunction::initKoopaCamera(getHost(), "落下（惑星までジャンプ）");
+    KoopaFunction::initKoopaCamera(getHost(), "ワープ後（惑星までジャンプ）");
     initNerve(GET_NERVE(KoopaDemoJumpToPlanet, KoopaDemoJumpToPlanetNrvStart));
 }
 
 void KoopaDemoJumpToPlanet::kill() {
     ActorStateBaseInterface::kill();
 
-    KoopaFunction::endKoopaCamera(mHost, "ウェイト（惑星までジャンプ）", false);
-    KoopaFunction::endKoopaCamera(mHost, "落下（惑星までジャンプ）", false);
-    KoopaFunction::endKoopaCamera(mHost, "ワープ後（惑星までジャンプ）", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ウェイト（惑星までジャンプ）", false);
+    KoopaFunction::endKoopaCamera(getHost(), "落下（惑星までジャンプ）", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ワープ後（惑星までジャンプ）", false);
 }
 
 void KoopaDemoJumpToPlanet::startReady() {
-    MR::onSwitchB(mHost);
+    MR::onSwitchB(getHost());
 }
 
 void KoopaDemoJumpToPlanet::exeStart() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::setKoopaPos(mHost, "戦闘開始（クッパ）");
+        KoopaFunction::setKoopaPos(getHost(), "戦闘開始（クッパ）");
         MR::setPlayerPosAndWait("戦闘開始（マリオ）");
 
-        KoopaFunction::startKoopaCamera(mHost, "落下（惑星までジャンプ）");
-        MR::startAction(mHost, "JumpSoon");
-        KoopaFunction::startFaceCtrl(mHost);
+        KoopaFunction::startKoopaCamera(getHost(), "落下（惑星までジャンプ）");
+        MR::startAction(getHost(), "JumpSoon");
+        KoopaFunction::startFaceCtrl(getHost());
 
         setNerve(GET_NERVE(KoopaDemoJumpToPlanet, KoopaDemoJumpToPlanetNrvFall));
     }
 }
 
 void KoopaDemoJumpToPlanet::exeFall() {
-    if (MR::isFirstStep(this) && KoopaFunction::getKoopaPlanetShadow(mHost)) {
-        KoopaFunction::getKoopaPlanetShadow(mHost)->appear();
+    if (MR::isFirstStep(this) && KoopaFunction::getKoopaPlanetShadow(getHost())) {
+        KoopaFunction::getKoopaPlanetShadow(getHost())->appear();
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
-    if (KoopaFunction::isKoopaVs3(mHost) && MR::isStep(this, ::sFallWarpStepVs3)) {
-        KoopaFunction::setKoopaPos(mHost, "Ｌｖ１開始（クッパ）");
+    if (KoopaFunction::isKoopaVs3(getHost()) && MR::isStep(this, ::sFallWarpStepVs3)) {
+        KoopaFunction::setKoopaPos(getHost(), "Ｌｖ１開始（クッパ）");
         MR::setPlayerPosAndWait("Ｌｖ１開始（マリオ）");
 
-        KoopaFunction::endKoopaCamera(mHost, "落下（惑星までジャンプ）", false);
-        KoopaFunction::startKoopaCamera(mHost, "ワープ後（惑星までジャンプ）");
+        KoopaFunction::endKoopaCamera(getHost(), "落下（惑星までジャンプ）", false);
+        KoopaFunction::startKoopaCamera(getHost(), "ワープ後（惑星までジャンプ）");
     }
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_FALL_TO_PLANET");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_FALL_TO_PLANET");
 
-    if (MR::isBindedGround(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (MR::isBindedGround(getHost())) {
+        MR::zeroVelocity(getHost());
 
         setNerve(GET_NERVE(KoopaDemoJumpToPlanet, KoopaDemoJumpToPlanetNrvLand));
     }
@@ -86,28 +86,28 @@ void KoopaDemoJumpToPlanet::exeFall() {
 
 void KoopaDemoJumpToPlanet::exeLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Land");
-        MR::startSound(mHost, "SE_BM_KOOPA_FLIP_RECOVER_END");
-        MR::startSound(mHost, "SE_BV_KOOPA_LAND_HEAVY");
+        MR::startAction(getHost(), "Land");
+        MR::startSound(getHost(), "SE_BM_KOOPA_FLIP_RECOVER_END");
+        MR::startSound(getHost(), "SE_BV_KOOPA_LAND_HEAVY");
 
-        MR::tryRumblePadStrong(mHost, WPAD_CHAN0);
+        MR::tryRumblePadStrong(getHost(), WPAD_CHAN0);
         MR::shakeCameraNormalStrong();
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaDemoJumpToPlanet, KoopaDemoJumpToPlanetNrvWaitPlayer));
     }
 }
 
 void KoopaDemoJumpToPlanet::exeWaitPlayer() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::startFaceCtrl(mHost);
+        KoopaFunction::startFaceCtrl(getHost());
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sWaitParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sWaitParam);
 
     if (MR::isOnGroundPlayer()) {
-        KoopaFunction::startFaceCtrl(mHost);
+        KoopaFunction::startFaceCtrl(getHost());
 
         kill();
     }

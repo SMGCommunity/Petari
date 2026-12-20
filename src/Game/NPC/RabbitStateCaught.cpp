@@ -43,7 +43,7 @@ void RabbitStateCaught::init() {
     initNerve(GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvCaught));
 
     if (mUsePowerStarModel) {
-        mPowerStarModel = MR::createPowerStarDemoModel(mHost, "パワースターデモモデル", mCaughtLandMarioBaseMtx);
+        mPowerStarModel = MR::createPowerStarDemoModel(getHost(), "パワースターデモモデル", mCaughtLandMarioBaseMtx);
         mPowerStarModel->initWithoutIter();
         MR::invalidateClipping(mPowerStarModel);
         mPowerStarModel->makeActorDead();
@@ -53,8 +53,7 @@ void RabbitStateCaught::init() {
 void RabbitStateCaught::appear() {
     ActorStateBaseInterface::appear();
 
-    MR::requestStartDemoMarioPuppetable(this, mHost, "捕まり", GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvCaught),
-                                        GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvTryStartDemo));
+    MR::requestStartDemoMarioPuppetable(this, getHost(), "捕まり", GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvCaught), GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvTryStartDemo));
 }
 
 void RabbitStateCaught::control() {
@@ -65,26 +64,26 @@ void RabbitStateCaught::exeTryStartDemo() {
 
 void RabbitStateCaught::exeCaught() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Caught");
+        MR::startAction(getHost(), "Caught");
         MR::startBckPlayer("Catch");
-        MR::zeroVelocity(mHost);
-        MR::startSound(mHost, "SE_SM_RABBIT_CAUGHT");
+        MR::zeroVelocity(getHost());
+        MR::startSound(getHost(), "SE_SM_RABBIT_CAUGHT");
         setCaughtStartMarioPose();
     }
 
-    if (!MR::isBindedGround(mHost)) {
-        MR::addVelocityToGravity(mHost, ::sCaughtGravityAccel);
+    if (!MR::isBindedGround(getHost())) {
+        MR::addVelocityToGravity(getHost(), ::sCaughtGravityAccel);
     }
 
-    MR::attenuateVelocity(mHost, ::sCaughtAirFreq);
+    MR::attenuateVelocity(getHost(), ::sCaughtAirFreq);
     blendBaseMatrixToMario(MR::calcNerveRate(this, ::sMarioPoseBlendTime));
 
     if (MR::isStep(this, ::sMarioPoseBlendTime)) {
-        MR::setVelocityJump(mHost, ::sCaughtJumpPower);
+        MR::setVelocityJump(getHost(), ::sCaughtJumpPower);
     }
 
-    if (MR::isGreaterEqualStep(this, ::sCaughtLandStartTime) && MR::isBindedGround(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (MR::isGreaterEqualStep(this, ::sCaughtLandStartTime) && MR::isBindedGround(getHost())) {
+        MR::zeroVelocity(getHost());
         setNerve(GET_NERVE(RabbitStateCaught, RabbitStateCaughtNrvCaughtLand));
     }
 }
@@ -93,7 +92,7 @@ void RabbitStateCaught::exeCaughtLand() {
     TMtx34f baseMtx;
 
     if (MR::isFirstStep(this)) {
-        baseMtx.set(mHost->getBaseMtx());
+        baseMtx.set(getHost()->getBaseMtx());
         MR::setPlayerBaseMtx(baseMtx);
         mCaughtLandMarioBaseMtx.set(baseMtx);
 
@@ -103,13 +102,13 @@ void RabbitStateCaught::exeCaughtLand() {
             MR::startAction(mPowerStarModel, "TrickRabbitLand");
         }
 
-        MR::startAction(mHost, "CaughtLand");
+        MR::startAction(getHost(), "CaughtLand");
         MR::startBckPlayer("CatchLand");
     }
 
-    MR::startLevelSound(mHost, "SE_SM_LV_RABBIT_STRUGGLE");
+    MR::startLevelSound(getHost(), "SE_SM_LV_RABBIT_STRUGGLE");
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         if (mTalkCtrl == nullptr) {
             kill();
         } else {
@@ -120,7 +119,7 @@ void RabbitStateCaught::exeCaughtLand() {
 
 void RabbitStateCaught::exeCaughtEvent() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "CaughtWait");
+        MR::startAction(getHost(), "CaughtWait");
         MR::startBckPlayer("CatchWait");
 
         if (mPowerStarModel != nullptr) {
@@ -129,7 +128,7 @@ void RabbitStateCaught::exeCaughtEvent() {
         }
     }
 
-    MR::startLevelSound(mHost, "SE_SM_LV_RABBIT_STRUGGLE");
+    MR::startLevelSound(getHost(), "SE_SM_LV_RABBIT_STRUGGLE");
 
     if (MR::tryTalkForceWithoutDemoMarioPuppetableAtEnd(mTalkCtrl)) {
         if (mPowerStarModel != nullptr) {
@@ -151,11 +150,11 @@ void RabbitStateCaught::blendBaseMatrixToMario(f32 blendRate) const {
     TMtx34f finalBaseMtx;
 
     if (blendRate >= 1.0f) {
-        finalBaseMtx.set(mHost->getBaseMtx());
+        finalBaseMtx.set(getHost()->getBaseMtx());
         MR::setPlayerBaseMtx(finalBaseMtx);
     } else {
         baseMtx.identity();
-        MR::blendMtx(MR::getPlayerBaseMtx(), mHost->getBaseMtx(), blendRate, baseMtx);
+        MR::blendMtx(MR::getPlayerBaseMtx(), getHost()->getBaseMtx(), blendRate, baseMtx);
         MR::setPlayerBaseMtx(baseMtx);
     }
 }

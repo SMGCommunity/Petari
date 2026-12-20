@@ -45,7 +45,7 @@ KoopaStateAttackSpin::KoopaStateAttackSpin(Koopa* pKoopa)
 }
 
 void KoopaStateAttackSpin::init() {
-    MR::addHitSensor(mHost, "AttackSpin", ATYPE_KOOPA_ATTACK, 8, 250.0f, TVec3f(0.0f, 250.0f, 0.0f));
+    MR::addHitSensor(getHost(), "AttackSpin", ATYPE_KOOPA_ATTACK, 8, 250.0f, TVec3f(0.0f, 250.0f, 0.0f));
 
     initNerve(GET_NERVE(KoopaStateAttackSpin, KoopaStateAttackSpinNrvStart));
 
@@ -55,13 +55,13 @@ void KoopaStateAttackSpin::init() {
 void KoopaStateAttackSpin::appear() {
     ActorStateBaseInterface::appear();
 
-    MR::validateHitSensor(mHost, "AttackSpin");
+    MR::validateHitSensor(getHost(), "AttackSpin");
 
     mAttacks = 0;
 
-    if (KoopaFunction::isKoopaLv1(mHost)) {
+    if (KoopaFunction::isKoopaLv1(getHost())) {
         mMaxAttacks = 1;
-    } else if (KoopaFunction::isKoopaLv2(mHost)) {
+    } else if (KoopaFunction::isKoopaLv2(getHost())) {
         mMaxAttacks = 2;
     } else {
         mMaxAttacks = 3;
@@ -75,7 +75,7 @@ void KoopaStateAttackSpin::appear() {
 void KoopaStateAttackSpin::kill() {
     ActorStateBaseInterface::kill();
 
-    MR::invalidateHitSensor(mHost, "AttackSpin");
+    MR::invalidateHitSensor(getHost(), "AttackSpin");
 }
 
 bool KoopaStateAttackSpin::attackSensor(HitSensor* pSender, HitSensor* pReceiver) {
@@ -104,8 +104,8 @@ bool KoopaStateAttackSpin::tryDamage(u32 msg, HitSensor* pSender, HitSensor* pRe
 
     MR::tryRumblePadStrong(this, WPAD_CHAN0);
 
-    MR::startSound(mHost, "SE_BM_KOOPA_SPIN_EVEN");
-    MR::startSound(mHost, "SE_BV_KOOPA_GUARD");
+    MR::startSound(getHost(), "SE_BM_KOOPA_SPIN_EVEN");
+    MR::startSound(getHost(), "SE_BV_KOOPA_GUARD");
 
     MR::stopSceneForDefaultHit(::sEvenStopSceneStep);
 
@@ -121,8 +121,8 @@ bool KoopaStateAttackSpin::tryDamage(u32 msg, HitSensor* pSender, HitSensor* pRe
 
 void KoopaStateAttackSpin::exeWaitToStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
-        MR::zeroVelocity(mHost);
+        MR::startAction(getHost(), "Wait");
+        MR::zeroVelocity(getHost());
     }
 
     if (MR::isStep(this, mSpinDelay)) {
@@ -132,19 +132,19 @@ void KoopaStateAttackSpin::exeWaitToStart() {
 
 void KoopaStateAttackSpin::exeRun() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Run");
+        MR::startAction(getHost(), "Run");
     }
 
-    if (KoopaFunction::moveAndTurnKoopaToPlayer(mHost, ::sRunParam)) {
+    if (KoopaFunction::moveAndTurnKoopaToPlayer(getHost(), ::sRunParam)) {
         return;
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sRunWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sRunWallJumpSpeed);
     }
 
-    if (MR::isNearPlayer(mHost, ::sDistanceToJump) || MR::isGreaterStep(this, ::sRunStepMax)) {
-        if (MR::calcGravitySpeed(mHost) >= 0.0f) {
+    if (MR::isNearPlayer(getHost(), ::sDistanceToJump) || MR::isGreaterStep(this, ::sRunStepMax)) {
+        if (MR::calcGravitySpeed(getHost()) >= 0.0f) {
             setNerve(GET_NERVE(KoopaStateAttackSpin, KoopaStateAttackSpinNrvStart));
         }
     }
@@ -152,34 +152,34 @@ void KoopaStateAttackSpin::exeRun() {
 
 void KoopaStateAttackSpin::exeStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "SpinStart");
-        MR::zeroVelocity(mHost);
+        MR::startAction(getHost(), "SpinStart");
+        MR::zeroVelocity(getHost());
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->mFront, ::sStartTurnSpeed);
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->mFront, ::sStartTurnSpeed);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaStateAttackSpin, KoopaStateAttackSpinNrvSpin));
     }
 }
 
 void KoopaStateAttackSpin::exeSpin() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Spin");
-        MR::zeroVelocity(mHost);
+        MR::startAction(getHost(), "Spin");
+        MR::zeroVelocity(getHost());
     }
 
     if (MR::isLessStep(this, ::sSpinBrakeStep)) {
-        KoopaFunction::moveAndTurnKoopaToPlayer(mHost, *mMoveParam);
+        KoopaFunction::moveAndTurnKoopaToPlayer(getHost(), *mMoveParam);
     } else {
-        KoopaFunction::moveAndTurnKoopaToPlayer(mHost, ::sParamAttackSpinBrake);
+        KoopaFunction::moveAndTurnKoopaToPlayer(getHost(), ::sParamAttackSpinBrake);
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sWallJumpSpeed);
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         mAttacks++;
 
         if (!MR::isPlayerDamaging() && mAttacks < mMaxAttacks) {
@@ -193,27 +193,27 @@ void KoopaStateAttackSpin::exeSpin() {
 
 void KoopaStateAttackSpin::exeEnd() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "SpinEnd");
+        MR::startAction(getHost(), "SpinEnd");
     }
 
-    KoopaFunction::moveAndTurnKoopaToPlayer(mHost, ::sEndParam);
+    KoopaFunction::moveAndTurnKoopaToPlayer(getHost(), ::sEndParam);
 
-    if (MR::isActionEnd(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (MR::isActionEnd(getHost())) {
+        MR::zeroVelocity(getHost());
         kill();
     }
 }
 
 void KoopaStateAttackSpin::exeEven() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "SpinEven");
-        MR::calcVecFromPlayerH(&mHost->mVelocity, mHost);
-        MR::scaleVelocity(mHost, 30.0f);
+        MR::startAction(getHost(), "SpinEven");
+        MR::calcVecFromPlayerH(&getHost()->mVelocity, getHost());
+        MR::scaleVelocity(getHost(), 30.0f);
     }
 
-    KoopaFunction::moveAndTurnKoopaToPlayer(mHost, ::sEvenParam);
+    KoopaFunction::moveAndTurnKoopaToPlayer(getHost(), ::sEvenParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         if (!MR::isPlayerDamaging() && mAttacks < mMaxAttacks) {
             mMoveParam = &::sParamAttackSpin2nd;
             setNerve(GET_NERVE(KoopaStateAttackSpin, KoopaStateAttackSpinNrvSpin));

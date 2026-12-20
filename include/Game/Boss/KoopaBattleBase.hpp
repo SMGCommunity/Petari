@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Game/LiveActor/ActorStateBase.hpp"
+#include "Game/Util/ActorMovementUtil.hpp"
 #include <JSystem/JGeometry/TVec.hpp>
 
 class Koopa;
@@ -9,11 +10,13 @@ class KoopaStateGuard;
 class LiveActor;
 
 namespace MR {
-    struct ActorMoveParam;
-};  // namespace MR
-
-namespace MR {
     void moveAndTurnToPlayer(LiveActor* pActor, TVec3f* pVec, const MR::ActorMoveParam& rMoveParam) NO_INLINE;
+    inline void moveAndTurnToDirection(LiveActor* pActor, TVec3f* pVec, const TVec3f& rVec, const MR::ActorMoveParam& rMoveParam) {
+        MR::moveAndTurnToDirection(pActor, pVec, rVec, rMoveParam._0, rMoveParam._4, rMoveParam._8, rMoveParam._C);
+    }
+    inline bool isInSightFanPlayer(LiveActor* pActor, const TVec3f& rVec, const MR::ActorSightParam& rSightParam) {
+        return MR::isInSightFanPlayer(pActor, rVec, rSightParam._0, rSightParam._4, rSightParam._8);
+    }
 };  // namespace MR
 
 class KoopaBattleBase : public ActorStateBase< Koopa > {

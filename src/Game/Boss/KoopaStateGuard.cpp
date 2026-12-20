@@ -62,47 +62,44 @@ bool KoopaStateGuard::tryStart(u32 msg, HitSensor* pReceiver, HitSensor* pSender
 
 void KoopaStateGuard::exeGuardFace() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "GuardFace");
-        MR::startSound(mHost, "SE_BV_KOOPA_GUARD");
+        MR::startAction(getHost(), "GuardFace");
+        MR::startSound(getHost(), "SE_BV_KOOPA_GUARD");
 
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
     }
 
-    Koopa* pKoopa = mHost;
-    MR::moveAndTurnToPlayer(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sGuardFallParam);
+    MR::moveAndTurnToPlayer(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sGuardFallParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         kill();
     }
 }
 
 void KoopaStateGuard::exeGuardBody() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "GuardBody");
-        MR::startSound(mHost, "SE_BV_KOOPA_GUARD");
+        MR::startAction(getHost(), "GuardBody");
+        MR::startSound(getHost(), "SE_BV_KOOPA_GUARD");
 
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
     }
 
-    Koopa* pKoopa = mHost;
-    MR::moveAndTurnToPlayer(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sGuardFallParam);
+    MR::moveAndTurnToPlayer(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sGuardFallParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         kill();
     }
 }
 
 void KoopaStateGuard::exeGuardTail() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackTail");
+        MR::startAction(getHost(), "AttackTail");
 
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
     }
 
-    Koopa* pKoopa = mHost;
-    MR::moveAndTurnToPlayer(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sGuardFallParam);
+    MR::moveAndTurnToPlayer(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sGuardFallParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         kill();
     }
 }

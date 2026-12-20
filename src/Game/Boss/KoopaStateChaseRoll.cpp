@@ -43,26 +43,26 @@ KoopaStateChaseRoll::KoopaStateChaseRoll(Koopa* pKoopa)
 void KoopaStateChaseRoll::init() {
     initNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvStart));
 
-    KoopaFunction::initKoopaCamera(mHost, "ロール追跡開始");
+    KoopaFunction::initKoopaCamera(getHost(), "ロール追跡開始");
 
-    KoopaFunction::createKoopaRock(mHost);
+    KoopaFunction::createKoopaRock(getHost());
 
-    mFigureBall = new KoopaFigureBall("追跡ボール", mHost, 260.0f, &::sChaseRollParam);
+    mFigureBall = new KoopaFigureBall("追跡ボール", getHost(), 260.0f, &::sChaseRollParam);
     mFigureBall->initWithoutIter();
 
     kill();
 }
 
 void KoopaStateChaseRoll::appear() {
-    MR::zeroVelocity(mHost);
+    MR::zeroVelocity(getHost());
 
     ActorStateBaseInterface::appear();
 
-    MR::validateHitSensor(mHost, "ChaseRollFace");
-    MR::validateHitSensor(mHost, "ChaseRollAttack");
-    MR::validateHitSensor(mHost, "ChaseRollStarPiece");
+    MR::validateHitSensor(getHost(), "ChaseRollFace");
+    MR::validateHitSensor(getHost(), "ChaseRollAttack");
+    MR::validateHitSensor(getHost(), "ChaseRollStarPiece");
 
-    if (KoopaFunction::isKoopaAngry(mHost)) {
+    if (KoopaFunction::isKoopaAngry(getHost())) {
         mFigureBall->mMoveParam = &::sChaseRollParamFast;
         mRollDelay = ::sWaitToStartStepAngry;
     } else {
@@ -80,23 +80,22 @@ void KoopaStateChaseRoll::appear() {
 void KoopaStateChaseRoll::kill() {
     ActorStateBaseInterface::kill();
 
-    MR::invalidateHitSensor(mHost, "ChaseRollFace");
-    MR::invalidateHitSensor(mHost, "ChaseRollAttack");
-    MR::invalidateHitSensor(mHost, "ChaseRollStarPiece");
+    MR::invalidateHitSensor(getHost(), "ChaseRollFace");
+    MR::invalidateHitSensor(getHost(), "ChaseRollAttack");
+    MR::invalidateHitSensor(getHost(), "ChaseRollStarPiece");
 
-    MR::tryDeleteEffect(KoopaFunction::getKoopaRock(mHost), "RollingSmoke");
-    KoopaFunction::getKoopaRock(mHost)->kill();
+    MR::tryDeleteEffect(KoopaFunction::getKoopaRock(getHost()), "RollingSmoke");
+    KoopaFunction::getKoopaRock(getHost())->kill();
 
-    KoopaFunction::endKoopaCamera(mHost, "ロール追跡開始", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ロール追跡開始", false);
 
-    KoopaFunction::startFaceCtrl(mHost);
+    KoopaFunction::startFaceCtrl(getHost());
 }
 
 bool KoopaStateChaseRoll::tryCalcAndSetBaseMtx() {
     if (isNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvRollAir)) ||
         isNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvRollGround))) {
-        Koopa* pKoopa = mHost;
-        MR::setBaseTRMtx(pKoopa, mFigureBall->getBaseMtx());
+        MR::setBaseTRMtx(getHost(), mFigureBall->getBaseMtx());
 
         return true;
     }
@@ -122,15 +121,15 @@ bool KoopaStateChaseRoll::tryDamage(u32 msg, HitSensor* pSender, HitSensor* pRec
     }
 
     if (isNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvRollGround))) {
-        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(mHost);
+        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(getHost());
         pKoopaRockBreak->mIsCalcOwnMtx = true;
-        KoopaFunction::getKoopaRockBreak(mHost)->appear();
-        MR::calcAnimDirect(KoopaFunction::getKoopaRockBreak(mHost));
+        KoopaFunction::getKoopaRockBreak(getHost())->appear();
+        MR::calcAnimDirect(KoopaFunction::getKoopaRockBreak(getHost()));
 
-        MR::startAction(KoopaFunction::getKoopaRockBreak(mHost), "Break");
-        MR::startSound(mHost, "SE_BM_KOOPA_ROCK_BREAK");
+        MR::startAction(KoopaFunction::getKoopaRockBreak(getHost()), "Break");
+        MR::startSound(getHost(), "SE_BM_KOOPA_ROCK_BREAK");
 
-        pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(mHost);
+        pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(getHost());
         pKoopaRockBreak->mIsCalcOwnMtx = false;
 
         return true;
@@ -151,7 +150,7 @@ bool KoopaStateChaseRoll::isEnableGuard() const {
 
 void KoopaStateChaseRoll::exeWaitToStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
+        MR::startAction(getHost(), "Wait");
     }
 
     if (MR::isStep(this, mRollDelay)) {
@@ -161,31 +160,31 @@ void KoopaStateChaseRoll::exeWaitToStart() {
 
 void KoopaStateChaseRoll::exeStart() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::getKoopaRock(mHost)->appear();
-        KoopaFunction::getKoopaRockBreak(mHost)->appear();
+        KoopaFunction::getKoopaRock(getHost())->appear();
+        KoopaFunction::getKoopaRockBreak(getHost())->appear();
 
-        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(mHost);
+        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(getHost());
         pKoopaRockBreak->mIsCalcOwnMtx = true;
 
-        MR::startAction(mHost, "ChaseRollStart");
-        MR::startAction(KoopaFunction::getKoopaRock(mHost), "AttackRollStart");
-        MR::startAction(KoopaFunction::getKoopaRockBreak(mHost), "AttackRollStart");
+        MR::startAction(getHost(), "ChaseRollStart");
+        MR::startAction(KoopaFunction::getKoopaRock(getHost()), "AttackRollStart");
+        MR::startAction(KoopaFunction::getKoopaRockBreak(getHost()), "AttackRollStart");
 
-        KoopaFunction::startKoopaCamera(mHost, "ロール追跡開始");
-        KoopaFunction::endFaceCtrl(mHost, -1);
+        KoopaFunction::startKoopaCamera(getHost(), "ロール追跡開始");
+        KoopaFunction::endFaceCtrl(getHost(), -1);
     }
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_ROCK_GATHER");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_ROCK_GATHER");
 
     if (MR::isStep(this, ::sStartStepToJump)) {
-        MR::setVelocityJump(mHost, ::sStartJumpSpeed);
+        MR::setVelocityJump(getHost(), ::sStartJumpSpeed);
     }
 
     if (MR::isGreaterStep(this, ::sStartStepToJump)) {
-        MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sStartParam);
+        MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sStartParam);
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         mFigureBall->appear();
         setNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvRollAir));
     } else if (MR::isPlayerDamaging()) {
@@ -195,14 +194,14 @@ void KoopaStateChaseRoll::exeStart() {
 
 void KoopaStateChaseRoll::exeRollAir() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "ChaseRoll");
-        MR::startAction(KoopaFunction::getKoopaRock(mHost), "AttackRoll");
+        MR::startAction(getHost(), "ChaseRoll");
+        MR::startAction(KoopaFunction::getKoopaRock(getHost()), "AttackRoll");
     }
 
     mFigureBall->mAngle += ::sRotateSpeed;
     mFigureBall->movement();
 
-    mHost->mPosition.set(mFigureBall->mPosition);
+    getHost()->mPosition.set(mFigureBall->mPosition);
 
     if (MR::isBindedGround(mFigureBall)) {
         setNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvRollGround));
@@ -213,20 +212,20 @@ void KoopaStateChaseRoll::exeRollAir() {
 
 void KoopaStateChaseRoll::exeRollGround() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::endKoopaCamera(mHost, "ロール追跡開始", false);
-        MR::emitEffect(KoopaFunction::getKoopaRock(mHost), "RollingSmoke");
+        KoopaFunction::endKoopaCamera(getHost(), "ロール追跡開始", false);
+        MR::emitEffect(KoopaFunction::getKoopaRock(getHost()), "RollingSmoke");
     }
 
     mFigureBall->movement();
 
-    mHost->mPosition.set(mFigureBall->mPosition);
+    getHost()->mPosition.set(mFigureBall->mPosition);
 
-    MR::sendMsgEnemyAttackToBindedSensor(mFigureBall, mHost->getSensor("ChaseRollFace"));
+    MR::sendMsgEnemyAttackToBindedSensor(mFigureBall, getHost()->getSensor("ChaseRollFace"));
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_CHACE_ROLL");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_CHACE_ROLL");
 
     if (MR::isPlayerDamaging() || MR::isGreaterStep(this, ::sStepRollGround)) {
-        MR::deleteEffect(KoopaFunction::getKoopaRock(mHost), "RollingSmoke");
+        MR::deleteEffect(KoopaFunction::getKoopaRock(getHost()), "RollingSmoke");
 
         mFigureBall->kill();
 
@@ -236,38 +235,38 @@ void KoopaStateChaseRoll::exeRollGround() {
 
 void KoopaStateChaseRoll::exeEndAir() {
     if (MR::isFirstStep(this)) {
-        MR::setVelocityJump(mHost, ::sEndJumpSpeed);
+        MR::setVelocityJump(getHost(), ::sEndJumpSpeed);
 
-        MR::startAction(mHost, "ChaseRollEnd");
-        MR::startAction(KoopaFunction::getKoopaRock(mHost), "AttackRollEnd");
+        MR::startAction(getHost(), "ChaseRollEnd");
+        MR::startAction(KoopaFunction::getKoopaRock(getHost()), "AttackRollEnd");
 
-        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(mHost);
+        KoopaRockBreak* pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(getHost());
         pKoopaRockBreak->mIsCalcOwnMtx = true;
 
-        KoopaFunction::getKoopaRockBreak(mHost)->appear();
-        MR::calcAnimDirect(KoopaFunction::getKoopaRockBreak(mHost));
-        MR::startAction(KoopaFunction::getKoopaRockBreak(mHost), "AttackRollEnd");
+        KoopaFunction::getKoopaRockBreak(getHost())->appear();
+        MR::calcAnimDirect(KoopaFunction::getKoopaRockBreak(getHost()));
+        MR::startAction(KoopaFunction::getKoopaRockBreak(getHost()), "AttackRollEnd");
 
-        pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(mHost);
+        pKoopaRockBreak = KoopaFunction::getKoopaRockBreak(getHost());
         pKoopaRockBreak->mIsCalcOwnMtx = false;
 
-        MR::startSound(mHost, "SE_BM_KOOPA_ROCK_BREAK");
+        MR::startSound(getHost(), "SE_BM_KOOPA_ROCK_BREAK");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sEndParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sEndParam);
 
-    if (!MR::isFirstStep(this) && MR::isBindedGround(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (!MR::isFirstStep(this) && MR::isBindedGround(getHost())) {
+        MR::zeroVelocity(getHost());
         setNerve(GET_NERVE(KoopaStateChaseRoll, KoopaStateChaseRollNrvEndLand));
     }
 }
 
 void KoopaStateChaseRoll::exeEndLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "ChaseRollLand");
+        MR::startAction(getHost(), "ChaseRollLand");
     }
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         kill();
     }
 }

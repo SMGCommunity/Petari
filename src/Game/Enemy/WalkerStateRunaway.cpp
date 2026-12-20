@@ -118,14 +118,12 @@ void WalkerStateRunaway::exeRunaway() {
 
     TVec3f v13;
     v13.scaleAdd(mRunawayParam->mPlayerFrontLineLength, *MR::getPlayerVelocity(), *MR::getPlayerPos());
-    TVec3f* actorPos = &mHost->mPosition;
+    TVec3f* actorPos = &getHost()->mPosition;
     MR::calcPerpendicFootToLineInside(&v13, *actorPos, *MR::getPlayerPos(), v13);
-    MR::turnDirectionFromTargetDegree(mHost, mDirection, v13,
-                                      MR::calcNerveValue(mHost, mRunawayParam->mRunawayTurnTime, mRunawayParam->mRunawayTurnRateMaxDegree,
-                                                         mRunawayParam->mRunawayTurnRateMinDegree));
+    f32 v = MR::calcNerveValue(getHost(), mRunawayParam->mRunawayTurnTime, mRunawayParam->mRunawayTurnRateMaxDegree, mRunawayParam->mRunawayTurnRateMinDegree);
+    MR::turnDirectionFromTargetDegree(getHost(), mDirection, v13, v); // Putting MR::calcNerveValue here directly doesn't match
 
-    MR::setBckRate(getHost(),
-                   MR::clamp(mRunawaySpeed / mRunawayParam->mRunawayBckRatio, mRunawayParam->mMinRunawayBckRate, mRunawayParam->mMaxRunawayBckRate));
+    MR::setBckRate(getHost(), MR::clamp(mRunawaySpeed / mRunawayParam->mRunawayBckRatio, mRunawayParam->mMinRunawayBckRate, mRunawayParam->mMaxRunawayBckRate));
     MR::addVelocityMoveToDirection(getHost(), *mDirection, check18() ? mRunawaySpeed : 0.0f);
     MR::addVelocityToGravity(getHost(), MR::isBindedGround(getHost()) ? mRunawayParam->mGroundAccel : mRunawayParam->mAirAccel);
     MR::attenuateVelocity(getHost(), check18() ? mRunawayParam->_14 : mRunawayParam->_18);

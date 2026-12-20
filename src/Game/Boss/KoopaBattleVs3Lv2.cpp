@@ -30,12 +30,12 @@ void KoopaBattleVs3Lv2::init() {
     initNerve(GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvAttackFire));
     MR::initActorStateKeeper(this, 16);
 
-    mStateAttackRoll = new KoopaStateAttackRoll(mHost);
+    mStateAttackRoll = new KoopaStateAttackRoll(getHost());
 
     MR::initActorState(this, mStateAttackRoll, GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvAttackRoll), "AttackRoll");
-    MR::initActorState(this, new KoopaStateAttackFireShort(mHost), GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvAttackFire), "AttackFire");
+    MR::initActorState(this, new KoopaStateAttackFireShort(getHost()), GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvAttackFire), "AttackFire");
     MR::initActorState(this, mStateDamageEscape, GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvDamageReverse), "Damage");
-    MR::initActorState(this, new KoopaStateJumpAway(mHost), GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvJumpAway), "JumpAway");
+    MR::initActorState(this, new KoopaStateJumpAway(getHost()), GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvJumpAway), "JumpAway");
     MR::initActorState(this, mStateGuard, GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvGuard), "Guard");
 }
 
@@ -80,11 +80,11 @@ void KoopaBattleVs3Lv2::exeDamageReverse() {
         return;
     }
 
-    if (KoopaFunction::isKoopaAngry(mHost)) {
+    if (KoopaFunction::isKoopaAngry(getHost())) {
         MR::stopStageBGM(120);
         kill();
     } else {
-        KoopaFunction::startKoopaAngry(mHost);
+        KoopaFunction::startKoopaAngry(getHost());
         setNerve(GET_NERVE(KoopaBattleVs3Lv2, KoopaBattleVs3Lv2NrvRecover));
     }
 }

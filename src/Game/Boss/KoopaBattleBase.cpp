@@ -26,75 +26,70 @@ KoopaBattleBase::KoopaBattleBase(const char* pName, Koopa* pKoopa)
 }
 
 void KoopaBattleBase::init() {
-    mStateDamageEscape = new KoopaStateDamageEscape(mHost);
-    mStateGuard = new KoopaStateGuard(mHost);
+    mStateDamageEscape = new KoopaStateDamageEscape(getHost());
+    mStateGuard = new KoopaStateGuard(getHost());
 }
 
 void KoopaBattleBase::kill() {
     ActorStateBaseInterface::kill();
 
-    MR::zeroVelocity(mHost);
+    MR::zeroVelocity(getHost());
 
-    KoopaFunction::startRecoverKoopaArmor(mHost);
-    KoopaFunction::startRecoverKoopaTailThorn(mHost);
+    KoopaFunction::startRecoverKoopaArmor(getHost());
+    KoopaFunction::startRecoverKoopaTailThorn(getHost());
 
     MR::overlayWithPreviousScreen(2);
 }
 
 void KoopaBattleBase::updateChasePlayer(const MR::ActorMoveParam& rMoveParam) {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Walk");
-        MR::onBind(mHost);
-        KoopaFunction::startFaceCtrl(mHost);
+        MR::startAction(getHost(), "Walk");
+        MR::onBind(getHost());
+        KoopaFunction::startFaceCtrl(getHost());
     }
 
-    if (MR::isBindedWall(mHost)) {
-        Koopa* pKoopa = mHost;
-        if (!MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body"))) {
-            MR::addVelocityJump(mHost, ::sChasePlayerJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        if (!MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body"))) {
+            MR::addVelocityJump(getHost(), ::sChasePlayerJumpSpeed);
         }
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, rMoveParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, rMoveParam);
 
-    Koopa* pKoopa = mHost;
-    MR::setBckRate(pKoopa, MR::calcVelocityLength(pKoopa) * ::sWalkAnimRate);
+    MR::setBckRate(getHost(), MR::calcVelocityLength(getHost()) * ::sWalkAnimRate);
 }
 
 bool KoopaBattleBase::updateWander(const MR::ActorMoveParam& rMoveParam) {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Walk");
+        MR::startAction(getHost(), "Walk");
 
-        MR::onBind(mHost);
+        MR::onBind(getHost());
 
-        KoopaFunction::endFaceCtrl(mHost, -1);
+        KoopaFunction::endFaceCtrl(getHost(), -1);
 
         mWanderTime = MR::getRandom(::sWanderStepToAttackMin, ::sWanderStepToAttackMax);
     }
 
-    if (MR::isBindedWall(mHost)) {
-        Koopa* pKoopa = mHost;
-        if (!MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body"))) {
-            MR::addVelocityJump(mHost, ::sChasePlayerJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        if (!MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body"))) {
+            MR::addVelocityJump(getHost(), ::sChasePlayerJumpSpeed);
         }
     }
 
-    MR::moveAndTurnToDirection(mHost, KoopaFunction::getKoopaFrontPtr(mHost), KoopaFunction::getKoopaFront(mHost), rMoveParam._0, rMoveParam._4,
-                               rMoveParam._8, rMoveParam._C);
+    MR::moveAndTurnToDirection(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), KoopaFunction::getKoopaFront(getHost()), rMoveParam);
 
-    Koopa* pKoopa = mHost;
-    MR::setBckRate(pKoopa, MR::calcVelocityLength(pKoopa) * ::sWalkAnimRate);
+    MR::setBckRate(getHost(), MR::calcVelocityLength(getHost()) * ::sWalkAnimRate);
 
     return MR::isStep(this, mWanderTime);
 }
 
 bool KoopaBattleBase::updateSearch() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Search");
-        MR::zeroVelocity(mHost);
+        MR::startAction(getHost(), "Search");
+        MR::zeroVelocity(getHost());
     }
 
-    MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(mHost), mHost->mGravity, ::sSearchTurnSpeed);
+    MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(getHost()), getHost()->mGravity, ::sSearchTurnSpeed);
 
     if (MR::isStep(this, ::sSearchStep)) {
         return true;
@@ -105,15 +100,14 @@ bool KoopaBattleBase::updateSearch() {
 
 bool KoopaBattleBase::updateFind() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Find");
-        MR::setVelocityJump(mHost, ::sFindJumpSpeed);
+        MR::startAction(getHost(), "Find");
+        MR::setVelocityJump(getHost(), ::sFindJumpSpeed);
     }
 
-    Koopa* pKoopa = mHost;
-    MR::moveAndTurnToPlayer(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sFindParam);
+    MR::moveAndTurnToPlayer(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sFindParam);
 
-    if (!MR::isFirstStep(this) && MR::isBindedGround(mHost)) {
-        MR::tryRumblePadAndCameraDistanceMiddle(mHost, 800.0f, 1200.0f, 2000.0f);
+    if (!MR::isFirstStep(this) && MR::isBindedGround(getHost())) {
+        MR::tryRumblePadAndCameraDistanceMiddle(getHost(), 800.0f, 1200.0f, 2000.0f);
         return true;
     }
 
@@ -122,12 +116,12 @@ bool KoopaBattleBase::updateFind() {
 
 bool KoopaBattleBase::updateRecover(const Nerve* pNerve) {
     if (MR::isFirstStep(this)) {
-        MR::zeroVelocity(mHost);
-        MR::startAction(mHost, "Recover");
-        KoopaFunction::startRecoverKoopaArmor(mHost);
+        MR::zeroVelocity(getHost());
+        MR::startAction(getHost(), "Recover");
+        KoopaFunction::startRecoverKoopaArmor(getHost());
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(pNerve);
 
         return true;

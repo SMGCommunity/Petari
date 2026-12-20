@@ -198,14 +198,14 @@ void NANDErrorSequence::exeRemoveConfirm() {
 
 void NANDErrorSequence::exeRemove() {
     if (MR::isFirstStep(this)) {
-        mHost->mSaveDataHandler->requestRemoveSaveData();
+        getHost()->mSaveDataHandler->requestRemoveSaveData();
     }
 
-    if (!mHost->mSaveDataHandler->isDone()) {
+    if (!getHost()->mSaveDataHandler->isDone()) {
         return;
     }
 
-    NANDResultCode resultCode = mHost->mSaveDataHandler->getLastResultCode();
+    NANDResultCode resultCode = getHost()->mSaveDataHandler->getLastResultCode();
 
     if (resultCode.isSuccess() || resultCode.isNoExistFile()) {
         setNerve(GET_NERVE_ANON(NANDErrorSequenceRemoveDoneKeyWait));
@@ -357,11 +357,11 @@ bool NANDErrorSequence::tryProcessDoneKeyWait(const char* pSystemMessageId) {
 
 bool NANDErrorSequence::tryCheckEnableToCreate() {
     if (MR::isFirstStep(this)) {
-        mHost->mSaveDataHandler->requestCheckEnableToCreate();
+        getHost()->mSaveDataHandler->requestCheckEnableToCreate();
     }
 
-    if (mHost->mSaveDataHandler->isDone()) {
-        NANDResultCode resultCode = mHost->mSaveDataHandler->getLastResultCode();
+    if (getHost()->mSaveDataHandler->isDone()) {
+        NANDResultCode resultCode = getHost()->mSaveDataHandler->getLastResultCode();
 
         if (resultCode.isSuccess()) {
             return !tryVerifyNANDCheckResult();
@@ -376,5 +376,5 @@ bool NANDErrorSequence::tryCheckEnableToCreate() {
 }
 
 bool NANDErrorSequence::tryVerifyNANDCheckResult() {
-    return tryLessBlockOrInode(mHost->mSaveDataHandler->_10);
+    return tryLessBlockOrInode(getHost()->mSaveDataHandler->_10);
 }

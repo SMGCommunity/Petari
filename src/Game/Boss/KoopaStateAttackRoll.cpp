@@ -49,33 +49,33 @@ KoopaStateAttackRoll::KoopaStateAttackRoll(Koopa* pKoopa)
 void KoopaStateAttackRoll::init() {
     initNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvStart));
 
-    KoopaFunction::initKoopaCamera(mHost, "ローリング攻撃開始");
-    KoopaFunction::initKoopaCamera(mHost, "ローリング攻撃");
+    KoopaFunction::initKoopaCamera(getHost(), "ローリング攻撃開始");
+    KoopaFunction::initKoopaCamera(getHost(), "ローリング攻撃");
 
-    KoopaFunction::createKoopaRollBall(mHost);
+    KoopaFunction::createKoopaRollBall(getHost());
 
-    mFigureBall = new KoopaFigureBall("追跡ボール", mHost, 230.0f, &::sAttackRollParamLv3Slow);
+    mFigureBall = new KoopaFigureBall("追跡ボール", getHost(), 230.0f, &::sAttackRollParamLv3Slow);
     mFigureBall->initWithoutIter();
 
     kill();
 }
 
 void KoopaStateAttackRoll::appear() {
-    MR::zeroVelocity(mHost);
+    MR::zeroVelocity(getHost());
 
     ActorStateBaseInterface::appear();
 
-    MR::validateHitSensor(mHost, "AttackRoll");
-    MR::validateHitSensor(mHost, "AttackRollReceiver");
-    MR::validateHitSensor(mHost, "AttackRollStarPiece");
+    MR::validateHitSensor(getHost(), "AttackRoll");
+    MR::validateHitSensor(getHost(), "AttackRollReceiver");
+    MR::validateHitSensor(getHost(), "AttackRollStarPiece");
 
     _1C = false;
 
-    if (KoopaFunction::isKoopaVs3(mHost)) {
-        if (KoopaFunction::isKoopaLv2(mHost)) {
+    if (KoopaFunction::isKoopaVs3(getHost())) {
+        if (KoopaFunction::isKoopaLv2(getHost())) {
             mRollDelay = ::sWaitToStartStepVs3Lv2;
 
-            if (KoopaFunction::isKoopaAngry(mHost)) {
+            if (KoopaFunction::isKoopaAngry(getHost())) {
                 mFigureBall->mMoveParam = &::sAttackRollParamLv2Fast;
                 mRollTime = ::sRollGroundStepVs3Lv2Angry;
             } else {
@@ -83,7 +83,7 @@ void KoopaStateAttackRoll::appear() {
                 mRollTime = ::sRollGroundStep;
             }
         } else {
-            if (KoopaFunction::isKoopaAngry(mHost)) {
+            if (KoopaFunction::isKoopaAngry(getHost())) {
                 mFigureBall->mMoveParam = &::sAttackRollParamLv3Fast;
                 mRollTime = ::sRollGroundStepVs3Lv3Angry;
                 mRollDelay = ::sWaitToStartStepVs3Angry;
@@ -114,21 +114,20 @@ void KoopaStateAttackRoll::appear() {
 void KoopaStateAttackRoll::kill() {
     ActorStateBaseInterface::kill();
 
-    KoopaFunction::getKoopaRollBall(mHost)->kill();
+    KoopaFunction::getKoopaRollBall(getHost())->kill();
 
-    MR::invalidateHitSensor(mHost, "AttackRoll");
-    MR::invalidateHitSensor(mHost, "AttackRollReceiver");
-    MR::invalidateHitSensor(mHost, "AttackRollStarPiece");
+    MR::invalidateHitSensor(getHost(), "AttackRoll");
+    MR::invalidateHitSensor(getHost(), "AttackRollReceiver");
+    MR::invalidateHitSensor(getHost(), "AttackRollStarPiece");
 
-    KoopaFunction::endKoopaCamera(mHost, "ローリング攻撃開始", false);
-    KoopaFunction::endKoopaCamera(mHost, "ローリング攻撃", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ローリング攻撃開始", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ローリング攻撃", false);
 }
 
 bool KoopaStateAttackRoll::tryCalcAndSetBaseMtx() {
     if (isNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvRollAir)) ||
         isNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvRollGround))) {
-        Koopa* pKoopa = mHost;
-        MR::setBaseTRMtx(pKoopa, mFigureBall->getBaseMtx());
+        MR::setBaseTRMtx(getHost(), mFigureBall->getBaseMtx());
 
         return true;
     }
@@ -169,7 +168,7 @@ bool KoopaStateAttackRoll::isEnableGuard() const {
 
 void KoopaStateAttackRoll::exeWaitToStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
+        MR::startAction(getHost(), "Wait");
     }
 
     if (MR::isStep(this, mRollDelay)) {
@@ -179,23 +178,23 @@ void KoopaStateAttackRoll::exeWaitToStart() {
 
 void KoopaStateAttackRoll::exeStart() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::getKoopaRollBall(mHost)->appear();
+        KoopaFunction::getKoopaRollBall(getHost())->appear();
 
-        MR::startAction(mHost, "AttackRollStart");
-        MR::startAction(KoopaFunction::getKoopaRollBall(mHost), "AttackRollStart");
+        MR::startAction(getHost(), "AttackRollStart");
+        MR::startAction(KoopaFunction::getKoopaRollBall(getHost()), "AttackRollStart");
 
-        KoopaFunction::startKoopaCamera(mHost, "ローリング攻撃開始");
+        KoopaFunction::startKoopaCamera(getHost(), "ローリング攻撃開始");
     }
 
     if (MR::isStep(this, ::sStartStepToJump)) {
-        MR::setVelocityJump(mHost, ::sStartJumpSpeed);
+        MR::setVelocityJump(getHost(), ::sStartJumpSpeed);
     }
 
     if (MR::isGreaterStep(this, ::sStartStepToJump)) {
-        MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sStartParam);
+        MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sStartParam);
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         mFigureBall->appear();
 
         setNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvRollAir));
@@ -204,15 +203,15 @@ void KoopaStateAttackRoll::exeStart() {
 
 void KoopaStateAttackRoll::exeRollAir() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackRoll");
-        MR::startAction(KoopaFunction::getKoopaRollBall(mHost), "AttackRoll");
+        MR::startAction(getHost(), "AttackRoll");
+        MR::startAction(KoopaFunction::getKoopaRollBall(getHost()), "AttackRoll");
     }
 
     mFigureBall->mAngle += ::sRotateSpeed;
     mFigureBall->movement();
-    mHost->mPosition.set(mFigureBall->mPosition);
+    getHost()->mPosition.set(mFigureBall->mPosition);
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_ATTACK_ROLL");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_ATTACK_ROLL");
 
     if (MR::isBindedGround(mFigureBall)) {
         setNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvRollGround));
@@ -223,21 +222,21 @@ void KoopaStateAttackRoll::exeRollAir() {
 
 void KoopaStateAttackRoll::exeRollGround() {
     if (MR::isFirstStep(this)) {
-        KoopaFunction::startKoopaCamera(mHost, "ローリング攻撃");
+        KoopaFunction::startKoopaCamera(getHost(), "ローリング攻撃");
     }
 
     mFigureBall->movement();
-    mHost->mPosition.set(mFigureBall->mPosition);
+    getHost()->mPosition.set(mFigureBall->mPosition);
 
-    MR::sendMsgEnemyAttackToBindedSensor(mFigureBall, mHost->getSensor("AttackRoll"));
+    MR::sendMsgEnemyAttackToBindedSensor(mFigureBall, getHost()->getSensor("AttackRoll"));
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_ATTACK_ROLL");
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_CHACE_ROLL");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_ATTACK_ROLL");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_CHACE_ROLL");
 
     if (MR::isGreaterStep(this, mRollTime) || MR::isPlayerDamaging()) {
         mFigureBall->kill();
 
-        if (!MR::isPlayerDamaging() && KoopaFunction::isKoopaVs3(mHost) && KoopaFunction::isKoopaLv3(mHost)) {
+        if (!MR::isPlayerDamaging() && KoopaFunction::isKoopaVs3(getHost()) && KoopaFunction::isKoopaLv3(getHost())) {
             kill();
         } else {
             setNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvEndAir));
@@ -247,18 +246,18 @@ void KoopaStateAttackRoll::exeRollGround() {
 
 void KoopaStateAttackRoll::exeEndAir() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackRollEnd");
-        MR::startAction(KoopaFunction::getKoopaRollBall(mHost), "AttackRollEnd");
+        MR::startAction(getHost(), "AttackRollEnd");
+        MR::startAction(KoopaFunction::getKoopaRollBall(getHost()), "AttackRollEnd");
 
-        KoopaFunction::endKoopaCamera(mHost, "ローリング攻撃", false);
+        KoopaFunction::endKoopaCamera(getHost(), "ローリング攻撃", false);
 
-        MR::setVelocityJump(mHost, ::sEndJumpSpeed);
+        MR::setVelocityJump(getHost(), ::sEndJumpSpeed);
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sEndParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sEndParam);
 
-    if (!MR::isFirstStep(this) && MR::isBindedGround(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (!MR::isFirstStep(this) && MR::isBindedGround(getHost())) {
+        MR::zeroVelocity(getHost());
 
         setNerve(GET_NERVE(KoopaStateAttackRoll, KoopaStateAttackRollNrvEndLand));
     }
@@ -266,10 +265,10 @@ void KoopaStateAttackRoll::exeEndAir() {
 
 void KoopaStateAttackRoll::exeEndLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackRollLand");
+        MR::startAction(getHost(), "AttackRollLand");
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         kill();
     }
 }

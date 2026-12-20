@@ -35,24 +35,24 @@ void KoopaStateAttackFireShort::init() {
 void KoopaStateAttackFireShort::appear() {
     ActorStateBaseInterface::appear();
 
-    KoopaFunction::startFaceCtrl(mHost);
+    KoopaFunction::startFaceCtrl(getHost());
 
     mFireEmitted = 0;
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
-        if (KoopaFunction::isKoopaLv2(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
+        if (KoopaFunction::isKoopaLv2(getHost())) {
             mMaxFire = 3;
         } else {
             mMaxFire = 5;
         }
 
         mFireDelay = ::sStepToNextAttack;
-    } else if (KoopaFunction::isKoopaVs2(mHost)) {
+    } else if (KoopaFunction::isKoopaVs2(getHost())) {
         mMaxFire = 5;
         mFireDelay = ::sStepToNextAttackVs2;
     } else {
-        if (KoopaFunction::isKoopaLv2(mHost)) {
-            if (KoopaFunction::isKoopaAngry(mHost)) {
+        if (KoopaFunction::isKoopaLv2(getHost())) {
+            if (KoopaFunction::isKoopaAngry(getHost())) {
                 mMaxFire = 5;
                 mFireDelay = ::sStepToNextAttackVs3Angry;
             } else {
@@ -60,8 +60,8 @@ void KoopaStateAttackFireShort::appear() {
                 mFireDelay = ::sStepToNextAttackVs3;
             }
         } else {
-            if (KoopaFunction::isKoopaLv3(mHost)) {
-                if (KoopaFunction::isKoopaAngry(mHost)) {
+            if (KoopaFunction::isKoopaLv3(getHost())) {
+                if (KoopaFunction::isKoopaAngry(getHost())) {
                     mMaxFire = 10;
                 } else {
                     mMaxFire = 5;
@@ -80,14 +80,14 @@ void KoopaStateAttackFireShort::appear() {
 
 void KoopaStateAttackFireShort::exeStart() {
     if (MR::isFirstStep(this)) {
-        MR::zeroVelocity(mHost);
-        MR::startAction(mHost, "AttackFireStart");
+        MR::zeroVelocity(getHost());
+        MR::startAction(getHost(), "AttackFireStart");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
-    if (MR::isActionEnd(mHost)) {
-        MR::startAction(mHost, "AttackFire");
+    if (MR::isActionEnd(getHost())) {
+        MR::startAction(getHost(), "AttackFire");
         setNerve(GET_NERVE(KoopaStateAttackFireShort, KoopaStateAttackFireShortNrvEmit));
     }
 }
@@ -97,17 +97,16 @@ void KoopaStateAttackFireShort::exeEmit() {
         mFireEmitted++;
     }
 
-    Koopa* pKoopa = mHost;
-    MR::turnDirectionToPlayerDegree(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sTurnSpeed);
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::turnDirectionToPlayerDegree(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sTurnSpeed);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
     if (MR::isStep(this, ::sStepToEmitFire)) {
-        if (KoopaFunction::isKoopaVs1(mHost) && !KoopaFunction::isKoopaLv3(mHost)) {
-            KoopaFunction::emitKoopaFireShortSlow(mHost);
-        } else if (KoopaFunction::isKoopaVs2(mHost)) {
-            KoopaFunction::emitKoopaFireShortCurve(mHost);
+        if (KoopaFunction::isKoopaVs1(getHost()) && !KoopaFunction::isKoopaLv3(getHost())) {
+            KoopaFunction::emitKoopaFireShortSlow(getHost());
+        } else if (KoopaFunction::isKoopaVs2(getHost())) {
+            KoopaFunction::emitKoopaFireShortCurve(getHost());
         } else {
-            KoopaFunction::emitKoopaFireShortFast(mHost);
+            KoopaFunction::emitKoopaFireShortFast(getHost());
         }
     }
 

@@ -43,14 +43,13 @@ namespace NrvKoopaStateAttackHipDrop {
 };  // namespace NrvKoopaStateAttackHipDrop
 
 KoopaStateAttackHipDrop::KoopaStateAttackHipDrop(Koopa* pKoopa)
-    : ActorStateBase< Koopa >("State[ヒップドロップ攻撃]", pKoopa), mGroundPosition(0.0f, 0.0f, 0.0f), mMaxAttacks(1), mAttacks(), mAttackDelay(30),
-      mJumpTime() {
+    : ActorStateBase< Koopa >("State[ヒップドロップ攻撃]", pKoopa), mGroundPosition(0.0f, 0.0f, 0.0f), mMaxAttacks(1), mAttacks(), mAttackDelay(30), mJumpTime() {
 }
 
 void KoopaStateAttackHipDrop::init() {
-    KoopaFunction::initKoopaCamera(mHost, "ヒップドロップ攻撃");
-    KoopaFunction::initKoopaCamera(mHost, "ヒップドロップ着地");
-    KoopaFunction::initKoopaCamera(mHost, "ヒップドロップ着地（マリオ痺れ）");
+    KoopaFunction::initKoopaCamera(getHost(), "ヒップドロップ攻撃");
+    KoopaFunction::initKoopaCamera(getHost(), "ヒップドロップ着地");
+    KoopaFunction::initKoopaCamera(getHost(), "ヒップドロップ着地（マリオ痺れ）");
 
     initNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvRun));
 
@@ -58,21 +57,21 @@ void KoopaStateAttackHipDrop::init() {
 }
 
 void KoopaStateAttackHipDrop::appear() {
-    MR::onCalcGravity(mHost);
-    MR::onBind(mHost);
+    MR::onCalcGravity(getHost());
+    MR::onBind(getHost());
 
     ActorStateBaseInterface::appear();
 
-    MR::validateHitSensor(mHost, "AttackHipDrop");
+    MR::validateHitSensor(getHost(), "AttackHipDrop");
 
     mAttacks = 0;
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
         mMaxAttacks = 3;
         mAttackDelay = ::sJumpWaitAirStep;
 
         setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvRun));
-    } else if (KoopaFunction::isKoopaVs2(mHost)) {
+    } else if (KoopaFunction::isKoopaVs2(getHost())) {
         mMaxAttacks = 2;
         mAttackDelay = ::sJumpWaitAirStepVs2;
 
@@ -80,13 +79,13 @@ void KoopaStateAttackHipDrop::appear() {
     } else {
         mAttackDelay = ::sJumpWaitAirStepVs3;
 
-        if (KoopaFunction::isKoopaAngry(mHost)) {
+        if (KoopaFunction::isKoopaAngry(getHost())) {
             mMaxAttacks = 2;
         } else {
             mMaxAttacks = 3;
         }
 
-        if (MR::isNearPlayer(mHost, ::sDistanceToJumpVs3)) {
+        if (MR::isNearPlayer(getHost(), ::sDistanceToJumpVs3)) {
             setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvJumpUp));
         } else {
             setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvRun));
@@ -95,11 +94,11 @@ void KoopaStateAttackHipDrop::appear() {
 }
 
 void KoopaStateAttackHipDrop::kill() {
-    KoopaFunction::endKoopaCamera(mHost, "ヒップドロップ攻撃", false);
-    KoopaFunction::endKoopaCamera(mHost, "ヒップドロップ着地", false);
-    KoopaFunction::endKoopaCamera(mHost, "ヒップドロップ着地（マリオ痺れ）", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ヒップドロップ攻撃", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ヒップドロップ着地", false);
+    KoopaFunction::endKoopaCamera(getHost(), "ヒップドロップ着地（マリオ痺れ）", false);
 
-    MR::invalidateHitSensor(mHost, "AttackHipDrop");
+    MR::invalidateHitSensor(getHost(), "AttackHipDrop");
 
     ActorStateBaseInterface::kill();
 }
@@ -139,66 +138,64 @@ bool KoopaStateAttackHipDrop::isEnableGuard() const {
 
 void KoopaStateAttackHipDrop::exeRun() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Run");
-        KoopaFunction::startKoopaCamera(mHost, "ヒップドロップ攻撃");
+        MR::startAction(getHost(), "Run");
+        KoopaFunction::startKoopaCamera(getHost(), "ヒップドロップ攻撃");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sParamRunStart);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sParamRunStart);
 
-    Koopa* pKoopa = mHost;
-    if (MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body"))) {
+    if (MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body"))) {
         return;
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sRunWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sRunWallJumpSpeed);
     }
 
-    if ((MR::isNearPlayer(mHost, ::sDistanceToJump) || MR::isGreaterStep(this, ::sRunStepMax)) && MR::calcGravitySpeed(mHost) >= 0.0f) {
+    if ((MR::isNearPlayer(getHost(), ::sDistanceToJump) || MR::isGreaterStep(this, ::sRunStepMax)) && MR::calcGravitySpeed(getHost()) >= 0.0f) {
         setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvJumpStart));
     }
 }
 
 void KoopaStateAttackHipDrop::exeJumpStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "HipDropJumpStart");
+        MR::startAction(getHost(), "HipDropJumpStart");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sParamJumpStart);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sParamJumpStart);
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvJumpUp));
     }
 }
 
 void KoopaStateAttackHipDrop::exeJumpUp() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "HipDropJump");
-        MR::startSound(mHost, "SE_BM_KOOPA_JUMP");
+        MR::startAction(getHost(), "HipDropJump");
+        MR::startSound(getHost(), "SE_BM_KOOPA_JUMP");
 
-        MR::vecKillElement(mHost->mVelocity, mHost->mGravity, &mHost->mVelocity);
-        MR::restrictVelocity(mHost, ::sJumpUpSpeedFrontMax);
-        MR::addVelocityJump(mHost, ::sJumpUpSpeedUp);
+        MR::vecKillElement(getHost()->mVelocity, getHost()->mGravity, &getHost()->mVelocity);
+        MR::restrictVelocity(getHost(), ::sJumpUpSpeedFrontMax);
+        MR::addVelocityJump(getHost(), ::sJumpUpSpeedUp);
 
-        KoopaFunction::startKoopaCamera(mHost, "ヒップドロップ攻撃");
+        KoopaFunction::startKoopaCamera(getHost(), "ヒップドロップ攻撃");
     }
 
-    MR::addVelocityToGravity(mHost, ::sJumpUpGravity);
+    MR::addVelocityToGravity(getHost(), ::sJumpUpGravity);
 
-    Koopa* pKoopa = mHost;
-    MR::turnDirectionToPlayerDegree(pKoopa, KoopaFunction::getKoopaFrontPtr(pKoopa), ::sJumpUpTurnSpeed);
+    MR::turnDirectionToPlayerDegree(getHost(), KoopaFunction::getKoopaFrontPtr(getHost()), ::sJumpUpTurnSpeed);
 
-    if (mHost->mVelocity.dot(mHost->mGravity) >= 0.0f) {
+    if (getHost()->mVelocity.dot(getHost()->mGravity) >= 0.0f) {
         setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvJumpWaitAir));
     }
 }
 
 void KoopaStateAttackHipDrop::exeJumpWaitAir() {
     if (MR::isFirstStep(this)) {
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->mFront, ::sJumpWaitAirTurnSpeed);
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->mFront, ::sJumpWaitAirTurnSpeed);
 
     if (MR::isStep(this, 0)) {
         MR::getPlayerGroundPos(&mGroundPosition);
@@ -211,10 +208,10 @@ void KoopaStateAttackHipDrop::exeJumpWaitAir() {
 
 void KoopaStateAttackHipDrop::exeJumpAttackDown() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "HipDropAttackDown");
+        MR::startAction(getHost(), "HipDropAttackDown");
 
         TVec3f difference = mGroundPosition;
-        difference.sub(mHost->mPosition);
+        difference.sub(getHost()->mPosition);
 
         mJumpTime = static_cast< s32 >(difference.length() / 35.0f) + 10;
 
@@ -224,61 +221,59 @@ void KoopaStateAttackHipDrop::exeJumpAttackDown() {
         difference.y *= 35.0f;
         difference.z *= 35.0f;
 
-        MR::setVelocity(mHost, difference);
+        MR::setVelocity(getHost(), difference);
 
-        MR::startSound(mHost, "SE_BV_KOOPA_HIPDROP");
+        MR::startSound(getHost(), "SE_BV_KOOPA_HIPDROP");
     }
 
-    if (!MR::isBindedGround(mHost) && !MR::isGreaterStep(this, mJumpTime)) {
+    if (!MR::isBindedGround(getHost()) && !MR::isGreaterStep(this, mJumpTime)) {
         return;
     }
 
-    Koopa* pKoopa = mHost;
-    if (MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body"))) {
+    if (MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body"))) {
         return;
     }
 
-    if (MR::isBindedGround(mHost)) {
-        pKoopa = mHost;
-        if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_HIP_DROP_ATTACK, pKoopa, pKoopa->getSensor("Body"))) {
-            MR::startSound(mHost, "SE_BM_KOOPA_LAND");
+    if (MR::isBindedGround(getHost())) {
+        if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_HIP_DROP_ATTACK, getHost(), getHost()->getSensor("Body"))) {
+            MR::startSound(getHost(), "SE_BM_KOOPA_LAND");
             MR::stopScene(15);
 
-            if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_PLATE_DAMAGE, KoopaFunction::getKoopaMessageSensor(mHost))) {
-                MR::zeroVelocity(mHost);
+            if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_PLATE_DAMAGE, KoopaFunction::getKoopaMessageSensor(getHost()))) {
+                MR::zeroVelocity(getHost());
 
-                MR::tryRumblePadAndCameraDistanceVeryStrong(mHost, 1500.0f, 3000.0f, 2000.0f);
+                MR::tryRumblePadAndCameraDistanceVeryStrong(getHost(), 1500.0f, 3000.0f, 2000.0f);
 
-                MR::startSound(mHost, "SE_OJ_KOOPA_PLATE_LAVA_ST");
+                MR::startSound(getHost(), "SE_OJ_KOOPA_PLATE_LAVA_ST");
 
                 setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvDamage));
             } else {
-                MR::tryRumblePadAndCameraDistanceMiddle(mHost, 1500.0f, 3000.0f, 2000.0f);
+                MR::tryRumblePadAndCameraDistanceMiddle(getHost(), 1500.0f, 3000.0f, 2000.0f);
             }
 
             return;
         }
     }
 
-    MR::zeroVelocity(mHost);
-    MR::tryRumblePadAndCameraDistanceStrong(mHost, 1500.0f, 3000.0f, 2000.0f);
+    MR::zeroVelocity(getHost());
+    MR::tryRumblePadAndCameraDistanceStrong(getHost(), 1500.0f, 3000.0f, 2000.0f);
 
-    KoopaFunction::emitKoopaShockWave(mHost);
+    KoopaFunction::emitKoopaShockWave(getHost());
 
-    KoopaFunction::startKoopaCamera(mHost, "ヒップドロップ着地");
-    MR::startSound(mHost, "SE_BM_KOOPA_LAND");
+    KoopaFunction::startKoopaCamera(getHost(), "ヒップドロップ着地");
+    MR::startSound(getHost(), "SE_BM_KOOPA_LAND");
 
     setNerve(GET_NERVE(KoopaStateAttackHipDrop, KoopaStateAttackHipDropNrvLand));
 }
 
 void KoopaStateAttackHipDrop::exeLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "HipDropLand");
+        MR::startAction(getHost(), "HipDropLand");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         mAttacks++;
 
         if (mAttacks >= mMaxAttacks || MR::isPlayerDamaging()) {

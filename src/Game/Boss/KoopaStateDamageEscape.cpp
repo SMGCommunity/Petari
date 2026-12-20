@@ -79,10 +79,10 @@ KoopaStateDamageEscape::KoopaStateDamageEscape(Koopa* pKoopa)
 void KoopaStateDamageEscape::init() {
     initNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeStart));
 
-    KoopaFunction::initKoopaCamera(mHost, "逃走開始");
-    KoopaFunction::initKoopaCamera(mHost, "逃走");
-    KoopaFunction::initKoopaCamera(mHost, "逃走（尻尾ダメージ）");
-    KoopaFunction::initKoopaCamera(mHost, "逃走ダウン");
+    KoopaFunction::initKoopaCamera(getHost(), "逃走開始");
+    KoopaFunction::initKoopaCamera(getHost(), "逃走");
+    KoopaFunction::initKoopaCamera(getHost(), "逃走（尻尾ダメージ）");
+    KoopaFunction::initKoopaCamera(getHost(), "逃走ダウン");
 
     kill();
 }
@@ -90,20 +90,20 @@ void KoopaStateDamageEscape::init() {
 void KoopaStateDamageEscape::appear() {
     ActorStateBaseInterface::appear();
 
-    KoopaFunction::endKoopaCamera(mHost, "逃走開始", false);
-    MR::validateHitSensor(mHost, "ReceiverTail");
-    MR::validateHitSensor(mHost, "ReceiverTailTop");
+    KoopaFunction::endKoopaCamera(getHost(), "逃走開始", false);
+    MR::validateHitSensor(getHost(), "ReceiverTail");
+    MR::validateHitSensor(getHost(), "ReceiverTailTop");
 
     mEscapeTime = 0;
     mMaxRunFrames = ::sDamageTailStep;
 
     KoopaFunction::changeBgmStateEscape();
 
-    if (KoopaFunction::isKoopaLv1(mHost)) {
+    if (KoopaFunction::isKoopaLv1(getHost())) {
         mEscapeRunParam = &::sEscapeRunParamLv1;
         mRotateVelocity = 0.0f;
 
-        if (KoopaFunction::isKoopaVs1(mHost)) {
+        if (KoopaFunction::isKoopaVs1(getHost())) {
             mDamageTailRunParam = &::sDamageTailRunParamVs1Lv1;
             mMaxEscapeTime = ::sEscapeStepVs1Lv1;
         } else {
@@ -112,7 +112,7 @@ void KoopaStateDamageEscape::appear() {
         }
 
         mJumpAwayVelocity = ::sDownFlyUpSpeed;
-    } else if (KoopaFunction::isKoopaLv2(mHost)) {
+    } else if (KoopaFunction::isKoopaLv2(getHost())) {
         mMaxEscapeTime = ::sEscapeStep;
         mEscapeRunParam = &::sEscapeRunParamLv2;
         mRotateVelocity = ::sDamageTailRunStartSpeed;
@@ -126,14 +126,14 @@ void KoopaStateDamageEscape::appear() {
         mJumpAwayVelocity = ::sDownFlyUpSpeedLv3;
     }
 
-    if (KoopaFunction::isKoopaVs1(mHost) || KoopaFunction::isKoopaVs2(mHost)) {
-        if (KoopaFunction::isKoopaLv3(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost()) || KoopaFunction::isKoopaVs2(getHost())) {
+        if (KoopaFunction::isKoopaLv3(getHost())) {
             mIsLastHit = true;
         } else {
             mIsLastHit = false;
         }
     } else {
-        if (KoopaFunction::isKoopaAngry(mHost)) {
+        if (KoopaFunction::isKoopaAngry(getHost())) {
             mIsLastHit = true;
         } else {
             mIsLastHit = false;
@@ -148,35 +148,35 @@ void KoopaStateDamageEscape::kill() {
 
     ActorStateBaseInterface::kill();
 
-    KoopaFunction::endKoopaCamera(mHost, "逃走", false);
-    KoopaFunction::endKoopaCamera(mHost, "逃走（尻尾ダメージ）", false);
-    KoopaFunction::endKoopaCamera(mHost, "逃走ダウン", false);
+    KoopaFunction::endKoopaCamera(getHost(), "逃走", false);
+    KoopaFunction::endKoopaCamera(getHost(), "逃走（尻尾ダメージ）", false);
+    KoopaFunction::endKoopaCamera(getHost(), "逃走ダウン", false);
 
-    MR::invalidateHitSensor(mHost, "ReceiverTail");
-    MR::invalidateHitSensor(mHost, "ReceiverTailTop");
-    MR::invalidateHitSensor(mHost, "DamageEscapeBody");
-    MR::invalidateHitSensor(mHost, "DamageEscapePush");
+    MR::invalidateHitSensor(getHost(), "ReceiverTail");
+    MR::invalidateHitSensor(getHost(), "ReceiverTailTop");
+    MR::invalidateHitSensor(getHost(), "DamageEscapeBody");
+    MR::invalidateHitSensor(getHost(), "DamageEscapePush");
 }
 
 void KoopaStateDamageEscape::startDamageReverse() {
-    KoopaFunction::startKoopaSpinHitBlow(mHost);
+    KoopaFunction::startKoopaSpinHitBlow(getHost());
     KoopaFunction::changeBgmStateDamageTail();
     setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart));
 }
 
 bool KoopaStateDamageEscape::isDownEnd() const {
-    if ((KoopaFunction::isKoopaVs1(mHost) || KoopaFunction::isKoopaVs2(mHost)) && KoopaFunction::isKoopaLv3(mHost) &&
+    if ((KoopaFunction::isKoopaVs1(getHost()) || KoopaFunction::isKoopaVs2(getHost())) && KoopaFunction::isKoopaLv3(getHost()) &&
         isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDown)) && MR::isGreaterStep(this, 45)) {
         return true;
     }
 
-    if (KoopaFunction::isKoopaVs3(mHost) && KoopaFunction::isKoopaAngry(mHost) &&
+    if (KoopaFunction::isKoopaVs3(getHost()) && KoopaFunction::isKoopaAngry(getHost()) &&
         isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDown))) {
-        if ((KoopaFunction::isKoopaLv1(mHost) || KoopaFunction::isKoopaLv2(mHost)) && MR::isGreaterStep(this, 45)) {
+        if ((KoopaFunction::isKoopaLv1(getHost()) || KoopaFunction::isKoopaLv2(getHost())) && MR::isGreaterStep(this, 45)) {
             return true;
         }
 
-        if (KoopaFunction::isKoopaLv3(mHost) && MR::isGreaterStep(this, 20)) {
+        if (KoopaFunction::isKoopaLv3(getHost()) && MR::isGreaterStep(this, 20)) {
             return true;
         }
     }
@@ -192,7 +192,7 @@ bool KoopaStateDamageEscape::tryDamage(u32 msg, HitSensor* pSender, HitSensor* p
     if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeRun)) ||
         isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeFind)) ||
         isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeEnd))) {
-        KoopaFunction::startKoopaSpinHitBlow(mHost);
+        KoopaFunction::startKoopaSpinHitBlow(getHost());
         KoopaFunction::changeBgmStateDamageTail();
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart));
 
@@ -206,9 +206,9 @@ bool KoopaStateDamageEscape::tryDamage(u32 msg, HitSensor* pSender, HitSensor* p
             isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunFinal)) ||
             (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunEndFinal)) && MR::isLessStep(this, 60))) {
             MR::tryRumblePadVeryStrong(this, WPAD_CHAN0);
-            MR::startSpinHitSound(mHost);
-            MR::startBlowHitSound(mHost);
-            MR::startSound(mHost, "SE_BM_KOOPA_DAMAGE_L");
+            MR::startSpinHitSound(getHost());
+            MR::startBlowHitSound(getHost());
+            MR::startSound(getHost(), "SE_BM_KOOPA_DAMAGE_L");
 
             if (mIsLastHit && (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart)) ||
                                isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRun)) ||
@@ -217,7 +217,7 @@ bool KoopaStateDamageEscape::tryDamage(u32 msg, HitSensor* pSender, HitSensor* p
                 mMaxRunFrames = ::sDamageTailStepFinal;
 
                 MR::startSystemSE("SE_SY_VS_BOSS_DAMAGE_2");
-                MR::startSound(mHost, "SE_BV_KOOPA_FLIP_DAMAGE_M");
+                MR::startSound(getHost(), "SE_BV_KOOPA_FLIP_DAMAGE_M");
                 MR::stopSceneForDefaultHit(10);
 
                 setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStartFinal));
@@ -231,10 +231,10 @@ bool KoopaStateDamageEscape::tryDamage(u32 msg, HitSensor* pSender, HitSensor* p
                                isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunEndFinal)))) {
                 MR::startSystemSE("SE_SY_VS_BOSS_LAST_HIT");
                 MR::startSystemSE("SE_SY_VS_KOOPA_LAST_HIT");
-                MR::startSound(mHost, "SE_BV_KOOPA_FLIP_DAMAGE_L");
+                MR::startSound(getHost(), "SE_BV_KOOPA_FLIP_DAMAGE_L");
             } else {
                 MR::startSystemSE("SE_SY_VS_BOSS_DAMAGE_3");
-                MR::startSound(mHost, "SE_BV_KOOPA_FLIP_DAMAGE_M");
+                MR::startSound(getHost(), "SE_BV_KOOPA_FLIP_DAMAGE_M");
             }
 
             MR::stopSceneForDefaultHit(20);
@@ -251,7 +251,7 @@ bool KoopaStateDamageEscape::attackSensor(HitSensor* pSender, HitSensor* pReceiv
     if (MR::isSensorPlayer(pReceiver)) {
         if ((isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeRun)) ||
              (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRun))) &&
-                 !(KoopaFunction::isKoopaVs1(mHost) && KoopaFunction::isKoopaLv1(mHost)) ||
+                 !(KoopaFunction::isKoopaVs1(getHost()) && KoopaFunction::isKoopaLv1(getHost())) ||
              isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunFinal))) &&
             MR::isSensor(pSender, "DamageEscapePush") && MR::isSensorPlayer(pReceiver) && MR::sendMsgEnemyAttackFlipMaximum(pReceiver, pSender)) {
             return true;
@@ -276,31 +276,31 @@ bool KoopaStateDamageEscape::attackSensor(HitSensor* pSender, HitSensor* pReceiv
 
 void KoopaStateDamageEscape::exeEscapeStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeRunStart");
-        MR::setVelocityJump(mHost, ::sEscapeStartJumpSpeed);
+        MR::startAction(getHost(), "EscapeRunStart");
+        MR::setVelocityJump(getHost(), ::sEscapeStartJumpSpeed);
 
-        KoopaFunction::startKoopaCamera(mHost, "逃走開始");
-        KoopaFunction::startBreakKoopaTailThorn(mHost);
+        KoopaFunction::startKoopaCamera(getHost(), "逃走開始");
+        KoopaFunction::startBreakKoopaTailThorn(getHost());
 
-        MR::startSound(mHost, "SE_BM_KOOPA_BURN");
-        MR::startSound(mHost, "SE_BV_KOOPA_BURN_START");
+        MR::startSound(getHost(), "SE_BM_KOOPA_BURN");
+        MR::startSound(getHost(), "SE_BV_KOOPA_BURN_START");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, ::sEscapeStartParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sEscapeStartParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeStartLoop));
     }
 }
 
 void KoopaStateDamageEscape::exeEscapeStartLoop() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeRunStartLoop");
+        MR::startAction(getHost(), "EscapeRunStartLoop");
     }
 
-    if (!KoopaFunction::escapeKoopaFromPlayer(mHost, ::sEscapeStartParam) && MR::isBindedGround(mHost)) {
-        MR::tryRumblePadAndCameraDistanceStrong(mHost, 800.0f, 1200.0f, 2000.0f);
-        MR::startSound(mHost, "SE_BM_KOOPA_LAND");
+    if (!KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sEscapeStartParam) && MR::isBindedGround(getHost())) {
+        MR::tryRumblePadAndCameraDistanceStrong(getHost(), 800.0f, 1200.0f, 2000.0f);
+        MR::startSound(getHost(), "SE_BM_KOOPA_LAND");
 
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeStartLand));
     }
@@ -308,23 +308,23 @@ void KoopaStateDamageEscape::exeEscapeStartLoop() {
 
 void KoopaStateDamageEscape::exeEscapeStartLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeRunStartLand");
+        MR::startAction(getHost(), "EscapeRunStartLand");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, ::sEscapeStartParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sEscapeStartParam);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeRun));
     }
 }
 
 void KoopaStateDamageEscape::exeEscapeRun() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeRun");
-        KoopaFunction::startKoopaCamera(mHost, "逃走");
+        MR::startAction(getHost(), "EscapeRun");
+        KoopaFunction::startKoopaCamera(getHost(), "逃走");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, *mEscapeRunParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), *mEscapeRunParam);
 
     mEscapeTime++;
 
@@ -333,46 +333,46 @@ void KoopaStateDamageEscape::exeEscapeRun() {
         return;
     }
 
-    if (KoopaFunction::isKoopaSightPlayer(mHost, ::sEscapeFindSight)) {
+    if (KoopaFunction::isKoopaSightPlayer(getHost(), ::sEscapeFindSight)) {
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeFind));
         return;
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sEscapeRunWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sEscapeRunWallJumpSpeed);
         return;
     }
 }
 
 void KoopaStateDamageEscape::exeEscapeFind() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeTurn");
+        MR::startAction(getHost(), "EscapeTurn");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, ::sEscapeFindParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sEscapeFindParam);
 
     mEscapeTime++;
 
-    if (MR::isActionEnd(mHost)) {
-        TVec3f* front = KoopaFunction::getKoopaFrontPtr(mHost);
+    if (MR::isActionEnd(getHost())) {
+        TVec3f* front = KoopaFunction::getKoopaFrontPtr(getHost());
         front->x *= -1.0f;
         front->y *= -1.0f;
         front->z *= -1.0f;
 
-        MR::startAction(mHost, "EscapeTurnEnd");
+        MR::startAction(getHost(), "EscapeTurnEnd");
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvEscapeRun));
     }
 }
 
 void KoopaStateDamageEscape::exeEscapeEnd() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "EscapeEnd");
+        MR::startAction(getHost(), "EscapeEnd");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, ::sEscapeEndParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sEscapeEndParam);
 
-    if (MR::isActionEnd(mHost)) {
-        KoopaFunction::startRecoverKoopaTailThorn(mHost);
+    if (MR::isActionEnd(getHost())) {
+        KoopaFunction::startRecoverKoopaTailThorn(getHost());
         kill();
     }
 }
@@ -380,43 +380,41 @@ void KoopaStateDamageEscape::exeEscapeEnd() {
 void KoopaStateDamageEscape::exeDamageTailRunStart() {
     if (MR::isFirstStep(this)) {
         if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart))) {
-            MR::startAction(mHost, "DamageTailRunStart");
+            MR::startAction(getHost(), "DamageTailRunStart");
         } else {
-            MR::startAction(mHost, "DamageTailRunFastStart");
+            MR::startAction(getHost(), "DamageTailRunFastStart");
         }
 
-        MR::calcVecFromPlayerH(KoopaFunction::getKoopaFrontPtr(mHost), mHost);
+        MR::calcVecFromPlayerH(KoopaFunction::getKoopaFrontPtr(getHost()), getHost());
 
-        Koopa* pKoopa = mHost;
+        MR::setVelocity(getHost(), KoopaFunction::getKoopaFront(getHost()) * mRotateVelocity);
 
-        MR::setVelocity(pKoopa, KoopaFunction::getKoopaFront(pKoopa) * mRotateVelocity);
+        KoopaFunction::startKoopaCamera(getHost(), "逃走（尻尾ダメージ）");
 
-        KoopaFunction::startKoopaCamera(mHost, "逃走（尻尾ダメージ）");
-
-        MR::invalidateHitSensor(mHost, "ReceiverTail");
-        MR::invalidateHitSensor(mHost, "ReceiverTailTop");
-        MR::validateHitSensor(mHost, "DamageEscapeBody");
-        MR::validateHitSensor(mHost, "DamageEscapePush");
+        MR::invalidateHitSensor(getHost(), "ReceiverTail");
+        MR::invalidateHitSensor(getHost(), "ReceiverTailTop");
+        MR::validateHitSensor(getHost(), "DamageEscapeBody");
+        MR::validateHitSensor(getHost(), "DamageEscapePush");
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sDamageTailWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sDamageTailWallJumpSpeed);
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, *mDamageTailRunParam);
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_SWOON");
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), *mDamageTailRunParam);
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_SWOON");
 
     if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart))) {
-        MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_TAIL_RUN");
+        MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_TAIL_RUN");
     } else {
-        MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_TAIL_RUN_FAST");
+        MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_TAIL_RUN_FAST");
     }
 
     if (MR::isStep(this, ::sDamageTailRunStartBreakStep)) {
-        KoopaFunction::startBreakKoopaArmor(mHost);
+        KoopaFunction::startBreakKoopaArmor(getHost());
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRunStart))) {
             setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRun));
         } else {
@@ -428,33 +426,31 @@ void KoopaStateDamageEscape::exeDamageTailRunStart() {
 void KoopaStateDamageEscape::exeDamageTailRun() {
     if (MR::isFirstStep(this)) {
         if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRun))) {
-            MR::startAction(mHost, "DamageTailRun");
+            MR::startAction(getHost(), "DamageTailRun");
         } else {
-            MR::startAction(mHost, "DamageTailRunFast");
+            MR::startAction(getHost(), "DamageTailRunFast");
         }
 
         mIsTurnClockwise = MR::isHalfProbability();
     }
 
-    if (MR::isBindedWall(mHost)) {
-        MR::addVelocityJump(mHost, ::sDamageTailWallJumpSpeed);
+    if (MR::isBindedWall(getHost())) {
+        MR::addVelocityJump(getHost(), ::sDamageTailWallJumpSpeed);
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, *mDamageTailRunParam);
-    MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_SWOON");
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), *mDamageTailRunParam);
+    MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_SWOON");
 
     if (isNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDamageTailRun))) {
-        MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_TAIL_RUN");
+        MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_TAIL_RUN");
     } else {
-        MR::startLevelSound(mHost, "SE_BM_LV_KOOPA_TAIL_RUN_FAST");
+        MR::startLevelSound(getHost(), "SE_BM_LV_KOOPA_TAIL_RUN_FAST");
     }
 
     if (mIsTurnClockwise) {
-        Koopa* pKoopa = mHost;
-        MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(pKoopa), -pKoopa->mGravity, ::sDamageTailTurnDegree);
+        MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(getHost()), -getHost()->mGravity, ::sDamageTailTurnDegree);
     } else {
-        Koopa* pKoopa = mHost;
-        MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(pKoopa), -pKoopa->mGravity, -::sDamageTailTurnDegree);
+        MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(getHost()), -getHost()->mGravity, -::sDamageTailTurnDegree);
     }
 
     if (MR::isStep(this, mMaxRunFrames)) {
@@ -468,55 +464,53 @@ void KoopaStateDamageEscape::exeDamageTailRun() {
 
 void KoopaStateDamageEscape::exeDamageTailRunEnd() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "DamageTailRunEnd");
+        MR::startAction(getHost(), "DamageTailRunEnd");
     }
 
-    KoopaFunction::escapeKoopaFromPlayer(mHost, ::sDamageTailRunEndParam);
+    KoopaFunction::escapeKoopaFromPlayer(getHost(), ::sDamageTailRunEndParam);
 
     if (MR::isStep(this, ::sDamageTailRunEndRecoverStep)) {
-        KoopaFunction::startRecoverKoopaArmor(mHost);
-        KoopaFunction::startRecoverKoopaTailThorn(mHost);
+        KoopaFunction::startRecoverKoopaArmor(getHost());
+        KoopaFunction::startRecoverKoopaTailThorn(getHost());
     }
 
-    if (MR::isActionEnd(mHost)) {
-        MR::zeroVelocity(mHost);
+    if (MR::isActionEnd(getHost())) {
+        MR::zeroVelocity(getHost());
         kill();
     }
 }
 
 void KoopaStateDamageEscape::exeDown() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Down");
-        MR::setVelocityJumpAwayFromPlayer(mHost, 35.0f, mJumpAwayVelocity);
-        KoopaFunction::startKoopaCamera(mHost, "逃走ダウン");
-        MR::emitEffect(mHost, "DownSmoke");
+        MR::startAction(getHost(), "Down");
+        MR::setVelocityJumpAwayFromPlayer(getHost(), 35.0f, mJumpAwayVelocity);
+        KoopaFunction::startKoopaCamera(getHost(), "逃走ダウン");
+        MR::emitEffect(getHost(), "DownSmoke");
     }
 
-    MR::addVelocityToGravity(mHost, ::sDownGravity);
+    MR::addVelocityToGravity(getHost(), ::sDownGravity);
 
-    TVec3f velocity = mHost->mVelocity;
+    TVec3f velocity = getHost()->mVelocity;
     MR::vecKillElement(velocity, getHost()->mGravity, &velocity);
 
     if (!MR::isNearZero(velocity)) {
         MR::normalize(&velocity);
-        KoopaFunction::getKoopaFrontPtr(mHost)->set(-velocity);
+        KoopaFunction::getKoopaFrontPtr(getHost())->set(-velocity);
     }
 
-    Koopa* pKoopa = mHost;
-    if (!MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body")) && !MR::isFirstStep(this) && MR::isBindedGround(mHost)) {
-        MR::tryRumblePadAndCameraDistanceStrong(mHost, 1500.0f, 2000.0f, 2000.0f);
-        MR::startSound(mHost, "SE_BM_KOOPA_LAND");
+    if (!MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body")) && !MR::isFirstStep(this) && MR::isBindedGround(getHost())) {
+        MR::tryRumblePadAndCameraDistanceStrong(getHost(), 1500.0f, 2000.0f, 2000.0f);
+        MR::startSound(getHost(), "SE_BM_KOOPA_LAND");
 
-        if (!MR::sendMsgToBindedSensor(ACTMES_KOOPA_PLATE_DAMAGE, KoopaFunction::getKoopaMessageSensor(mHost))) {
-            pKoopa = mHost;
-            if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_HIP_DROP_ATTACK, pKoopa, pKoopa->getSensor("Body"))) {
+        if (!MR::sendMsgToBindedSensor(ACTMES_KOOPA_PLATE_DAMAGE, KoopaFunction::getKoopaMessageSensor(getHost()))) {
+            if (MR::sendMsgToBindedSensor(ACTMES_KOOPA_HIP_DROP_ATTACK, getHost(), getHost()->getSensor("Body"))) {
                 MR::stopScene(::sDownStopSceneStep);
                 return;
             }
         }
 
-        MR::emitEffect(mHost, "DownSmoke");
-        MR::zeroVelocity(mHost);
+        MR::emitEffect(getHost(), "DownSmoke");
+        MR::zeroVelocity(getHost());
 
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDownLand));
     }
@@ -525,15 +519,15 @@ void KoopaStateDamageEscape::exeDown() {
 void KoopaStateDamageEscape::exeDownLand() {
     if (MR::isFirstStep(this)) {
         KoopaFunction::changeBgmStateNormal(120);
-        MR::startAction(mHost, "DownLand");
+        MR::startAction(getHost(), "DownLand");
 
-        if (KoopaFunction::isKoopaVs3(mHost) && !KoopaFunction::isKoopaLv3(mHost) && !KoopaFunction::isKoopaAngry(mHost)) {
-            MR::appearStarPieceToDirection(mHost, mHost->mPosition, -mHost->mGravity, 10, 50.0f, 60.0f, false);
-            MR::startSound(mHost, "SE_OJ_STAR_PIECE_BURST");
+        if (KoopaFunction::isKoopaVs3(getHost()) && !KoopaFunction::isKoopaLv3(getHost()) && !KoopaFunction::isKoopaAngry(getHost())) {
+            MR::appearStarPieceToDirection(getHost(), getHost()->mPosition, -getHost()->mGravity, 10, 50.0f, 60.0f, false);
+            MR::startSound(getHost(), "SE_OJ_STAR_PIECE_BURST");
         }
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaStateDamageEscape, KoopaStateDamageEscapeNrvDownEnd));
     }
 }

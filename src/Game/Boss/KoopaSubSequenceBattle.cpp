@@ -24,7 +24,7 @@ KoopaSubSequenceBattle::KoopaSubSequenceBattle(Koopa* pKoopa, KoopaSequencer* pS
 void KoopaSubSequenceBattle::kill() {
     ActorStateBaseInterface::kill();
 
-    MR::offSwitchB(mHost);
+    MR::offSwitchB(getHost());
 }
 
 bool KoopaSubSequenceBattle::isDemo() const {

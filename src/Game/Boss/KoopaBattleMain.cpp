@@ -56,24 +56,24 @@ void KoopaBattleMain::init() {
     initNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvWander));
     MR::initActorStateKeeper(this, 16);
 
-    mStateAttackHipDrop = new KoopaStateAttackHipDrop(mHost);
-    mStateAttackShockWave = new KoopaStateAttackShockWave(mHost);
+    mStateAttackHipDrop = new KoopaStateAttackHipDrop(getHost());
+    mStateAttackShockWave = new KoopaStateAttackShockWave(getHost());
 
     MR::initActorState(this, mStateGuard, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvGuard), "Guard");
     MR::initActorState(this, mStateAttackHipDrop, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackHipDrop), "AttackHipDrop");
     MR::initActorState(this, mStateAttackShockWave, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave), "AttackShockWave");
-    MR::initActorState(this, new KoopaStateAttackFireShort(mHost), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireShort), "AttackFireShort");
+    MR::initActorState(this, new KoopaStateAttackFireShort(getHost()), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireShort), "AttackFireShort");
     MR::initActorState(this, mStateDamageEscape, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvDamageEscape), "DamageEscape");
-    MR::initActorState(this, new KoopaStateJumpAway(mHost), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvJumpAway), "JumpAway");
+    MR::initActorState(this, new KoopaStateJumpAway(getHost()), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvJumpAway), "JumpAway");
 
-    if (KoopaFunction::isKoopaVs2(mHost) || KoopaFunction::isKoopaVs3(mHost)) {
-        mStateAttackSpin = new KoopaStateAttackSpin(mHost);
+    if (KoopaFunction::isKoopaVs2(getHost()) || KoopaFunction::isKoopaVs3(getHost())) {
+        mStateAttackSpin = new KoopaStateAttackSpin(getHost());
         MR::initActorState(this, mStateAttackSpin, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackSpin), "AttackSpin");
 
-        mStateAttackRoll = new KoopaStateAttackRoll(mHost);
+        mStateAttackRoll = new KoopaStateAttackRoll(getHost());
         MR::initActorState(this, mStateAttackRoll, GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackRoll), "AttackRoll");
 
-        MR::initActorState(this, new KoopaStateAttackFireLong(mHost), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong), "AttackFireLong");
+        MR::initActorState(this, new KoopaStateAttackFireLong(getHost()), GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong), "AttackFireLong");
     }
 }
 
@@ -81,8 +81,8 @@ void KoopaBattleMain::appear() {
     ActorStateBaseInterface::appear();
     _2C = true;
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
-        if (KoopaFunction::isKoopaLv1(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
+        if (KoopaFunction::isKoopaLv1(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireShort));
@@ -91,8 +91,8 @@ void KoopaBattleMain::appear() {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs2(mHost)) {
-        if (KoopaFunction::isKoopaLv1(mHost)) {
+    if (KoopaFunction::isKoopaVs2(getHost())) {
+        if (KoopaFunction::isKoopaLv1(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong));
@@ -101,8 +101,8 @@ void KoopaBattleMain::appear() {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs3(mHost)) {
-        if (KoopaFunction::isKoopaAngry(mHost)) {
+    if (KoopaFunction::isKoopaVs3(getHost())) {
+        if (KoopaFunction::isKoopaAngry(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
@@ -113,11 +113,9 @@ void KoopaBattleMain::appear() {
 void KoopaBattleMain::exeChasePlayer() {
     updateChasePlayer(::sChasePlayerParam);
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
-        if (MR::isNearPlayer(mHost, ::sChasePlayerDistanceNearAttack) ||
-            ((MR::isGreaterStep(this, ::sChasePlayerStepToAttackHipDrop) &&
-              MR::isInSightFanPlayer(mHost, KoopaFunction::getKoopaFront(mHost), ::sAttackHipDropSight._0, ::sAttackHipDropSight._4,
-                                     ::sAttackHipDropSight._8)))) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
+        if (MR::isNearPlayer(getHost(), ::sChasePlayerDistanceNearAttack) ||
+            ((MR::isGreaterStep(this, ::sChasePlayerStepToAttackHipDrop) && MR::isInSightFanPlayer(getHost(), KoopaFunction::getKoopaFront(getHost()), ::sAttackHipDropSight)))) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackHipDrop));
             return;
         }
@@ -128,13 +126,13 @@ void KoopaBattleMain::exeChasePlayer() {
         return;
     }
 
-    if (!KoopaFunction::isKoopaSightPlayer(mHost, ::sChasePlayerKeepSight)) {
+    if (!KoopaFunction::isKoopaSightPlayer(getHost(), ::sChasePlayerKeepSight)) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvWander));
     }
 }
 
 void KoopaBattleMain::exeWander() {
-    if (KoopaFunction::isKoopaSightPlayer(mHost, ::sChasePlayerStartSight)) {
+    if (KoopaFunction::isKoopaSightPlayer(getHost(), ::sChasePlayerStartSight)) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvFind));
         return;
     }
@@ -146,17 +144,17 @@ void KoopaBattleMain::exeWander() {
 
 void KoopaBattleMain::exeSearch() {
     if (MR::isGreaterStep(this, ::sSearchStepToFind)) {
-        if (KoopaFunction::isKoopaVs1(mHost) && KoopaFunction::isKoopaSightPlayer(mHost, ::sAttackHipDropSight)) {
+        if (KoopaFunction::isKoopaVs1(getHost()) && KoopaFunction::isKoopaSightPlayer(getHost(), ::sAttackHipDropSight)) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackHipDrop));
             return;
         }
 
-        if (KoopaFunction::isKoopaSightPlayer(mHost, ::sChasePlayerStartSight)) {
+        if (KoopaFunction::isKoopaSightPlayer(getHost(), ::sChasePlayerStartSight)) {
             startMainAttack();
             return;
         }
 
-        if (MR::isNearPlayer(mHost, ::sSearchDistance)) {
+        if (MR::isNearPlayer(getHost(), ::sSearchDistance)) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvFind));
             return;
         }
@@ -174,7 +172,7 @@ void KoopaBattleMain::exeJumpAway() {
 
     _2C = false;
 
-    if (KoopaFunction::isKoopaVs3(mHost) && KoopaFunction::isKoopaLv3(mHost)) {
+    if (KoopaFunction::isKoopaVs3(getHost()) && KoopaFunction::isKoopaLv3(getHost())) {
         mStateAttackRoll->_1D = true;
     }
 
@@ -186,9 +184,9 @@ void KoopaBattleMain::exeGuard() {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackHipDrop));
-    } else if (KoopaFunction::isKoopaVs2(mHost)) {
+    } else if (KoopaFunction::isKoopaVs2(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackSpin));
     } else {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackRoll));
@@ -200,7 +198,7 @@ void KoopaBattleMain::exeAttackFireShort() {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs2(mHost)) {
+    if (KoopaFunction::isKoopaVs2(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackSpin));
     } else {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
@@ -212,9 +210,9 @@ void KoopaBattleMain::exeAttackShockWave() {
         return;
     }
 
-    if (KoopaFunction::isKoopaVs1(mHost)) {
+    if (KoopaFunction::isKoopaVs1(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvWander));
-    } else if (KoopaFunction::isKoopaVs2(mHost)) {
+    } else if (KoopaFunction::isKoopaVs2(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackSpin));
     } else {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackRoll));
@@ -372,26 +370,26 @@ void KoopaBattleMain::startMainAttack() {
     if (_2C == false) {
         _2C = true;
 
-        if (KoopaFunction::isKoopaVs2(mHost)) {
+        if (KoopaFunction::isKoopaVs2(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackSpin));
-        } else if (KoopaFunction::isKoopaVs3(mHost)) {
+        } else if (KoopaFunction::isKoopaVs3(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackRoll));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
         }
-    } else if (KoopaFunction::isKoopaVs1(mHost)) {
-        if (KoopaFunction::isKoopaLv1(mHost)) {
+    } else if (KoopaFunction::isKoopaVs1(getHost())) {
+        if (KoopaFunction::isKoopaLv1(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireShort));
         }
-    } else if (KoopaFunction::isKoopaVs2(mHost)) {
-        if (KoopaFunction::isKoopaLv1(mHost)) {
+    } else if (KoopaFunction::isKoopaVs2(getHost())) {
+        if (KoopaFunction::isKoopaLv1(getHost())) {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireShort));
         } else {
             setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong));
         }
-    } else if (KoopaFunction::isKoopaAngry(mHost)) {
+    } else if (KoopaFunction::isKoopaAngry(getHost())) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackFireLong));
     } else {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvAttackShockWave));
@@ -399,7 +397,7 @@ void KoopaBattleMain::startMainAttack() {
 }
 
 bool KoopaBattleMain::tryJumpAway() {
-    if (MR::isNearPlayer(mHost, ::sDistanceMaxToJumpAway)) {
+    if (MR::isNearPlayer(getHost(), ::sDistanceMaxToJumpAway)) {
         setNerve(GET_NERVE(KoopaBattleMain, KoopaBattleMainNrvJumpAway));
         return true;
     }

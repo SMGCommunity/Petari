@@ -15,7 +15,7 @@ bool DinoPackunAction::sendBlowAttackMessage(HitSensor* pSender, HitSensor* pRec
     TVec3f direction;
     MR::calcSensorDirection(&direction, pSender, pReceiver);
 
-    if (mHost->mVelocity.dot(direction) >= 0.0f) {
+    if (getHost()->mVelocity.dot(direction) >= 0.0f) {
         if (a3) {
             if (MR::sendMsgEnemyAttackFireStrong(pReceiver, pSender)) {
                 return true;
@@ -48,24 +48,23 @@ bool DinoPackunAction::sendHitAttackMessage(HitSensor* pSender, HitSensor* pRece
 
 bool DinoPackunAction::updateTurn(s32 turnTime, f32 turnSpeed) {
     TVec3f side;
-    MR::calcSideVec(&side, mHost);
+    MR::calcSideVec(&side, getHost());
     TVec3f direction(side * _10);
-    MR::turnDirectionDegree(mHost, &mHost->_E8, direction, turnSpeed);
-    mHost->updateNormalVelocity();
+    MR::turnDirectionDegree(getHost(), &getHost()->_E8, direction, turnSpeed);
+    getHost()->updateNormalVelocity();
     return MR::isGreaterStep(this, turnTime);
 }
 
 bool DinoPackunAction::updateWalk(s32 a1, f32 a2, s32 a3) {
-    MR::addVelocityMoveToDirection(mHost, mHost->_E8, a2);
+    MR::addVelocityMoveToDirection(getHost(), getHost()->_E8, a2);
 
     if (a2 > 1.2f) {
-        mHost->updateRunVelocity();
+        getHost()->updateRunVelocity();
     } else {
-        mHost->updateNormalVelocity();
+        getHost()->updateNormalVelocity();
     }
 
-    DinoPackun* parent = mHost;
-    parent->updateFootPrintNerve(getNerveStep(), a3);
+    getHost()->updateFootPrintNerve(getNerveStep(), a3);
     if (MR::isGreaterStep(this, a1)) {
         selectTurnDirection();
         return true;
@@ -75,14 +74,13 @@ bool DinoPackunAction::updateWalk(s32 a1, f32 a2, s32 a3) {
 }
 
 bool DinoPackunAction::updateChase(s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6) {
-    if (MR::isFaceToPlayerDegree(mHost, mHost->_E8, a2)) {
-        MR::turnDirectionToPlayerDegree(mHost, &mHost->_E8, a3);
+    if (MR::isFaceToPlayerDegree(getHost(), getHost()->_E8, a2)) {
+        MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_E8, a3);
     }
 
-    DinoPackun* parent = mHost;
-    parent->updateFootPrintNerve(getNerveStep(), a6);
-    MR::addVelocityMoveToDirection(mHost, mHost->_E8, (a4 * MR::calcNerveRate(this, a5)));
-    mHost->updateRunVelocity();
+    getHost()->updateFootPrintNerve(getNerveStep(), a6);
+    MR::addVelocityMoveToDirection(getHost(), getHost()->_E8, (a4 * MR::calcNerveRate(this, a5)));
+    getHost()->updateRunVelocity();
     if (MR::isGreaterStep(this, a1)) {
         return true;
     }
@@ -102,10 +100,10 @@ DinoPackunAction::~DinoPackunAction() {
 }
 
 bool DinoPackunAction::updateStart() {
-    mHost->updateNormalVelocity();
+    getHost()->updateNormalVelocity();
 
-    if (MR::isBckOneTimeAndStopped(mHost)) {
-        MR::startBck(mHost, "Wait");
+    if (MR::isBckOneTimeAndStopped(getHost())) {
+        MR::startBck(getHost(), "Wait");
     }
 
     if (MR::isGreaterStep(this, 60)) {
@@ -117,19 +115,19 @@ bool DinoPackunAction::updateStart() {
 
 bool DinoPackunAction::updateFind(s32 a1, f32 a2) {
     if (MR::isFirstStep(this)) {
-        MR::startBck(mHost, "Find");
-        MR::startSound(mHost, "SE_BV_D_PAKKUN_FIND");
-        MR::startSound(mHost, "SE_BM_D_PAKKUN_SLAVER");
+        MR::startBck(getHost(), "Find");
+        MR::startSound(getHost(), "SE_BV_D_PAKKUN_FIND");
+        MR::startSound(getHost(), "SE_BM_D_PAKKUN_SLAVER");
     }
 
     if (MR::isStep(this, a1)) {
-        MR::startSound(mHost, "SE_BM_D_PAKKUN_LAND");
+        MR::startSound(getHost(), "SE_BM_D_PAKKUN_LAND");
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_E8, a2);
-    mHost->updateNormalVelocity();
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_E8, a2);
+    getHost()->updateNormalVelocity();
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         return true;
     }
 
@@ -138,10 +136,10 @@ bool DinoPackunAction::updateFind(s32 a1, f32 a2) {
 
 bool DinoPackunAction::updateCoolDown(s32 a1) {
     if (MR::isFirstStep(this)) {
-        MR::startBck(mHost, "CoolDown");
+        MR::startBck(getHost(), "CoolDown");
     }
 
-    mHost->updateNormalVelocity();
+    getHost()->updateNormalVelocity();
 
     if (MR::isGreaterStep(this, a1)) {
         return true;
@@ -152,14 +150,14 @@ bool DinoPackunAction::updateCoolDown(s32 a1) {
 
 bool DinoPackunAction::updateAttackHit() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackHit");
-        MR::startSound(mHost, "SE_BV_D_PAKKUN_GLAD");
-        MR::startSound(mHost, "SE_BM_D_PAKKUN_SLAVER");
+        MR::startAction(getHost(), "AttackHit");
+        MR::startSound(getHost(), "SE_BV_D_PAKKUN_GLAD");
+        MR::startSound(getHost(), "SE_BM_D_PAKKUN_SLAVER");
     }
 
-    mHost->updateNormalVelocity();
+    getHost()->updateNormalVelocity();
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         return true;
     }
 

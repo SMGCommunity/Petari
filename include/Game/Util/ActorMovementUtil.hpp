@@ -17,6 +17,12 @@ namespace MR {
         f32 _C;
     };
 
+    struct ActorSightParam {
+        /* 0x0 */ f32 _0;
+        /* 0x4 */ f32 _4;
+        /* 0x8 */ f32 _8;
+    };
+
     f32 calcDistance(const HitSensor*, const HitSensor*, TVec3f*);
     f32 calcDistance(const LiveActor*, const TVec3f&);
     f32 calcDistanceHorizontal(const LiveActor*, const TVec3f&, const TVec3f&);

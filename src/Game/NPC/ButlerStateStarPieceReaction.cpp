@@ -29,16 +29,16 @@ void ButlerStateStarPieceReaction::appear() {
 
 void ButlerStateStarPieceReaction::exeWait() {
     if (MR::isFirstStep(this)) {
-        MR::startBck(mHost, "StarPieceReaction");
+        MR::startBck(getHost(), "StarPieceReaction");
         MR::limitedStarPieceHitSound();
-        MR::startSound(mHost, "SE_SM_BUTLER_ABSORB");
+        MR::startSound(getHost(), "SE_SM_BUTLER_ABSORB");
     }
 
     if (_14) {
         MR::tryTalkForce(mTalkMessage);
     }
 
-    if (MR::isBckStopped(mHost)) {
+    if (MR::isBckStopped(getHost())) {
         kill();
     }
 }

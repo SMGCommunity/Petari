@@ -70,7 +70,7 @@ void BossKameckStateBattle::appear() {
     ActorStateBaseInterface::appear();
 
     startMove();
-    MR::onCalcGravity(mHost);
+    MR::onCalcGravity(getHost());
 }
 
 void BossKameckStateBattle::setMoveRail(BossKameckMoveRail* pMoveRail) {
@@ -118,8 +118,8 @@ bool BossKameckStateBattle::requestDamage(HitSensor* pSender, HitSensor* pReceiv
             mBeam = nullptr;
         }
 
-        mHost->killAllBeam();
-        MR::emitEffectHitBetweenSensors(mHost, pSender, pReceiver, 0.0f, "HitMarkNormal");
+        getHost()->killAllBeam();
+        MR::emitEffectHitBetweenSensors(getHost(), pSender, pReceiver, 0.0f, "HitMarkNormal");
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvDamage));
 
         return true;
@@ -144,11 +144,11 @@ bool BossKameckStateBattle::requestGuard(HitSensor* pSender, HitSensor* pReceive
 }
 
 void BossKameckStateBattle::control() {
-    mHost->updatePose();
+    getHost()->updatePose();
 }
 
 bool BossKameckStateBattle::tryAttackWait() {
-    if (MR::isGreaterStep(this, 120) && MR::isNear(mHost, _20, 100.0f)) {
+    if (MR::isGreaterStep(this, 120) && MR::isNear(getHost(), _20, 100.0f)) {
         if (tryChargeBram()) {
             setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvAttackWait));
         } else {
@@ -170,7 +170,7 @@ bool BossKameckStateBattle::trySummonKameck() {
         return false;
     }
 
-    if (mHost->getLivingKameckNum() == 0) {
+    if (getHost()->getLivingKameckNum() == 0) {
         _38 = 0;
         return true;
     }
@@ -179,17 +179,16 @@ bool BossKameckStateBattle::trySummonKameck() {
 }
 
 bool BossKameckStateBattle::tryChargeBram() {
-    if (mHost->mActorList->isFull()) {
+    if (getHost()->mActorList->isFull()) {
         return false;
     }
 
-    mBeam = MR::startFollowKameckBeam(mBattlePattarn->goNextPattarn(), MR::getJointMtx(mHost, "PowerStarC"), 1.0f, TVec3f(0.0f, 0.0f, 0.0f),
-                                      mBeamEventListener);
+    mBeam = MR::startFollowKameckBeam(mBattlePattarn->goNextPattarn(), MR::getJointMtx(getHost(), "PowerStarC"), 1.0f, TVec3f(0.0f, 0.0f, 0.0f), mBeamEventListener);
 
     if (mBeam != nullptr) {
-        mBeam->setEventListener(mHost->mBeamEventListener);
+        mBeam->setEventListener(getHost()->mBeamEventListener);
 
-        if (mHost->getLivingKameckNum() == 0) {
+        if (getHost()->getLivingKameckNum() == 0) {
             _38++;
         } else {
             _38 = 0;
@@ -211,10 +210,10 @@ void BossKameckStateBattle::startMove() {
 
 void BossKameckStateBattle::exeWait() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
+        MR::startAction(getHost(), "Wait");
     }
 
-    MR::attenuateVelocity(mHost, 0.96f);
+    MR::attenuateVelocity(getHost(), 0.96f);
 
     if (MR::isGreaterStep(this, ::sWaitTime)) {
         startMove();
@@ -223,27 +222,27 @@ void BossKameckStateBattle::exeWait() {
 
 void BossKameckStateBattle::exeMove() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Wait");
+        MR::startAction(getHost(), "Wait");
         selectPosition();
     }
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KAMECK_FLOAT", mHost->mVelocity.length() * 100.0f);
+    MR::startLevelSound(getHost(), "SE_BM_LV_KAMECK_FLOAT", getHost()->mVelocity.length() * 100.0f);
 
     s32 step = mIsFinal ? ::sFinalMoveTime : ::sMoveTime;
 
     if (MR::isLessEqualStep(this, step)) {
-        if (MR::isNear(mHost, _20, 100.0f) || MR::isNearPlayer(_20, 400.0f)) {
+        if (MR::isNear(getHost(), _20, 100.0f) || MR::isNearPlayer(_20, 400.0f)) {
             selectPosition();
         }
 
-        BossKameck* boss = mHost;
+        BossKameck* boss = getHost();
         MR::addVelocityAwayFromTarget(boss, *MR::getPlayerPos(), 1.5f, 0.0f, 0.0f, 500.0f);
     }
 
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
-    MR::addVelocityMoveToTarget(mHost, _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
-    MR::addVelocityKeepHeight(mHost, _20, 0.0f, 0.5f, 50.0f);
-    MR::attenuateVelocity(mHost, 0.96f);
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
+    MR::addVelocityMoveToTarget(getHost(), _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
+    MR::addVelocityKeepHeight(getHost(), _20, 0.0f, 0.5f, 50.0f);
+    MR::attenuateVelocity(getHost(), 0.96f);
 
     if (tryAttackWait()) {
         return;
@@ -252,28 +251,28 @@ void BossKameckStateBattle::exeMove() {
 
 void BossKameckStateBattle::exeHideMoveStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Hide");
-        MR::startSound(mHost, "SE_BM_KAMECK_HIDE_SPIN");
+        MR::startAction(getHost(), "Hide");
+        MR::startSound(getHost(), "SE_BM_KAMECK_HIDE_SPIN");
     }
 
-    MR::zeroVelocity(mHost);
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
+    MR::zeroVelocity(getHost());
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
 
-    if (MR::isActionEnd(mHost)) {
-        MR::startSound(mHost, "SE_BM_KAMECK_HIDE_SMOKE");
+    if (MR::isActionEnd(getHost())) {
+        MR::startSound(getHost(), "SE_BM_KAMECK_HIDE_SMOKE");
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvHideMove));
     }
 }
 
 void BossKameckStateBattle::exeHideMove() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Move");
-        MR::hideModelAndOnCalcAnim(mHost);
+        MR::startAction(getHost(), "Move");
+        MR::hideModelAndOnCalcAnim(getHost());
         selectPosition();
         _34 = 0;
     }
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KAMECK_HIDE_MOVE");
+    MR::startLevelSound(getHost(), "SE_BM_LV_KAMECK_HIDE_MOVE");
 
     f32 v2;
 
@@ -283,12 +282,12 @@ void BossKameckStateBattle::exeHideMove() {
         v2 = 15.0f;
     }
 
-    MR::addVelocityMoveToTarget(mHost, _20, v2 * 0.1f, v2, 0.0f, 400.0f);
-    MR::addVelocityKeepHeight(mHost, _20, 0.0f, 0.5f, 50.0f);
-    MR::attenuateVelocity(mHost, 0.9f);
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
+    MR::addVelocityMoveToTarget(getHost(), _20, v2 * 0.1f, v2, 0.0f, 400.0f);
+    MR::addVelocityKeepHeight(getHost(), _20, 0.0f, 0.5f, 50.0f);
+    MR::attenuateVelocity(getHost(), 0.9f);
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
 
-    if (MR::isNear(mHost, _20, 100.0f)) {
+    if (MR::isNear(getHost(), _20, 100.0f)) {
         if (_30 <= _34) {
             setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvHideMoveEnd));
         } else {
@@ -305,16 +304,16 @@ void BossKameckStateBattle::exeHideMove() {
 
 void BossKameckStateBattle::exeHideMoveEnd() {
     if (MR::isFirstStep(this)) {
-        MR::showModel(mHost);
-        MR::startAction(mHost, "Appear");
-        MR::startSound(mHost, "SE_BM_KAMECK_APPEAR_SMOKE");
-        MR::startSound(mHost, "SE_BM_KAMECK_APPEAR_SPIN");
+        MR::showModel(getHost());
+        MR::startAction(getHost(), "Appear");
+        MR::startSound(getHost(), "SE_BM_KAMECK_APPEAR_SMOKE");
+        MR::startSound(getHost(), "SE_BM_KAMECK_APPEAR_SPIN");
     }
 
-    MR::zeroVelocity(mHost);
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
+    MR::zeroVelocity(getHost());
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         if (trySummonKameck()) {
             setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvSummonKameckWait));
         } else if (tryChargeBram()) {
@@ -327,38 +326,38 @@ void BossKameckStateBattle::exeHideMoveEnd() {
 
 void BossKameckStateBattle::exeSummonKameckWait() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "SummonWait");
+        MR::startAction(getHost(), "SummonWait");
     }
 
-    MR::zeroVelocity(mHost);
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
+    MR::zeroVelocity(getHost());
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvSummonKameck));
     }
 }
 
 void BossKameckStateBattle::exeSummonKameck() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Summon");
-        mHost->appearKameck();
+        MR::startAction(getHost(), "Summon");
+        getHost()->appearKameck();
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvWait));
     }
 }
 
 void BossKameckStateBattle::exeAttackWait() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "AttackWait");
+        MR::startAction(getHost(), "AttackWait");
     }
 
-    MR::startLevelSound(mHost, "SE_BM_LV_KAMECK_STAFF_TURN");
-    MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
-    MR::addVelocityMoveToTarget(mHost, _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
-    MR::addVelocityKeepHeight(mHost, _20, 0.0f, 0.2f, 50.0f);
-    MR::attenuateVelocity(mHost, 0.9f);
+    MR::startLevelSound(getHost(), "SE_BM_LV_KAMECK_STAFF_TURN");
+    MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
+    MR::addVelocityMoveToTarget(getHost(), _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
+    MR::addVelocityKeepHeight(getHost(), _20, 0.0f, 0.2f, 50.0f);
+    MR::attenuateVelocity(getHost(), 0.9f);
 
     if (MR::isGreaterStep(this, ::sAttackWaitTime)) {
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvAttack));
@@ -367,22 +366,22 @@ void BossKameckStateBattle::exeAttackWait() {
 
 void BossKameckStateBattle::exeAttack() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Attack");
+        MR::startAction(getHost(), "Attack");
     }
 
     if (MR::isStep(this, ::sSwingSeTiming)) {
-        MR::startSound(mHost, "SE_BM_KAMECK_STAFF_SWING");
-        MR::startSound(mHost, "SE_BV_KAMECK_STAFF_SWING");
+        MR::startSound(getHost(), "SE_BM_KAMECK_STAFF_SWING");
+        MR::startSound(getHost(), "SE_BV_KAMECK_STAFF_SWING");
     }
 
     if (MR::isStep(this, ::sShootTiming)) {
         mBeam->requestShootToPlayerGround(::sBeamSpeed);
-        mHost->mActorList->addActor(mBeam);
+        getHost()->mActorList->addActor(mBeam);
         mBeam = nullptr;
-        MR::startSound(mHost, "SE_BM_KAMECK_STAFF_EFFECT");
+        MR::startSound(getHost(), "SE_BM_KAMECK_STAFF_EFFECT");
     }
 
-    MR::attenuateVelocity(mHost, 0.96f);
+    MR::attenuateVelocity(getHost(), 0.96f);
 
     if (MR::isGreaterStep(this, ::sAttackTime)) {
         setNerve(GET_NERVE(BossKameckStateBattle, BossKameckStateBattleNrvWait));
@@ -391,41 +390,41 @@ void BossKameckStateBattle::exeAttack() {
 
 void BossKameckStateBattle::exeDamage() {
     if (MR::isFirstStep(this)) {
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
 
         if (mIsFinal) {
             MR::stopStageBGM(30);
-            MR::startAction(mHost, "Down");
-            MR::startSound(mHost, "SE_BV_KAMECK_LAST_DAMAGE");
-            MR::startSound(mHost, "SE_BM_KAMECK_LAST_DAMAGE");
+            MR::startAction(getHost(), "Down");
+            MR::startSound(getHost(), "SE_BV_KAMECK_LAST_DAMAGE");
+            MR::startSound(getHost(), "SE_BM_KAMECK_LAST_DAMAGE");
         } else {
-            MR::startAction(mHost, "Damage");
-            MR::startSound(mHost, "SE_BV_KAMECK_DAMAGE");
-            MR::startSound(mHost, "SE_BM_KAMECK_DAMAGE");
+            MR::startAction(getHost(), "Damage");
+            MR::startSound(getHost(), "SE_BV_KAMECK_DAMAGE");
+            MR::startSound(getHost(), "SE_BM_KAMECK_DAMAGE");
         }
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         kill();
     }
 }
 
 void BossKameckStateBattle::exeRecover() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Recover");
-        MR::startSound(mHost, "SE_BM_KAMECK_RECOVER");
+        MR::startAction(getHost(), "Recover");
+        MR::startSound(getHost(), "SE_BM_KAMECK_RECOVER");
     }
 
     if (MR::isGreaterStep(this, ::sRecoverMoveStartTime)) {
-        MR::turnDirectionToPlayerDegree(mHost, &mHost->_A0, ::sTurnPlayerDegree);
-        MR::addVelocityMoveToTarget(mHost, _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
-        MR::addVelocityKeepHeight(mHost, _20, 0.0f, 0.5f, 50.0f);
-        MR::attenuateVelocity(mHost, 0.96f);
+        MR::turnDirectionToPlayerDegree(getHost(), &getHost()->_A0, ::sTurnPlayerDegree);
+        MR::addVelocityMoveToTarget(getHost(), _20, 0.1f * 0.9f, 0.9f, 0.0f, 400.0f);
+        MR::addVelocityKeepHeight(getHost(), _20, 0.0f, 0.5f, 50.0f);
+        MR::attenuateVelocity(getHost(), 0.96f);
     }
 
     if (MR::isGreaterStep(this, ::sRecoverMoveStartTime)) {
-        if (MR::isNear(mHost, _20, 100.0f)) {
-            MR::validateHitSensors(mHost);
+        if (MR::isNear(getHost(), _20, 100.0f)) {
+            MR::validateHitSensors(getHost());
             startMove();
         }
     }
@@ -433,13 +432,13 @@ void BossKameckStateBattle::exeRecover() {
 
 void BossKameckStateBattle::exeGuard() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "Guard");
-        MR::turnDirectionToTarget(mHost, &mHost->_A0, *MR::getPlayerPos(), 0.3f);
+        MR::startAction(getHost(), "Guard");
+        MR::turnDirectionToTarget(getHost(), &getHost()->_A0, *MR::getPlayerPos(), 0.3f);
     }
 
-    MR::attenuateVelocity(mHost, 0.96f);
+    MR::attenuateVelocity(getHost(), 0.96f);
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         startMove();
     }
 }

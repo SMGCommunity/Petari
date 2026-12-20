@@ -86,20 +86,19 @@ void PukupukuStateLanding::exeLandingMoveLand() {
 
     mValueCtrl->update();
     updateJumping();
-    mHost->updatePoseByRailIgnoreUpScale();
+    getHost()->updatePoseByRailIgnoreUpScale();
 
     bool move = false;
 
-    if (mValueCtrl->isFrameMaxFrame() || MR::isBinded(mHost) && 0.5f < mValueCtrl->getValue()) {
+    if (mValueCtrl->isFrameMaxFrame() || MR::isBinded(getHost()) && 0.5f < mValueCtrl->getValue()) {
         move = true;
     }
 
     if (move) {
-        Pukupuku* pParent = mHost;
-        MR::moveCoordToRailPoint(pParent, MR::getNextRailPointNo(pParent));
+        MR::moveCoordToRailPoint(getHost(), MR::getNextRailPointNo(getHost()));
 
-        if (MR::isBinded(mHost)) {
-            mHost->mVelocity.zero();
+        if (MR::isBinded(getHost())) {
+            getHost()->mVelocity.zero();
         }
 
         setNerveAfterJumpAccordingToNextPoint();
@@ -110,9 +109,9 @@ void PukupukuStateLanding::exeLandingJumpFromWater() {
     if (MR::isFirstStep(this)) {
         _18 = 0;
         setupJumping(500.0f, 15.0f);
-        mHost->rotatePoseByLocalZ();
+        getHost()->rotatePoseByLocalZ();
         getHost()->startAnim("FlyStart", "OpenEye");
-        MR::startSound(mHost, "SE_EM_PUKUPUKU_WATER_OUT");
+        MR::startSound(getHost(), "SE_EM_PUKUPUKU_WATER_OUT");
     }
 
     mValueCtrl->update();
@@ -122,16 +121,15 @@ void PukupukuStateLanding::exeLandingJumpFromWater() {
 
     bool move = false;
 
-    if (mValueCtrl->isFrameMaxFrame() || MR::isBinded(mHost) && 0.5f < mValueCtrl->getValue()) {
+    if (mValueCtrl->isFrameMaxFrame() || MR::isBinded(getHost()) && 0.5f < mValueCtrl->getValue()) {
         move = true;
     }
 
     if (move) {
-        Pukupuku* pParent = mHost;
-        MR::moveCoordToRailPoint(pParent, MR::getNextRailPointNo(pParent));
+        MR::moveCoordToRailPoint(getHost(), MR::getNextRailPointNo(getHost()));
 
-        if (MR::isBinded(mHost)) {
-            mHost->mVelocity.zero();
+        if (MR::isBinded(getHost())) {
+            getHost()->mVelocity.zero();
         }
 
         setNerveAfterJumpAccordingToNextPoint();
@@ -143,7 +141,7 @@ void PukupukuStateLanding::exeLandingJumpFromLand() {
         _18 = 0;
         setupJumping(500.0f, 15.0f);
         getHost()->startAnim("FlyEnd", "OpenEye");
-        MR::startSound(mHost, "SE_EM_PUKUPUKU_WING");
+        MR::startSound(getHost(), "SE_EM_PUKUPUKU_WING");
         emitGroundHitEffect();
     }
 
@@ -153,7 +151,7 @@ void PukupukuStateLanding::exeLandingJumpFromLand() {
     updatePoseByJumpPath(0.15f);
 
     if (mValueCtrl->isFrameMaxFrame()) {
-        MR::moveCoordAndTransToNextPoint(mHost);
+        MR::moveCoordAndTransToNextPoint(getHost());
         emitWaterColumIfNeed(false, true);
         kill();
     }
@@ -163,8 +161,8 @@ void PukupukuStateLanding::updatePoseByJumpPath(f32 a1) {
     TVec3f direction;
     mPath->calcDirection(&direction, mValueCtrl->getValue(), 0.01f);
     MR::normalize(&direction);
-    TVec3f v7 = -mHost->mGravity;
-    Pukupuku* pParent = mHost;
+    TVec3f v7 = -getHost()->mGravity;
+    Pukupuku* pParent = getHost();
     if (!MR::isSameDirection(direction, v7)) {
         TQuat4f quat;
         MR::makeQuatFromVec(&quat, direction, v7);
@@ -173,7 +171,7 @@ void PukupukuStateLanding::updatePoseByJumpPath(f32 a1) {
 }
 
 void PukupukuStateLanding::setNerveAfterJumpAccordingToNextPoint() {
-    if (mHost->isReadyToJumpFromLand()) {
+    if (getHost()->isReadyToJumpFromLand()) {
         setNerve(GET_NERVE_ANON(PukupukuStateLandingLandingJumpFromLand));
     } else {
         setNerve(GET_NERVE_ANON(PukupukuStateLandingLandingMoveLand));
@@ -182,22 +180,20 @@ void PukupukuStateLanding::setNerveAfterJumpAccordingToNextPoint() {
 
 void PukupukuStateLanding::setupJumping(f32 a1, f32 a2) {
     TVec3f curPos;
-    mHost->getCurrentRailPointPos(&curPos);
+    getHost()->getCurrentRailPointPos(&curPos);
     TVec3f nextPos;
-    mHost->getNextRailPointPos(&nextPos);
+    getHost()->getNextRailPointPos(&nextPos);
 
-    TVec3f v16(mHost->mPosition);
+    TVec3f v16(getHost()->mPosition);
     v16.sub(curPos);
-    TVec3f v15 = -mHost->mGravity;
+    TVec3f v15 = -getHost()->mGravity;
     f32 dot = v15.dot(v16);
 
     if (0.0f < dot) {
         a1 = (a1 - dot);
     }
 
-    Pukupuku* pParent = mHost;
-    TVec3f v14 = -pParent->mGravity;
-    mPath->initFromUpVectorAddHeight(pParent->mPosition, nextPos, v14, a1);
+    mPath->initFromUpVectorAddHeight(getHost()->mPosition, nextPos, -getHost()->mGravity, a1);
     f32 speed = mPath->calcPathSpeedFromAverageSpeed(a2);
     f32 v19 = (1.0f / speed);
     mValueCtrl->setMaxFrame(v19);
@@ -207,41 +203,40 @@ void PukupukuStateLanding::setupJumping(f32 a1, f32 a2) {
 void PukupukuStateLanding::updateJumping() {
     TVec3f pos;
     mPath->calcPosition(&pos, mValueCtrl->getValue());
-    pos.sub(mHost->mPosition);
-    mHost->mVelocity.set(pos);
+    pos.sub(getHost()->mPosition);
+    getHost()->mVelocity.set(pos);
 }
 
 void PukupukuStateLanding::emitWaterColumIfNeed(bool a1, bool a2) {
     if (!_18) {
         TVec3f centerJointPos;
-        MR::copyJointPos(mHost, "Center", &centerJointPos);
+        MR::copyJointPos(getHost(), "Center", &centerJointPos);
 
         if (a2 || a1 != MR::isInWater(centerJointPos)) {
             TPos3f hitMtx;
-            mHost->calcGroundHitMtx(&hitMtx);
+            getHost()->calcGroundHitMtx(&hitMtx);
             hitMtx.setTrans(centerJointPos);
             hitMtx.scaleXYZ(1.5f);
-            MR::emitEffectHit(mHost, hitMtx, "WaterColumn");
+            MR::emitEffectHit(getHost(), hitMtx, "WaterColumn");
             _18 = 1;
         }
     }
 }
 
 void PukupukuStateLanding::emitGroundHitEffect() {
-    if (!MR::isBindedGround(mHost)) {
+    if (!MR::isBindedGround(getHost())) {
         Triangle triangle;
-        Pukupuku* pParent = mHost;
 
         TVec3f poly;
-        if (MR::getFirstPolyOnLineToMap(&poly, &triangle, pParent->mPosition, mHost->mGravity * 100.0f)) {
-            MR::updateEffectFloorCode(mHost, &triangle);
+        if (MR::getFirstPolyOnLineToMap(&poly, &triangle, getHost()->mPosition, getHost()->mGravity * 100.0f)) {
+            MR::updateEffectFloorCode(getHost(), &triangle);
         }
     }
 
     TPos3f hitMtx;
-    mHost->calcGroundHitMtx(&hitMtx);
-    MR::emitEffectHit(mHost, hitMtx, "Land");
-    MR::startSound(mHost, "SE_EM_PUKUPUKU_LAND");
+    getHost()->calcGroundHitMtx(&hitMtx);
+    MR::emitEffectHit(getHost(), hitMtx, "Land");
+    MR::startSound(getHost(), "SE_EM_PUKUPUKU_LAND");
 }
 
 Pukupuku::Pukupuku(const char* pName) : LiveActor(pName), mStateLanding(), mScaleCtrl(), mStarPointer(), _C0(), _C4(), _C8(), _CC(), _D3() {

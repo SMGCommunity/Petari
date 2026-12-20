@@ -31,7 +31,7 @@ void KoopaStateAttackFireLong::init() {
 void KoopaStateAttackFireLong::appear() {
     ActorStateBaseInterface::appear();
 
-    KoopaFunction::startFaceCtrl(mHost);
+    KoopaFunction::startFaceCtrl(getHost());
 
     mFireEmitted = 0;
 
@@ -40,14 +40,14 @@ void KoopaStateAttackFireLong::appear() {
 
 void KoopaStateAttackFireLong::exeStart() {
     if (MR::isFirstStep(this)) {
-        MR::zeroVelocity(mHost);
-        MR::startAction(mHost, "AttackFireStart");
+        MR::zeroVelocity(getHost());
+        MR::startAction(getHost(), "AttackFireStart");
     }
 
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
-    if (MR::isActionEnd(mHost)) {
-        MR::startAction(mHost, "AttackFire");
+    if (MR::isActionEnd(getHost())) {
+        MR::startAction(getHost(), "AttackFire");
         setNerve(GET_NERVE(KoopaStateAttackFireLong, KoopaStateAttackFireLongNrvEmit));
     }
 }
@@ -57,11 +57,11 @@ void KoopaStateAttackFireLong::exeEmit() {
         mFireEmitted++;
     }
 
-    MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(mHost), mHost->mGravity, ::sTurnSpeed);
-    MR::moveAndTurnToPlayer(mHost, &mHost->mFront, ::sFallParam);
+    MR::rotateVecDegree(KoopaFunction::getKoopaFrontPtr(getHost()), getHost()->mGravity, ::sTurnSpeed);
+    MR::moveAndTurnToPlayer(getHost(), &getHost()->mFront, ::sFallParam);
 
     if (MR::isStep(this, 0)) {
-        KoopaFunction::emitKoopaFireLongTime(mHost);
+        KoopaFunction::emitKoopaFireLongTime(getHost());
     }
 
     if (MR::isStep(this, ::sStepEmit)) {

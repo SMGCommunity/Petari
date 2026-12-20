@@ -39,46 +39,43 @@ void KoopaStateJumpAway::appear() {
 
 void KoopaStateJumpAway::exeJumpStart() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "JumpAwayStart");
+        MR::startAction(getHost(), "JumpAwayStart");
 
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
     }
 
-    if (MR::isActionEnd(mHost)) {
+    if (MR::isActionEnd(getHost())) {
         setNerve(GET_NERVE(KoopaStateJumpAway, KoopaStateJumpAwayNrvJump));
     }
 }
 
 void KoopaStateJumpAway::exeJump() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "JumpAway");
+        MR::startAction(getHost(), "JumpAway");
 
-        Koopa* pKoopa = mHost;
+        MR::setVelocity(getHost(), KoopaFunction::getKoopaFront(getHost()) * -::sJumpFrontSpeed);
+        MR::addVelocityJump(getHost(), ::sJumpFlyUpSpeed);
 
-        MR::setVelocity(pKoopa, KoopaFunction::getKoopaFront(pKoopa) * -::sJumpFrontSpeed);
-        MR::addVelocityJump(mHost, ::sJumpFlyUpSpeed);
-
-        MR::startSound(mHost, "SE_BM_KOOPA_JUMP");
-        MR::startSound(mHost, "SE_BV_KOOPA_JUMP");
+        MR::startSound(getHost(), "SE_BM_KOOPA_JUMP");
+        MR::startSound(getHost(), "SE_BV_KOOPA_JUMP");
     }
 
-    MR::addVelocityToGravity(mHost, ::sJumpGravity);
-    TVec3f newFront = mHost->mVelocity;
-    MR::vecKillElement(newFront, mHost->mGravity, &newFront);
+    MR::addVelocityToGravity(getHost(), ::sJumpGravity);
+    TVec3f newFront = getHost()->mVelocity;
+    MR::vecKillElement(newFront, getHost()->mGravity, &newFront);
 
     if (!MR::isNearZero(newFront)) {
         MR::normalize(&newFront);
 
-        KoopaFunction::getKoopaFrontPtr(mHost)->set(-newFront);
+        KoopaFunction::getKoopaFrontPtr(getHost())->set(-newFront);
     }
 
-    Koopa* pKoopa = mHost;
-    if (!MR::sendMsgEnemyAttackToBindedSensor(pKoopa, pKoopa->getSensor("Body")) && !MR::isFirstStep(this) &&
-        mHost->mVelocity.dot(mHost->mGravity) >= 0.0f && MR::isBindedGround(mHost)) {
-        MR::tryRumblePadAndCameraDistanceStrong(mHost, 1500.0f, 2000.0f, 2000.0f);
-        MR::startSound(mHost, "SE_BM_KOOPA_LAND");
+    if (!MR::sendMsgEnemyAttackToBindedSensor(getHost(), getHost()->getSensor("Body")) && !MR::isFirstStep(this) &&
+        getHost()->mVelocity.dot(getHost()->mGravity) >= 0.0f && MR::isBindedGround(getHost())) {
+        MR::tryRumblePadAndCameraDistanceStrong(getHost(), 1500.0f, 2000.0f, 2000.0f);
+        MR::startSound(getHost(), "SE_BM_KOOPA_LAND");
 
-        MR::zeroVelocity(mHost);
+        MR::zeroVelocity(getHost());
 
         setNerve(GET_NERVE(KoopaStateJumpAway, KoopaStateJumpAwayNrvLand));
     }
@@ -86,12 +83,12 @@ void KoopaStateJumpAway::exeJump() {
 
 void KoopaStateJumpAway::exeLand() {
     if (MR::isFirstStep(this)) {
-        MR::startAction(mHost, "JumpAwayLand");
+        MR::startAction(getHost(), "JumpAwayLand");
     }
 
-    if (KoopaFunction::isKoopaVs3(mHost) && KoopaFunction::isKoopaLv3(mHost) && MR::isGreaterStep(this, ::sLandStepVs3Lv3)) {
+    if (KoopaFunction::isKoopaVs3(getHost()) && KoopaFunction::isKoopaLv3(getHost()) && MR::isGreaterStep(this, ::sLandStepVs3Lv3)) {
         kill();
-    } else if (MR::isActionEnd(mHost)) {
+    } else if (MR::isActionEnd(getHost())) {
         kill();
     }
 }
